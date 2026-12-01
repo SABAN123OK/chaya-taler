@@ -587,7 +587,7 @@ function buildQuestionnaire() {
   return head('שאלון התאמה | חיה טאלר', 'שאלון ההתאמה של חיה טאלר — אדריכלות ועיצוב פנים. כמה תשובות קצרות שיעזרו לנו להבין אתכם ואת הפרויקט שלכם לעומק.', 'questionnaire.html') + pageOpen()
     + `  <div class="ct-q__progress" aria-hidden="true"><span></span></div>
   <section class="ct-qhero" id="top">
-    <img class="ct-qhero__bg" src="images/wide-room.jpg" alt="" aria-hidden="true">
+    <img class="ct-qhero__bg" src="https://taler-arc.com/wp-content/uploads/2024/07/מטבח.webp" alt="" aria-hidden="true">
     <div class="ct-qhero__shade" aria-hidden="true"></div>
     <header class="ct-q__head ct-qhero__inner">
       <p class="ct-q__eyebrow">LET'S BEGIN</p>

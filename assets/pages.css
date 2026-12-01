@@ -994,7 +994,7 @@ html body .ct-page .ct-sum__cover img{width:auto;height:auto;max-width:100%;max-
 /* שאלון: כותרת עליונה על רקע תמונה עם גוון כהה (בצבע הכהה של האתר), לכל רוחב התוכן */
 html body .ct-page .ct-qhero{position:relative;overflow:hidden;margin:var(--head-h) calc(50% - (100vw - var(--sbw, 0px)) / 2 + 2.5vw) 0;
   padding:calc(150 * var(--u)) 0 calc(140 * var(--u))}
-.ct-qhero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.ct-qhero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .ct-qhero__shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(38,41,36,.86) 0%,rgba(38,41,36,.74) 55%,rgba(38,41,36,.62) 100%)}
 html body .ct-page .ct-qhero__inner{position:relative;z-index:1;max-width:calc(1000 * var(--u));margin-inline:auto}
 html body .ct-page .ct-qhero .ct-q__eyebrow{color:#a9bdb7}
