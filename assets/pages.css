@@ -857,3 +857,7 @@ html body .ct-page .ct-stat__val{letter-spacing:0}
 
 /* מעבר בין התפריט הפתוח למצב המקוצר בגלילה: בלי אנימציות (אחרת החלונית הצדדית נראית לרגע ומחליקה החוצה) */
 html body .ct-head.is-switching .ct-head__nav,html body .ct-head.is-switching .ct-head__nav a,html body .ct-head.is-switching .ct-head__toggle,html body .ct-head.is-switching::before{transition:none!important;animation:none!important}
+
+/* עמוד הפרויקטים: PROJECTS בירוק המותג, SELECTED באפור */
+html body .ct-page:has([data-filter]) .ct-ph__big{color:var(--gray)}
+html body .ct-page:has([data-filter]) .ct-ph__big span{color:var(--green)}
