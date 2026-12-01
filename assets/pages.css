@@ -953,3 +953,9 @@ html body .ct-page:has(.ct-crumbs a[href="projects.html"]) .ct-ph__he{font-famil
 @media (max-width:1099.98px){
   html body .ct-page:has(.ct-crumbs a[href="projects.html"]) .ct-ph__he{font-size:calc(var(--fs-1) * 1.02)}
 }
+/* פירורי לחם בעמוד פרויקט: ראשי / פרויקטים / שם הפרויקט */
+html body .ct-page .ct-crumbs nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7em}
+html body .ct-page .ct-crumbs nav a{color:var(--gray);transition:color .3s ease}
+html body .ct-page .ct-crumbs nav a:hover{color:var(--green)}
+html body .ct-page .ct-crumbs [aria-current="page"]{color:var(--green)}
+html body .ct-page .ct-crumbs__sep{color:var(--line)}

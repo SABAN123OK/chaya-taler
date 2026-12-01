@@ -129,7 +129,7 @@ const CONTACT = (opts = {}) => {
 // גרסה לקבצי העיצוב והסקריפטים — משתנה בכל בנייה כדי שהדפדפן לא יציג גרסה ישנה מהמטמון
 const ASSET_V = Date.now().toString(36);
 const ph = ({ kicker, big, he, lead, crumbs, meta }) => `  <section class="ct-ph ct-wrap" id="top">
-    ${crumbs ? `<p class="ct-crumbs">${crumbs}</p>` : ''}
+    ${crumbs ? `<div class="ct-crumbs">${crumbs}</div>` : ''}
     ${big ? `<div class="ct-ph__row"><h1 class="ct-ph__big ct-split" data-reveal="split">${big}</h1><p class="ct-tm__kicker" data-reveal="kicker">${kicker}</p></div>` : ''}
     ${he ? `<h1 class="ct-ph__he" data-reveal="fade">${he}</h1>` : ''}
     ${meta ? `<p class="ct-ph__meta">${meta}</p>` : ''}
@@ -331,7 +331,7 @@ function buildProject(p, i) {
   const blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === p.cover));
   const desc = p.summary.join(' ').slice(0, 155);
   return head(`${p.title} | פרויקטים | חיה טאלר`, desc, 'projects.html') + pageOpen()
-    + ph({ crumbs: `<a href="projects.html">פרויקטים</a> / ${p.categories.join(' · ') || 'פרויקט'}`, he: p.title })
+    + ph({ crumbs: `<nav aria-label="פירורי לחם"><a href="index.html">ראשי</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><a href="projects.html">פרויקטים</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><span aria-current="page">${p.title}</span></nav>`, he: p.title })
     + `  <section class="ct-wrap ct-sec">
     <div class="ct-sum">
       <div class="ct-sum__text ct-body" data-reveal="fade">${p.summary.map(l => `<p>${l}</p>`).join('')}</div>
