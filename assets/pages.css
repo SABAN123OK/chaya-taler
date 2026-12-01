@@ -535,7 +535,7 @@ html body .ct-head .ct-head__cta{padding:3px 16px;line-height:1.2}
   grid-template-areas:"t t t . ." "a . b . c" ". . v v v" ". . x x x"}
 html body .ct-page .ct-ab .ct-ph__big{color:#262a27;line-height:calc(100 * var(--u))}
 html body .ct-page .ct-ab .ct-ph__big span{color:var(--green)}
-.ct-ab__title{grid-area:t;margin:0 0 calc(73 * var(--u)) calc(108 * var(--u))}
+.ct-ab__title{grid-area:t;margin:0 0 calc(73 * var(--u)) -.035em}
 .ct-ab__colA{grid-area:a;display:flex;flex-direction:column;align-items:flex-end}
 .ct-ab__colB{grid-area:b;padding-top:calc(147 * var(--u))}
 .ct-ab__colC{grid-area:c;padding-top:calc(37 * var(--u))}
