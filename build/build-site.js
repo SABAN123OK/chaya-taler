@@ -391,13 +391,31 @@ ${S.posts.map(postRow).join('\n')}
 function articleHtml(blocks) {
   return blocks.map(b => b.type === 'image' ? `<figure>${img(b.src)}</figure>` : b.html).join('\n');
 }
+// זמן קריאה משוער: מספר המילים במאמר (כולל התקציר) חלקי ~180 מילים לדקה, מעוגל למעלה
+const readMinutes = (p, blocks) => {
+  const text = [p.title, ...blocks.filter(b => b.type === 'html').map(b => b.html)].join(' ').replace(/<[^>]+>/g, ' ');
+  return Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 180));
+};
+// שער המאמר: תמונת השער על כל הכרטיס, גוון כהה שקוף מעליה, והכותרת בלבן (אקסיומה) עם פירורי לחם ופרטים
+function postHero(p, blocks) {
+  const min = readMinutes(p, blocks);
+  return `  <section class="ct-post-hero" id="top">
+    <img class="ct-post-hero__img" src="${esc(p.cover)}" alt="${esc(p.title)}" fetchpriority="high" decoding="async">
+    <div class="ct-post-hero__shade" aria-hidden="true"></div>
+    <div class="ct-post-hero__in">
+      <nav class="ct-post-hero__crumbs" aria-label="פירורי לחם"><a href="index.html">ראשי</a><span aria-hidden="true">/</span><a href="blog.html">בלוג</a>${p.categories.length ? `<span aria-hidden="true">/</span><span>${p.categories.join(' · ')}</span>` : ''}</nav>
+      <h1 class="ct-post-hero__t">${p.title}</h1>
+      <p class="ct-post-hero__meta"><span>${fmtDate(p.date)}</span><span>חיה טאלר</span><span>${min === 1 ? 'דקת קריאה' : `${min} דקות קריאה`}</span></p>
+    </div>
+  </section>
+`;
+}
 function buildPost(p) {
   const related = S.posts.filter(x => x.id !== p.id && x.categories.some(c => p.categories.includes(c))).slice(0, 3);
   const blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === p.cover));
   return head(`${p.title} | בלוג | חיה טאלר`, p.excerpt, 'blog.html') + pageOpen()
-    + ph({ crumbs: `<a href="blog.html">בלוג</a> / ${p.categories.join(' · ')}`, he: p.title, meta: `<span>${fmtDate(p.date)}</span><span>חיה טאלר</span>` })
-    + `  <section class="ct-wrap ct-sec">
-    ${p.cover ? `<figure class="ct-post-cover">${img(p.cover, p.title).replace(' loading="lazy"', '')}</figure>` : ''}
+    + postHero(p, blocks)
+    + `  <section class="ct-wrap ct-sec ct-post-body">
     <div class="ct-layout">
       <article class="ct-article ct-body">
 ${articleHtml(blocks)}

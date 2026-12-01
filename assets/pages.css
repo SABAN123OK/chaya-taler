@@ -1121,3 +1121,33 @@ html body .ct-page .ct-tcard__more{background:none;border:0;padding:0;margin-top
   html body .ct-page .ct-tcard__text{max-height:calc(1.3em * 10)}
   html body .ct-page .ct-tcard__more{margin-top:16px}
 }
+
+/* ===== מאמר בבלוג — שער: תמונת השער על כל הכרטיס (באותם שוליים כמו מסך הפתיחה), גוון כהה שקוף,
+   והכותרת בלבן באקסיומה בגודל "בבית עוצר נשימה", עם פירורי לחם, תאריך וזמן קריאה ===== */
+html body .ct-page .ct-post-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;
+  margin:var(--head-h) calc(50% - (100vw - var(--sbw, 0px)) / 2 + 2.5vw) 0;height:min(78svh, calc(100svh - var(--head-h) - 2.5vw));min-height:480px;background:#3a3a3a;color:#fff}
+html body .ct-page .ct-post-hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+html body .ct-page .ct-post-hero__shade{position:absolute;inset:0;background:linear-gradient(to top, rgba(20,20,20,.7) 0%, rgba(20,20,20,.38) 55%, rgba(20,20,20,.28) 100%)}
+html body .ct-page .ct-post-hero__in{position:relative;z-index:1;width:100%;box-sizing:border-box;padding:0 calc(110 * var(--u)) calc(90 * var(--u));direction:rtl;text-align:right}
+html body .ct-page .ct-post-hero__crumbs{display:flex;flex-wrap:wrap;gap:0 .7em;font-size:var(--fs-5);color:rgba(255,255,255,.82);margin-bottom:calc(26 * var(--u))}
+html body .ct-page .ct-post-hero__crumbs a{color:#fff;text-decoration:none;transition:opacity .3s ease}
+html body .ct-page .ct-post-hero__crumbs a:hover{opacity:.7}
+html body .ct-page .ct-post-hero__t{font-family:"Axioma","Plinko FS",sans-serif;font-synthesis:none;font-weight:400;line-height:1;letter-spacing:0;color:#fff;margin:0;max-width:calc(1500 * var(--u));
+  font-size:calc(153 * min(calc(95vw / 1920), calc((100svh - var(--head-h) - 2.5vw) / 1119)))}
+html body .ct-page .ct-post-hero__meta{display:flex;flex-wrap:wrap;gap:6px 0;margin:calc(34 * var(--u)) 0 0;font-size:var(--fs-4);color:rgba(255,255,255,.88)}
+html body .ct-page .ct-post-hero__meta span + span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:0 .8em;vertical-align:middle}
+html body .ct-page .ct-post-body{padding-top:calc(120 * var(--u))}
+@media (max-width:1099.98px){
+  html body .ct-page .ct-post-hero{height:auto;min-height:72svh}
+  html body .ct-page .ct-post-hero__in{padding:96px 20px 32px}
+  html body .ct-page .ct-post-hero__crumbs{margin-bottom:14px}
+  html body .ct-page .ct-post-hero__t{font-size:calc(var(--fs-1) * .8)}
+  html body .ct-page .ct-post-hero__meta{margin-top:16px}
+  html body .ct-page .ct-post-body{padding-top:48px}
+}
+/* מאמר: רווחים קטנים יותר בין הפסקאות */
+html body .ct-page .ct-article p,html body .ct-page .ct-article li{margin-bottom:.45em}
+/* הקופסה "רוצים בית שתוכנן נכון..." נדבקת בגלילה בתוך העמודה שלה.
+   overflow:hidden על העמוד ביטל את ה-sticky — clip חותך באותה צורה בלי לבטל אותו */
+html body .ct-page{overflow:clip}
+@media (min-width:1100px){html body .ct-page .ct-aside{position:sticky;top:calc(var(--head-h) + 32px);align-self:start}}
