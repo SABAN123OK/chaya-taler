@@ -2,7 +2,8 @@
    שלבים: 1 = "קצת עליכם" + "על הפרויקט", 2 = אופי התהליך והעיצוב, 3 = קבלת החלטות, 4 = דיוק הצרכים + שליחה.
    בלי JavaScript כל השאלון מוצג בעמוד אחד (הקוד הזה הוא שמחלק אותו).
    שליחה: כרגע אין יעד — בשלב Lovable יוגדר window.CT_FORM_ENDPOINT (או קוד שליחה משלו).
-   עד אז הטופס מציג הודעת תודה בלבד, והנתונים נשמרים ב-window.CT_LAST_SUBMISSION לבדיקה. */
+   עד אז הטופס מציג הודעת תודה בלבד, והנתונים נשמרים ב-window.CT_LAST_SUBMISSION לבדיקה.
+   שמירה אוטומטית: localStorage (מפתח ct-questionnaire-v1) — נמחק אחרי שליחה או ב"להתחיל מחדש". */
 (function () {
   var form = document.querySelector('.ct-q__form');
   if (!form) return;
@@ -97,6 +98,7 @@
       li.classList.toggle('is-done', k < i);
       if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
+    save();
     // מעבר שלב: קופצים לתחילת המסך החדש (מתחת למחוון הצמוד)
     if (scroll) goTo(steps[i].getBoundingClientRect().top + scrollY - stickyOffset(), true);
   };
@@ -111,7 +113,50 @@
       show(current - 1, true);
     }
   });
-  show(0, false);
+  /* ---------- שמירה אוטומטית (בדפדפן של הגולש בלבד) ----------
+     כל תשובה והשלב הנוכחי נשמרים תוך כדי מילוי; בחזרה לעמוד השאלון ממשיך מאותה נקודה. נמחק אחרי שליחה. */
+  var KEY = 'ct-questionnaire-v1', restoring = false;
+  var save = function () {
+    if (restoring) return;
+    try {
+      var data = { step: current, v: {} };
+      [].forEach.call(form.elements, function (el) {
+        if (!el.name) return;
+        if (el.type === 'radio') { if (el.checked) data.v[el.name] = el.value; }
+        else if (el.value) data.v[el.name] = el.value;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (err) { /* פרטי/חסום — ממשיכים בלי שמירה */ }
+  };
+  var restore = function () {
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (err) {}
+    if (!data || !data.v) return 0;
+    restoring = true;
+    Object.keys(data.v).forEach(function (name) {
+      var val = data.v[name];
+      var radios = form.querySelectorAll('input[type="radio"][name="' + name + '"]');
+      if (radios.length) { [].forEach.call(radios, function (r) { r.checked = r.value === val; }); return; }
+      var el = form.querySelector('[name="' + name + '"]');
+      if (el) el.value = val;
+    });
+    restoring = false;
+    return Math.min(Math.max(+data.step || 0, 0), steps.length - 1);
+  };
+  var hadSaved = false;
+  try { hadSaved = !!localStorage.getItem(KEY); } catch (err) {}
+  show(restore(), false);
+  if (hadSaved) {
+    var note = document.createElement('p');
+    note.className = 'ct-q__restored';
+    note.innerHTML = 'המשכנו מהמקום שבו עצרתם — התשובות שלכם נשמרו. <button type="button" class="ct-q__reset">להתחיל מחדש</button>';
+    form.insertBefore(note, steps[0]);
+    note.querySelector('.ct-q__reset').addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      form.reset(); items.forEach(function (it) { it.classList.remove('is-error'); });
+      note.remove(); show(0, true); progress();
+    });
+  }
 
   /* ---------- "אחר", התקדמות ---------- */
   form.querySelectorAll('.ct-q__othertext').forEach(function (t) {
@@ -120,12 +165,12 @@
   form.addEventListener('input', function (e) {
     var item = e.target.closest('.ct-q__item');
     if (item && item.classList.contains('is-error') && isValid(item)) item.classList.remove('is-error');
-    progress();
+    progress(); save();
   });
   form.addEventListener('change', function (e) {
     var item = e.target.closest('.ct-q__item');
     if (item && item.classList.contains('is-error') && isValid(item)) item.classList.remove('is-error');
-    progress();
+    progress(); save();
   });
   // Enter בשדה טקסט לא שולח את הטופס באמצע — עובר לשלב הבא
   form.addEventListener('keydown', function (e) {
@@ -161,6 +206,7 @@
 
     var btn = submitBox.querySelector('button[type="submit"]');
     var finish = function () {
+      try { localStorage.removeItem(KEY); } catch (err) {}
       form.hidden = true; done.hidden = false;
       if (bar) bar.style.transform = 'scaleX(1)';
       goTo(done.getBoundingClientRect().top + scrollY - 160, true);

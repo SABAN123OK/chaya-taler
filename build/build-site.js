@@ -646,7 +646,7 @@ function buildQuestionnaire() {
       <p class="ct-q__eyebrow">LET'S BEGIN</p>
       <h1 class="ct-q__title">שאלון התאמה</h1>
       <div class="ct-q__intro ct-body">${Q.intro.map((t) => `<p>${t}</p>`).join('')}</div>
-      <p class="ct-q__legend">שאלות המסומנות ב-${star} הן שאלות חובה</p>
+      <p class="ct-q__legend">שאלות המסומנות ב-${star} הן שאלות חובה · התשובות נשמרות אוטומטית, אפשר לחזור ולהמשיך בכל עת</p>
     </header>
   </section>
   <section class="ct-q ct-wrap">
