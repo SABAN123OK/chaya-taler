@@ -123,7 +123,7 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 .ct-ph{padding-top:calc(220 * var(--u));padding-bottom:calc(90 * var(--u))}
 .ct-ph__row{display:flex;direction:ltr;justify-content:space-between;align-items:flex-end;gap:24px}
 .ct-ph__big{font-weight:900;color:var(--green);direction:ltr;text-align:left;font-size:calc(150 * var(--u));line-height:calc(100 * var(--u))}
-.ct-ph__big span{color:var(--gray)}
+.ct-ph__big > span:not(.w){color:var(--gray)}
 .ct-ph__he{font-weight:900;color:var(--dark);font-size:calc(84 * var(--u));line-height:1.08;max-width:calc(1250 * var(--u))}
 .ct-ph__lead{margin-top:calc(40 * var(--u));max-width:calc(760 * var(--u));color:var(--text)}
 .ct-ph__meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:calc(30 * var(--u));color:var(--gray);font-size:max(14px,calc(18 * var(--u)))}
@@ -534,7 +534,7 @@ html body .ct-head .ct-head__cta{padding:3px 16px;line-height:1.2}
   grid-template-columns:calc(499 * var(--u)) calc(27 * var(--u)) calc(467 * var(--u)) calc(52 * var(--u)) calc(418 * var(--u));
   grid-template-areas:"t t t . ." "a . b . c" ". . v v v" ". . x x x"}
 html body .ct-page .ct-ab .ct-ph__big{color:var(--gray);line-height:calc(100 * var(--u))}
-html body .ct-page .ct-ab .ct-ph__big span{color:var(--green)}
+html body .ct-page .ct-ab .ct-ph__big > span:not(.w){color:var(--green)}
 .ct-ab__title{grid-area:t;margin:0 0 calc(73 * var(--u)) -.035em}
 .ct-ab__colA{grid-area:a;display:flex;flex-direction:column;align-items:flex-end}
 .ct-ab__colB{grid-area:b;padding-top:calc(147 * var(--u))}
@@ -943,4 +943,4 @@ html body .ct-page .ct-q__done-title{font-family:"Axioma","Plinko FS",sans-serif
 
 /* עמוד הפרויקטים: PROJECTS בירוק המותג, SELECTED באפור */
 html body .ct-page:has([data-filter]) .ct-ph__big{color:var(--gray)}
-html body .ct-page:has([data-filter]) .ct-ph__big span{color:var(--green)}
+html body .ct-page:has([data-filter]) .ct-ph__big > span:not(.w){color:var(--green)}
