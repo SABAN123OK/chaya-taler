@@ -1089,3 +1089,5 @@ html body .ct-page .ct-credits + .ct-quote-box{margin-top:calc(110 * var(--u))}
 html body .ct-page .ct-q__stepper{gap:calc(64 * var(--u))}
 html body .ct-page .ct-q__stepper li{padding-top:16px;gap:6px}
 @media (max-width:1099.98px){html body .ct-page .ct-q__stepper{gap:16px}}
+/* מחוון השלבים: בלי הקו הדק בתחתית */
+html body .ct-page .ct-q__stepper{box-shadow:none;border-bottom:0}
