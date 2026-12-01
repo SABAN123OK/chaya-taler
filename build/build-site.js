@@ -316,15 +316,25 @@ function buildProjects() {
 // =========================================================
 // 3. PROJECT single (one file per project)
 // =========================================================
+// מידות התמונות (נאספות ב-build/img-sizes.js) — כדי לזהות תמונות צרות ולהציב שתיים זו ליד זו במחשב
+const IMG_SIZES = (() => { try { return require('./img-sizes.json'); } catch { return {}; } })();
+const isPortrait = (src) => { const d = IMG_SIZES[src]; return !!d && d[1] / d[0] > 1.15; };
+const sizeAttr = (src) => { const d = IMG_SIZES[src]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
 function storyRows(blocks) {
   const rows = [];
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i], n = blocks[i + 1];
-    if (b.type === 'image' && n && n.type === 'html') { rows.push(`<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.src)}</figure><div class="ct-row__text ct-body">${n.html}</div></div>`); i++; }
-    else if (b.type === 'image') rows.push(`<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.src)}</figure></div>`);
-    else rows.push(`<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${b.html}</div></div>`);
+    if (b.type === 'image' && n && n.type === 'html') { rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.src, '', sizeAttr(b.src))}</figure><div class="ct-row__text ct-body">${n.html}</div></div>` }); i++; }
+    else if (b.type === 'image') rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.src, '', sizeAttr(b.src))}</figure></div>` });
+    else rows.push({ portrait: false, html: `<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${b.html}</div></div>` });
   }
-  return rows.join('\n      ');
+  // שתי תמונות צרות ברצף — זוג אחד (במחשב: זו ליד זו; בנייד: אחת מתחת לשנייה כרגיל)
+  const out = [];
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i].portrait && rows[i + 1] && rows[i + 1].portrait) { out.push(`<div class="ct-pair">${rows[i].html}${rows[i + 1].html}</div>`); i++; }
+    else out.push(rows[i].html);
+  }
+  return out.join('\n      ');
 }
 function buildProject(p, i) {
   const prev = S.projects[(i - 1 + S.projects.length) % S.projects.length], next = S.projects[(i + 1) % S.projects.length];

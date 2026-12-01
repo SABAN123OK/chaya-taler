@@ -1044,3 +1044,13 @@ html body .ct-page .ct-q__form.is-stepped .ct-q__submit{margin-top:calc(40 * var
   .ct-q__nav{margin-top:48px;padding-top:32px}
   html body .ct-page .ct-q__nav .ct-btn{padding:13px 28px;gap:16px}
 }
+
+/* עמוד פרויקט: שתי תמונות צרות ברצף — זו ליד זו (במחשב בלבד), כל כיתוב מתחת לתמונה שלו וברוחבה */
+@media (min-width:1100px){
+  html body .ct-page .ct-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(64 * var(--u));align-items:start}
+  html body .ct-page .ct-pair > .ct-row,html body .ct-page .ct-pair > .ct-row:nth-child(even){flex-direction:column;align-items:stretch;justify-self:center;width:fit-content;max-width:100%;gap:22px}
+  html body .ct-page .ct-pair .ct-row__img{max-width:100%}
+  html body .ct-page .ct-pair .ct-row__img img{max-height:min(78svh, calc(940 * var(--u)))}
+  html body .ct-page .ct-pair .ct-row__text{flex:0 0 auto;width:0;min-width:100%}
+}
+@media (max-width:1099.98px){html body .ct-page .ct-pair{display:contents}}
