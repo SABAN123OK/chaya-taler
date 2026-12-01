@@ -282,6 +282,8 @@ function buildHome() {
   </section>
 
   `);
+  // home CTA2 button -> questionnaire: "הבית שלכם ראוי..." בדף הבית — כפתור לשאלון ההתאמה
+  b = b.replace('href="#contact" data-magnetic><span class="ct-btn__label">לתיאום פגישת היכרות</span>', 'href="questionnaire.html" data-magnetic><span class="ct-btn__label">לחצו כאן לשאלון התאמה</span>');
   // move CTA after projects: אזור "מוכנים להפוך את הבית..." מופיע מיד אחרי הפרויקטים (בקשת הלקוחה)
   { const cta = between(b, '<!-- ===== CONTACT / CTA ===== -->', '<!-- ===== MANIFESTO ===== -->');
     b = b.replace(cta, '').replace('<!-- ===== TESTIMONIALS ===== -->', cta + '<!-- ===== TESTIMONIALS ===== -->'); }
