@@ -563,7 +563,45 @@ function buildContact() {
       <a href="${S.whatsapp}" target="_blank" rel="noopener"><small>וואטסאפ</small><strong>שליחת הודעה</strong></a>
     </div>
   </section>
-` + CONTACT() + pageClose();
+` + CONTACT_SIMPLE() + CTA2 + pageClose();
+}
+// עמוד יצירת קשר: טופס פנייה פשוט (שם, טלפון, נושא, הודעה) + קולאז' 6 תמונות מעבודות הסטודיו
+function CONTACT_SIMPLE() {
+  const ARROW_SVG = '<svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const COLLAGE = [
+    ['images/hero/hero-1.webp', 'סלון עם כורסה ירוקה וחלון קשת'],
+    ['images/proj-1.jpg', 'מטבח לבן עם אי וכיסאות ירוקים'],
+    ['images/hero/hero-5.webp', 'פינת עבודה מעוצבת'],
+    ['images/bedroom.jpg', 'חדר שינה בגווני כחול'],
+    ['images/hero/hero-3.webp', 'חלל מגורים מעוצב'],
+    ['images/hero/hero-6.jpg', 'חדר ילדים בגווני ורוד'],
+  ];
+  return `  <section class="ct-wrap ct-sec ct-cform" id="contact-form">
+    <div class="ct-cform__grid">
+      <div class="ct-cform__side" data-reveal="fade">
+        <h2 class="ct-cform__title">מזמינה אתכם למלא את הטופס <span>ואחזור אליכם בהקדם</span></h2>
+        <div class="ct-form-wrap ct-cform__wrap">
+          <form class="ct-form" novalidate action="#" method="post">
+            <div class="ct-field"><input id="cf-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="cf-name">שם מלא *</label><span class="ct-field__err">נשמח לדעת איך לפנות אליכם</span></div>
+            <div class="ct-field"><input id="cf-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required pattern="[0-9+\\-\\s]{9,15}"><label for="cf-phone">טלפון *</label><span class="ct-field__err">נא להזין מספר טלפון תקין</span></div>
+            <div class="ct-field"><input id="cf-subject" name="subject" type="text" placeholder=" "><label for="cf-subject">נושא הפנייה</label></div>
+            <div class="ct-field"><textarea id="cf-msg" name="message" rows="4" placeholder=" "></textarea><label for="cf-msg">הודעה</label></div>
+            <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שליחה</span>${ARROW_SVG}</button>
+            <p class="ct-form__note">הפרטים נשמרים אצלנו בלבד ומשמשים רק לחזרה אליכם.</p>
+          </form>
+          <div class="ct-form__done" role="status" aria-live="polite">
+            <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+            <p class="ct-form__done-title">תודה, הפנייה התקבלה!</p>
+            <p class="ct-body">אחזור אליכם בהקדם.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ct-collage">
+${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-collage__item--${i + 1} ct-media" data-reveal="media"><img src="${src}" alt="${alt}" loading="lazy"></figure>`).join('\n')}
+      </div>
+    </div>
+  </section>
+`;
 }
 
 // =========================================================
