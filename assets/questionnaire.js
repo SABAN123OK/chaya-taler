@@ -38,8 +38,18 @@
   var check = function (list) {
     return list.filter(function (item) { var ok = isValid(item); item.classList.toggle('is-error', !ok); return !ok; });
   };
+  // גלילה: דרך Lenis (הגלילה החלקה של האתר) אם קיים — אחרת הוא "מחזיר" את הדף למקום הקודם
+  var stickyOffset = function () {
+    var head = document.querySelector('.ct-head'), st = document.querySelector('.ct-q__stepper');
+    return (head ? head.getBoundingClientRect().height : 0) + (st ? st.getBoundingClientRect().height : 0) + 24;
+  };
+  var goTo = function (y, instant) {
+    y = Math.max(0, y);
+    if (window.__ctLenis) window.__ctLenis.scrollTo(y, instant ? { immediate: true } : { duration: 0.7 });
+    else scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
+  };
   var focusItem = function (item) {
-    scrollTo({ top: item.getBoundingClientRect().top + scrollY - 140, behavior: 'smooth' });
+    goTo(item.getBoundingClientRect().top + scrollY - stickyOffset());
     var f = item.querySelector('input:not([type="radio"]),textarea') || item.querySelector('input');
     if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 400);
   };
@@ -87,7 +97,8 @@
       li.classList.toggle('is-done', k < i);
       if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
-    if (scroll) scrollTo({ top: form.getBoundingClientRect().top + scrollY - 110, behavior: 'smooth' });
+    // מעבר שלב: קופצים לתחילת המסך החדש (מתחת למחוון הצמוד)
+    if (scroll) goTo(steps[i].getBoundingClientRect().top + scrollY - stickyOffset(), true);
   };
   var stepItems = function (i) { return [].slice.call(steps[i].querySelectorAll('.ct-q__item')); };
 
@@ -152,7 +163,7 @@
     var finish = function () {
       form.hidden = true; done.hidden = false;
       if (bar) bar.style.transform = 'scaleX(1)';
-      scrollTo({ top: done.getBoundingClientRect().top + scrollY - 160, behavior: 'smooth' });
+      goTo(done.getBoundingClientRect().top + scrollY - 160, true);
     };
     if (window.CT_FORM_ENDPOINT) {
       btn.classList.add('is-loading');

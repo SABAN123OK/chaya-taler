@@ -1054,3 +1054,10 @@ html body .ct-page .ct-q__form.is-stepped .ct-q__submit{margin-top:calc(40 * var
   html body .ct-page .ct-pair .ct-row__text{flex:0 0 auto;width:0;min-width:100%}
 }
 @media (max-width:1099.98px){html body .ct-page .ct-pair{display:contents}}
+/* מחוון השלבים: מספרים בזהב, וצמוד לראש המסך (מתחת להדר) כדי שתמיד רואים באיזה שלב נמצאים */
+.ct-q__stepper-no,.ct-q__stepper li.is-current .ct-q__stepper-no,.ct-q__stepper li.is-done .ct-q__stepper-no{color:var(--gold)}
+html body .ct-page .ct-q__stepper{position:sticky;top:calc(var(--head-h) + 2px);z-index:30;background:#fff;
+  margin-inline:calc(-40 * var(--u));padding:calc(18 * var(--u)) calc(40 * var(--u)) calc(16 * var(--u));box-shadow:0 1px 0 rgba(181,189,183,.6)}
+@media (max-width:1099.98px){html body .ct-page .ct-q__stepper{margin-inline:-20px;padding:12px 20px 10px}}
+/* בעמוד השאלון: overflow:hidden על העמוד מבטל את ה-sticky — clip חוסם גלילה לצדדים בלי לשבור אותו */
+html body .ct-page:has(.ct-q__form){overflow:visible;overflow-x:clip}
