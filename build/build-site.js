@@ -403,24 +403,24 @@ function buildAbout() {
   return head('אודות | חיה טאלר', 'חיה טאלר — הנדסאית אדריכלות ומעצבת פנים. תכנון עומק, עיצוב אומנותי וליווי מקיף.', 'about.html') + pageOpen()
     + `  <section class="ct-ab" id="top">
     <div class="ct-ab__grid">
-      <h1 class="ct-ab__title ct-ph__big">CHAYA<br><span>TALER</span></h1>
+      <h1 class="ct-ab__title ct-ph__big ct-split" data-reveal="split">CHAYA<br><span>TALER</span></h1>
       <div class="ct-ab__colA">
-        <figure class="ct-ab__img ct-ab__img--kitchen"><img src="images/proj-2.jpg" alt="מטבח בעיצוב חיה טאלר"></figure>
-        <figure class="ct-ab__img ct-ab__img--green"><img src="images/wide-room.jpg" alt="סלון עם קיר ירוק בעיצוב חיה טאלר" loading="lazy"></figure>
+        <figure class="ct-ab__img ct-ab__img--kitchen ct-media" data-reveal="media"><img src="images/proj-2.jpg" alt="מטבח בעיצוב חיה טאלר"></figure>
+        <figure class="ct-ab__img ct-ab__img--green ct-media" data-reveal="media"><img src="images/wide-room.jpg" alt="סלון עם קיר ירוק בעיצוב חיה טאלר" loading="lazy"></figure>
       </div>
       <div class="ct-ab__colB">
-        <figure class="ct-ab__img ct-ab__img--dining"><img src="images/hero/hero-2.jpg" alt="פינת אוכל וסלון בעיצוב חיה טאלר"></figure>
-        <div class="ct-ab__text ct-ab__text--2 ct-body">
+        <figure class="ct-ab__img ct-ab__img--dining ct-media" data-reveal="media"><img src="images/hero/hero-2.jpg" alt="פינת אוכל וסלון בעיצוב חיה טאלר"></figure>
+        <div class="ct-ab__text ct-ab__text--2 ct-body" data-reveal="fade">
           <p><strong>נעים להכיר, אני חיה טאלר.</strong><br>כבר מעל עשור שאני מובילה פרויקטים של אדריכלות ועיצוב פנים ללקוחות שלא מוכנים להתפשר על פחות מהטוב ביותר. כציירת ויוצרת, כל פרויקט עבורי הוא חדש ובלעדי, לעולם לא תמצאו בפרויקטים שלי 2 בתים דומים. עוד לפני שאנחנו מדברים על צבעים או חומרים, חשוב לי להכיר אתכם: איך נראה היום שלכם, מה גורם לכם להרגיש בבית, ואיזו תחושה הייתם רוצים לחוות בכל פעם שאתם פותחים את הדלת.</p>
         </div>
       </div>
       <div class="ct-ab__colC">
-        <div class="ct-ab__text ct-ab__text--1 ct-body">
+        <div class="ct-ab__text ct-ab__text--1 ct-body" data-reveal="fade">
           <p><strong>מכירים את הבית הזה?</strong><br>שכשנכנסים אליו, מרגישים מיד משהו אחר?<br>האור נופל בדיוק בזווית המושלמת וכל עלה בעציץ מונח מושלם כאילו מתוך יצירה. האווירה משדרת חדשנות לצד אמירה אישית משלכם. בית כזה הוא לא תוצאה של טרנד חולף אלא של חיבור נדיר בין אמנות, עכשוויות ועוצמה של הקשבה לאנשים שחיים בו.</p>
         </div>
       </div>
-      <h2 class="ct-ab__vision ct-ph__big">THE<br><span>VISION</span></h2>
-      <div class="ct-ab__text ct-ab__text--3 ct-body">
+      <h2 class="ct-ab__vision ct-ph__big ct-split" data-reveal="split">THE<br><span>VISION</span></h2>
+      <div class="ct-ab__text ct-ab__text--3 ct-body" data-reveal="fade">
         <p><strong>החזון שלי:</strong><br>מעבר לבית מתוכנן טוב עד לפרטים הקטנים ומעוצב בסטנדרט בינלאומי. חשוב לי ברמה האישית שתעברו את תקופת הבניה כחוויה רגועה ומשמחת.<br>תהליך בנייה או שיפוץ לא חייבים להיות תקופה של מתח ובלבול. המטרה שלי היא להעניק לכם שקט נפשי, ביטחון וסדר.<br>התוצאה? בית אחר, מואר ופותח דלת לרגעים מלאי נחת ונשימה של אמנות. בית שמתאים בדיוק למי שאתם, לאורחים שלכם ולמה שאתם מתרגשים ממנו כל יום מחדש.</p>
       </div>
     </div>
@@ -543,14 +543,61 @@ ${items.join('\n')}
 // =========================================================
 // עמוד השאלון / הטופס — זמני, יעוצב בהמשך יחד עם הלקוחה
 function buildQuestionnaire() {
-  return head('שאלון התאמה | חיה טאלר', 'שאלון ההתאמה של חיה טאלר — אדריכלות ועיצוב פנים. מלאו את הפרטים ונחזור אליכם.', 'questionnaire.html') + pageOpen()
-    + ph({ he: 'שאלון התאמה' })
-    + `  <section class="ct-wrap ct-sec">
-    <div class="ct-article ct-body">
-      <p>כאן יופיע שאלון ההתאמה — העמוד בעיצוב.</p>
-      <p>בינתיים אפשר לפנות אלינו: <a class="ct-home-link" href="tel:${S.phoneIntl}">${S.phone}</a> או <a class="ct-home-link" href="mailto:${S.email}">${S.email}</a>.</p>
+  const Q = require('./questionnaire-data.js');
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const star = '<span class="ct-q__req" aria-hidden="true">*</span>';
+  const field = (q) => {
+    const id = 'q-' + q.name, req = q.req ? ' required' : '';
+    const head = (tag) => `<${tag} class="ct-q__label"${tag === 'label' ? ` for="${id}"` : ''}>${q.label}${q.req ? ' ' + star : ''}</${tag}>${q.note ? `<p class="ct-q__note">${q.note}</p>` : ''}`;
+    const err = `<p class="ct-q__err" role="alert">${q.type === 'email' ? 'נא להזין כתובת אימייל תקינה' : q.type === 'tel' ? 'נא להזין מספר טלפון תקין' : 'זו שאלת חובה'}</p>`;
+    if (q.type === 'radio') {
+      const opts = q.opts.map((o, i) => { const [t, pts] = Array.isArray(o) ? o : [o, 0];
+        return `<label class="ct-q__opt"><input type="radio" name="${q.name}" value="${esc(t)}"${pts ? ` data-p="${pts}"` : ''}${i === 0 ? req : ''}><span>${t}</span></label>`; }).join('');
+      const other = q.other ? `<label class="ct-q__opt ct-q__opt--other"><input type="radio" name="${q.name}" value="__other"><span>אחר:</span><input class="ct-q__othertext" type="text" name="${q.name}__other" aria-label="אחר — פרטו" placeholder="פרטו כאן"></label>` : '';
+      const long = q.opts.some((o) => (Array.isArray(o) ? o[0] : o).length > 26);
+      return `<fieldset class="ct-q__item" data-q="${q.name}"${q.req ? ' data-req' : ''}>${head('legend')}<div class="ct-q__opts${long ? ' ct-q__opts--col' : ''}">${opts}${other}</div>${err}</fieldset>`;
+    }
+    if (q.type === 'scale') {
+      const opts = []; for (let n = q.min; n <= q.max; n++) opts.push(`<label class="ct-q__dot"><input type="radio" name="${q.name}" value="${n}"${n === q.min ? req : ''}><span>${n}</span></label>`);
+      return `<fieldset class="ct-q__item" data-q="${q.name}"${q.req ? ' data-req' : ''}>${head('legend')}<div class="ct-q__scale"><span class="ct-q__scale-end">${q.lo}</span><div class="ct-q__dots">${opts.join('')}</div><span class="ct-q__scale-end">${q.hi}</span></div>${err}</fieldset>`;
+    }
+    const input = q.type === 'textarea'
+      ? `<textarea id="${id}" name="${q.name}" rows="3"${req}></textarea>`
+      : `<input id="${id}" name="${q.name}" type="${q.type}"${q.autocomplete ? ` autocomplete="${q.autocomplete}"` : ''}${q.type === 'tel' ? ' inputmode="tel"' : ''} dir="${q.type === 'email' || q.type === 'tel' ? 'ltr' : 'rtl'}"${req}>`;
+    return `<div class="ct-q__item" data-q="${q.name}"${q.req ? ' data-req' : ''}>${head('label')}<div class="ct-q__input">${input}</div>${err}</div>`;
+  };
+  const parts = Q.parts.map((pt, i) => `      <section class="ct-q__part" aria-labelledby="q-part-${i}">
+        <header class="ct-q__part-head">
+          <p class="ct-q__part-label">${pt.label}</p>
+          <h2 class="ct-q__part-title" id="q-part-${i}">${pt.title}</h2>
+          ${pt.intro ? `<p class="ct-q__part-intro ct-body">${pt.intro}</p>` : ''}
+        </header>
+        ${pt.qs.map(field).join('\n        ')}
+      </section>`).join('\n');
+  return head('שאלון התאמה | חיה טאלר', 'שאלון ההתאמה של חיה טאלר — אדריכלות ועיצוב פנים. כמה תשובות קצרות שיעזרו לנו להבין אתכם ואת הפרויקט שלכם לעומק.', 'questionnaire.html') + pageOpen()
+    + `  <div class="ct-q__progress" aria-hidden="true"><span></span></div>
+  <section class="ct-q ct-wrap" id="top">
+    <header class="ct-q__head">
+      <p class="ct-q__eyebrow">LET'S BEGIN</p>
+      <h1 class="ct-q__title">שאלון התאמה</h1>
+      <div class="ct-q__intro ct-body">${Q.intro.map((t) => `<p>${t}</p>`).join('')}</div>
+      <p class="ct-q__legend">שאלות המסומנות ב-${star} הן שאלות חובה</p>
+    </header>
+    <form class="ct-q__form" novalidate>
+${parts}
+      <div class="ct-q__submit">
+        <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שליחת השאלון</span>${ARROW}</button>
+        <p class="ct-q__privacy">הפרטים נשמרים אצלנו בלבד ומשמשים רק לחזרה אליכם.</p>
+      </div>
+    </form>
+    <div class="ct-q__done" role="status" aria-live="polite" hidden>
+      <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+      <h2 class="ct-q__done-title">תודה שהקדשתם מזמנכם!</h2>
+      <p class="ct-body">קיבלנו את התשובות שלכם, ונחזור אליכם בהקדם.<br>אפשר לפנות אליי בכל שאלה: <a class="ct-home-link" href="tel:${S.phoneIntl}">${S.phone}</a></p>
+      <p class="ct-q__sign">חיה טאלר<br><span>אדריכלות שרואה אנשים</span></p>
     </div>
   </section>
+  <script src="assets/questionnaire.js?v=${ASSET_V}"></script>
 ` + pageClose();
 }
 function buildLegal(title, desc) {
