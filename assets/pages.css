@@ -1011,3 +1011,8 @@ html body .ct-page .ct-qhero + .ct-q{padding-top:calc(30 * var(--u))}
 }
 html body .ct-page .ct-qhero + .ct-q .ct-q__part:first-child{border-top:0;margin-top:calc(70 * var(--u));padding-top:0}
 @media (max-width:1099.98px){html body .ct-page .ct-qhero + .ct-q .ct-q__part:first-child{margin-top:40px}}
+/* שאלון: שם משפחה, טלפון ואימייל בשורה אחת — שליש לכל שדה (במחשב) */
+@media (min-width:1100px){
+  html body .ct-page .ct-q__part:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(40 * var(--u));align-items:end}
+  html body .ct-page .ct-q__part:first-child > .ct-q__part-head{grid-column:1 / -1}
+}
