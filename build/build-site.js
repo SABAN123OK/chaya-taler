@@ -19,6 +19,8 @@ const POST_COVERS = {
   1457: 'images/blog/rendering-on-laptop.jpg',       // משפצים? ככה תדעו מתי מומלץ להשקיע בהדמיה
   1021: 'images/blog/watercolor-interior-sketch.jpg' // הקשר שבין ציורי אומנות להדמיות אדריכליות
 };
+// שאריות מהאתר הישן: מספר בסוגריים בסוף כותרת (למשל "... בהדמיה (1)")
+for (const p of S.posts) p.title = p.title.replace(/\s*\(\d+\)\s*$/, '');
 for (const p of S.posts) if (POST_COVERS[p.id]) {
   const old = p.cover;
   p.blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === old));
