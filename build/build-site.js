@@ -12,6 +12,18 @@ const TESTIMONIALS = window.TESTIMONIALS;
 const HIDDEN_PROJECTS = new Set([218, 548]); // "מי קבע שמטרים...", "כמה קטנה ככה חכמה"
 const ALL_PROJECTS = S.projects;
 S.projects = ALL_PROJECTS.filter(p => !HIDDEN_PROJECTS.has(p.id));
+// תמונות שער חדשות למאמרים שהתמונה המקורית שלהם לא הייתה מוצלחת (ממאגר Magnific, שמורות ב-images/blog).
+// תמונת השער הישנה יוצאת גם מגוף המאמר, כדי שלא תופיע פתאום בתוך הטקסט.
+const POST_COVERS = {
+  1613: 'images/blog/sockets-planning.jpg',          // 10 נקודות קריטיות בתכנון שקעים ומתגים
+  1457: 'images/blog/rendering-on-laptop.jpg',       // משפצים? ככה תדעו מתי מומלץ להשקיע בהדמיה
+  1021: 'images/blog/watercolor-interior-sketch.jpg' // הקשר שבין ציורי אומנות להדמיות אדריכליות
+};
+for (const p of S.posts) if (POST_COVERS[p.id]) {
+  const old = p.cover;
+  p.blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === old));
+  p.cover = POST_COVERS[p.id];
+}
 const design = fs.readFileSync(path.join(ROOT, 'design', 'index.html'), 'utf8');
 
 // ---------- helpers ----------
