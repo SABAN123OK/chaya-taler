@@ -959,3 +959,34 @@ html body .ct-page .ct-crumbs nav a{color:var(--gray);transition:color .3s ease}
 html body .ct-page .ct-crumbs nav a:hover{color:var(--green)}
 html body .ct-page .ct-crumbs [aria-current="page"]{color:var(--green)}
 html body .ct-page .ct-crumbs__sep{color:var(--line)}
+
+/* ===== עמוד פרויקט — גלריה מסודרת: כל תמונה מוצגת מלאה (בלי חיתוך) ולא גבוהה מהמסך,
+   והכיתוב צמוד אליה מהצד, מיושר לתחתית התמונה, עם מספר סידורי. הצדדים מתחלפים. ===== */
+html body .ct-page .ct-story{gap:calc(150 * var(--u));margin-top:calc(150 * var(--u));counter-reset:plate}
+html body .ct-page .ct-row,html body .ct-page .ct-row:nth-child(even){display:flex;align-items:flex-end;justify-content:center;gap:calc(64 * var(--u));direction:rtl;grid-template-columns:none}
+html body .ct-page .ct-row:nth-child(even){flex-direction:row-reverse}
+html body .ct-page .ct-row:not(.ct-row--text){counter-increment:plate}
+html body .ct-page .ct-row__img{flex:0 1 auto;margin:0;overflow:visible;background:none;max-width:calc(100% - 64 * var(--u) - 380 * var(--u))}
+html body .ct-page .ct-row--solo .ct-row__img{max-width:100%}
+html body .ct-page .ct-row__img img{display:block;width:auto;height:auto;max-width:100%;max-height:min(82svh, calc(1000 * var(--u)));margin:0 auto}
+html body .ct-page .ct-row__text{flex:0 0 calc(380 * var(--u));min-width:260px;border:0;padding:0;direction:rtl}
+html body .ct-page .ct-row__text::before{content:counter(plate, decimal-leading-zero);display:block;font-size:var(--fs-5);font-weight:700;letter-spacing:.2em;color:var(--gold);direction:ltr;text-align:right;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--gold);width:48px;margin-right:0;margin-left:auto}
+html body .ct-page .ct-row__text p{margin:0 0 .6em}
+html body .ct-page .ct-row__text p:last-child{margin-bottom:0}
+html body .ct-page .ct-row--text{max-width:calc(820 * var(--u));margin:0 auto;justify-content:flex-start}
+html body .ct-page .ct-row--text .ct-row__text{flex:1 1 auto}
+html body .ct-page .ct-row--text .ct-row__text::before{display:none}
+/* תמונת הפתיחה של הפרויקט — גם היא מלאה ולא גבוהה מהמסך */
+html body .ct-page .ct-sum{align-items:end}
+html body .ct-page .ct-sum__cover{aspect-ratio:auto;overflow:visible;display:flex;justify-content:flex-end}
+html body .ct-page .ct-sum__cover img{width:auto;height:auto;max-width:100%;max-height:min(82svh, calc(1000 * var(--u)));object-fit:contain}
+@media (max-width:1099.98px){
+  html body .ct-page .ct-story{gap:56px;margin-top:56px}
+  html body .ct-page .ct-row,html body .ct-page .ct-row:nth-child(even){flex-direction:column;align-items:stretch;gap:18px}
+  html body .ct-page .ct-row__img{max-width:100%}
+  html body .ct-page .ct-row__img img{max-height:75svh}
+  html body .ct-page .ct-row__text{flex:0 0 auto;min-width:0}
+  html body .ct-page .ct-row__text::before{margin-bottom:12px;padding-bottom:8px}
+  html body .ct-page .ct-sum__cover{justify-content:center}
+  html body .ct-page .ct-sum__cover img{max-height:75svh}
+}
