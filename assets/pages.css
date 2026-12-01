@@ -944,3 +944,12 @@ html body .ct-page .ct-q__done-title{font-family:"Axioma","Plinko FS",sans-serif
 /* עמוד הפרויקטים: PROJECTS בירוק המותג, SELECTED באפור */
 html body .ct-page:has([data-filter]) .ct-ph__big{color:var(--gray)}
 html body .ct-page:has([data-filter]) .ct-ph__big > span:not(.w){color:var(--green)}
+
+/* עמוד פרויקט: שם הפרויקט באקסיומה, באותו גודל כמו "בבית עוצר נשימה" במסך הפתיחה (אותה נוסחה: 153 יחידות של מסך הפתיחה במחשב, דרגה 1 × 1.02 בנייד) */
+html body .ct-page:has(.ct-crumbs a[href="projects.html"]) .ct-ph__he{font-family:"Axioma","Plinko FS",sans-serif;font-synthesis:none;font-weight:400;line-height:1;letter-spacing:0}
+@media (min-width:1100px){
+  html body .ct-page:has(.ct-crumbs a[href="projects.html"]) .ct-ph__he{font-size:calc(153 * min(calc(95vw / 1920), calc((100svh - var(--head-h) - 2.5vw) / 1119)))}
+}
+@media (max-width:1099.98px){
+  html body .ct-page:has(.ct-crumbs a[href="projects.html"]) .ct-ph__he{font-size:calc(var(--fs-1) * 1.02)}
+}
