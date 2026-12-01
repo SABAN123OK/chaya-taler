@@ -1157,3 +1157,6 @@ html body .ct-page .ct-article p,html body .ct-page .ct-article li{margin-bottom
    overflow:hidden על העמוד ביטל את ה-sticky — clip חותך באותה צורה בלי לבטל אותו */
 html body .ct-page{overflow:clip}
 @media (min-width:1100px){html body .ct-page .ct-aside{position:sticky;top:calc(var(--head-h) + 32px);align-self:start}}
+/* מאמר: רווח בין סוף המאמר ל-MORE READING — כמו הרווח האחיד בין אזורי האתר */
+@media (min-width:1100px){html body .ct-page .ct-post-body{padding-bottom:calc(240 * var(--u) + 100px)}}
+@media (max-width:1099.98px){html body .ct-page .ct-post-body{padding-bottom:calc(clamp(70px,12vw,120px) + 110px)}}
