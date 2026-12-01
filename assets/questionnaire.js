@@ -1,4 +1,6 @@
-/* שאלון ההתאמה: בדיקת שדות חובה, פס התקדמות, חישוב ניקוד (לחיה בלבד) ושליחה.
+/* שאלון ההתאמה: 4 מסכים (שלבים), בדיקת שדות חובה, פס התקדמות, חישוב ניקוד (לחיה בלבד) ושליחה.
+   שלבים: 1 = "קצת עליכם" + "על הפרויקט", 2 = אופי התהליך והעיצוב, 3 = קבלת החלטות, 4 = דיוק הצרכים + שליחה.
+   בלי JavaScript כל השאלון מוצג בעמוד אחד (הקוד הזה הוא שמחלק אותו).
    שליחה: כרגע אין יעד — בשלב Lovable יוגדר window.CT_FORM_ENDPOINT (או קוד שליחה משלו).
    עד אז הטופס מציג הודעת תודה בלבד, והנתונים נשמרים ב-window.CT_LAST_SUBMISSION לבדיקה. */
 (function () {
@@ -8,7 +10,10 @@
   var bar = document.querySelector('.ct-q__progress span');
   var items = [].slice.call(form.querySelectorAll('.ct-q__item'));
   var reqItems = items.filter(function (el) { return el.hasAttribute('data-req'); });
+  var submitBox = form.querySelector('.ct-q__submit');
+  var ARROW = '<svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
+  /* ---------- תשובות ובדיקה ---------- */
   var valueOf = function (item) {
     var name = item.getAttribute('data-q');
     var checked = form.querySelector('input[name="' + name + '"]:checked');
@@ -30,12 +35,74 @@
     if (name === 'phone') return /^[0-9+\-\s()]{9,16}$/.test(v) && v.replace(/\D/g, '').length >= 9;
     return true;
   };
+  var check = function (list) {
+    return list.filter(function (item) { var ok = isValid(item); item.classList.toggle('is-error', !ok); return !ok; });
+  };
+  var focusItem = function (item) {
+    scrollTo({ top: item.getBoundingClientRect().top + scrollY - 140, behavior: 'smooth' });
+    var f = item.querySelector('input:not([type="radio"]),textarea') || item.querySelector('input');
+    if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 400);
+  };
   var progress = function () {
     var ok = reqItems.filter(isValid).length;
     if (bar) bar.style.transform = 'scaleX(' + (reqItems.length ? ok / reqItems.length : 0) + ')';
   };
 
-  // "אחר": הקלדה בשדה בוחרת אוטומטית את האפשרות
+  /* ---------- חלוקה ל-4 מסכים ---------- */
+  var parts = [].slice.call(form.querySelectorAll('.ct-q__part'));
+  var groups = parts.length >= 5 ? [[0, 1], [2], [3], [4]] : parts.map(function (p, i) { return [i]; });
+  var names = ['על הפרויקט', 'התהליך והעיצוב', 'קבלת החלטות', 'דיוק הצרכים'];
+  var steps = groups.map(function (g, i) {
+    var step = document.createElement('div');
+    step.className = 'ct-q__step';
+    step.setAttribute('data-step', i + 1);
+    form.insertBefore(step, parts[g[0]]);
+    g.forEach(function (pi) { step.appendChild(parts[pi]); });
+    // ניווט בתחתית המסך
+    var nav = document.createElement('div');
+    nav.className = 'ct-q__nav';
+    nav.innerHTML = (i < groups.length - 1 ? '<button type="button" class="ct-btn ct-btn--solid ct-q__next"><span class="ct-btn__label">הבא</span>' + ARROW + '</button>' : '')
+      + (i > 0 ? '<button type="button" class="ct-q__back">חזרה לשלב הקודם</button>' : '');
+    step.appendChild(nav);
+    return step;
+  });
+  form.appendChild(submitBox);
+  // מחוון שלבים בראש הטופס
+  var stepper = document.createElement('ol');
+  stepper.className = 'ct-q__stepper';
+  stepper.setAttribute('aria-label', 'שלבי השאלון');
+  stepper.innerHTML = steps.map(function (s, i) {
+    return '<li><span class="ct-q__stepper-no">0' + (i + 1) + '</span><span class="ct-q__stepper-name">' + (names[i] || '') + '</span></li>';
+  }).join('');
+  form.insertBefore(stepper, steps[0]);
+  form.classList.add('is-stepped');
+
+  var current = 0;
+  var show = function (i, scroll) {
+    current = i;
+    steps.forEach(function (s, k) { s.hidden = k !== i; });
+    submitBox.hidden = i !== steps.length - 1;
+    [].forEach.call(stepper.children, function (li, k) {
+      li.classList.toggle('is-current', k === i);
+      li.classList.toggle('is-done', k < i);
+      if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    if (scroll) scrollTo({ top: form.getBoundingClientRect().top + scrollY - 110, behavior: 'smooth' });
+  };
+  var stepItems = function (i) { return [].slice.call(steps[i].querySelectorAll('.ct-q__item')); };
+
+  form.addEventListener('click', function (e) {
+    if (e.target.closest('.ct-q__next')) {
+      var bad = check(stepItems(current));
+      if (bad.length) { focusItem(bad[0]); return; }
+      show(current + 1, true);
+    } else if (e.target.closest('.ct-q__back')) {
+      show(current - 1, true);
+    }
+  });
+  show(0, false);
+
+  /* ---------- "אחר", התקדמות ---------- */
   form.querySelectorAll('.ct-q__othertext').forEach(function (t) {
     t.addEventListener('input', function () { var r = t.parentNode.querySelector('input[type="radio"]'); if (r) r.checked = true; });
   });
@@ -44,17 +111,28 @@
     if (item && item.classList.contains('is-error') && isValid(item)) item.classList.remove('is-error');
     progress();
   });
-  form.addEventListener('change', progress);
+  form.addEventListener('change', function (e) {
+    var item = e.target.closest('.ct-q__item');
+    if (item && item.classList.contains('is-error') && isValid(item)) item.classList.remove('is-error');
+    progress();
+  });
+  // Enter בשדה טקסט לא שולח את הטופס באמצע — עובר לשלב הבא
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches('input:not([type="radio"])') && current < steps.length - 1) {
+      e.preventDefault();
+      steps[current].querySelector('.ct-q__next').click();
+    }
+  });
   progress();
 
+  /* ---------- שליחה ---------- */
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var bad = items.filter(function (item) { var ok = isValid(item); item.classList.toggle('is-error', !ok); return !ok; });
+    var bad = check(items);
     if (bad.length) {
-      var y = bad[0].getBoundingClientRect().top + scrollY - 120;
-      scrollTo({ top: y, behavior: 'smooth' });
-      var f = bad[0].querySelector('input:not([type="radio"]),textarea') || bad[0].querySelector('input');
-      if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 400);
+      var si = steps.findIndex(function (s) { return s.contains(bad[0]); });
+      if (si !== current) show(si, false);
+      focusItem(bad[0]);
       return;
     }
     // תשובות + ניקוד להערכת מחיר (נשלח לחיה בלבד)
@@ -70,7 +148,7 @@
       family: valueOf(form.querySelector('[data-q="family"]')) };
     window.CT_LAST_SUBMISSION = payload;
 
-    var btn = form.querySelector('button[type="submit"]');
+    var btn = submitBox.querySelector('button[type="submit"]');
     var finish = function () {
       form.hidden = true; done.hidden = false;
       if (bar) bar.style.transform = 'scaleX(1)';
