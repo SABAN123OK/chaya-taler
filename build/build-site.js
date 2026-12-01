@@ -307,7 +307,7 @@ function buildProjects() {
         <button type="button" data-type="business" aria-pressed="false">פרויקטים עסקיים</button>
       </div>
       <div class="ct-pgrid">
-        ${S.projects.map((p, i) => projCard(p, i, { cat: true })).join('\n        ')}
+        ${S.projects.map((p, i) => projCard(p, i)).join('\n        ')}
       </div>
   </section>
 ` + CTA2 + pageClose();
