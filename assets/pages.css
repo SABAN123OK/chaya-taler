@@ -1061,3 +1061,12 @@ html body .ct-page .ct-q__stepper{position:sticky;top:calc(var(--head-h) + 2px);
 @media (max-width:1099.98px){html body .ct-page .ct-q__stepper{margin-inline:-20px;padding:12px 20px 10px}}
 /* בעמוד השאלון: overflow:hidden על העמוד מבטל את ה-sticky — clip חוסם גלילה לצדדים בלי לשבור אותו */
 html body .ct-page:has(.ct-q__form){overflow:visible;overflow-x:clip}
+/* עמוד פרויקט: עמודת הכיתוב מעט רחבה יותר (הטקסט רציף) */
+@media (min-width:1100px){
+  html body .ct-page .ct-row__text{flex-basis:calc(460 * var(--u))}
+  html body .ct-page .ct-row__img{max-width:calc(100% - 64 * var(--u) - 460 * var(--u))}
+  html body .ct-page .ct-row--solo .ct-row__img,html body .ct-page .ct-pair .ct-row__img{max-width:100%}
+}
+/* טקסט שעומד לבדו (בלי תמונה) — צמוד לימין הגריד */
+html body .ct-page .ct-row--text{margin:0 0 0 auto;align-self:flex-start;max-width:calc(820 * var(--u))}
+@media (max-width:1099.98px){html body .ct-page .ct-row--text{max-width:none}}

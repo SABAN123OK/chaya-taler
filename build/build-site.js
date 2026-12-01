@@ -320,13 +320,15 @@ function buildProjects() {
 const IMG_SIZES = (() => { try { return require('./img-sizes.json'); } catch { return {}; } })();
 const isPortrait = (src) => { const d = IMG_SIZES[src]; return !!d && d[1] / d[0] > 1.15; };
 const sizeAttr = (src) => { const d = IMG_SIZES[src]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
+// כיתובי התמונות: שבירות השורה הידניות מהאתר הישן (כל 2–3 מילים) הופכות לטקסט רציף; פסקאות נשמרות
+const flow = (html) => html.replace(/<br\s*\/?>\s*/gi, ' ').replace(/ +(<\/p>|$)/g, '$1');
 function storyRows(blocks) {
   const rows = [];
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i], n = blocks[i + 1];
-    if (b.type === 'image' && n && n.type === 'html') { rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.src, '', sizeAttr(b.src))}</figure><div class="ct-row__text ct-body">${n.html}</div></div>` }); i++; }
+    if (b.type === 'image' && n && n.type === 'html') { rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.src, '', sizeAttr(b.src))}</figure><div class="ct-row__text ct-body">${flow(n.html)}</div></div>` }); i++; }
     else if (b.type === 'image') rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.src, '', sizeAttr(b.src))}</figure></div>` });
-    else rows.push({ portrait: false, html: `<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${b.html}</div></div>` });
+    else rows.push({ portrait: false, html: `<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${flow(b.html)}</div></div>` });
   }
   // שתי תמונות צרות ברצף — זוג אחד (במחשב: זו ליד זו; בנייד: אחת מתחת לשנייה כרגיל)
   const out = [];
