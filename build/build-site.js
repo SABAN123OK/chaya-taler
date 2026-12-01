@@ -338,9 +338,22 @@ function storyRows(blocks) {
   }
   return out.join('\n      ');
 }
+// קרדיטים בסוף פרויקט ("קרדיטים:" / "קרדיטים לספקים:" ואחריו "תפקיד- שם" בכל שורה):
+// יוצאים מרצף התמונות (התמונה שלפניהם נשארת כתמונה רגילה של הפרויקט) ומוצגים כשורת סעיפים מעל ההמלצה
+const isCredits = (b) => b.type === 'html' && /^\s*קרדיטים/.test(b.html.replace(/<[^>]+>/g, ''));
+function creditsHtml(b) {
+  const lines = b.html.split(/<br\s*\/?>|\n/i).map(l => l.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+  const title = lines.shift().replace(/:\s*$/, '');
+  const items = lines.map(l => { const m = l.match(/^(.+?)\s*[-–]\s*(.+)$/); return m ? [m[1].trim(), m[2].trim()] : ['', l]; });
+  return `<section class="ct-credits" data-reveal="fade" aria-label="${title}">
+      <h2 class="ct-credits__t">${title}</h2>
+      <dl class="ct-credits__list">${items.map(([k, v]) => `<div class="ct-credits__item">${k ? `<dt>${k}</dt>` : ''}<dd>${v}</dd></div>`).join('')}</dl>
+    </section>`;
+}
 function buildProject(p, i) {
   const prev = S.projects[(i - 1 + S.projects.length) % S.projects.length], next = S.projects[(i + 1) % S.projects.length];
-  const blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === p.cover));
+  const credits = p.blocks.filter(isCredits);
+  const blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === p.cover) && !isCredits(b));
   const desc = p.summary.join(' ').slice(0, 155);
   return head(`${p.title} | פרויקטים | חיה טאלר`, desc, 'projects.html') + pageOpen()
     + ph({ crumbs: `<nav aria-label="פירורי לחם"><a href="index.html">ראשי</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><a href="projects.html">פרויקטים</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><span aria-current="page">${p.title}</span></nav>`, he: p.title })
@@ -352,7 +365,8 @@ function buildProject(p, i) {
     <div class="ct-story">
       ${storyRows(blocks)}
     </div>
-    ${p.quote ? `<blockquote class="ct-quote-box${p.quote.length > 420 ? ' ct-quote-box--long' : ''}" data-reveal="fade"><span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span><p class="ct-quote-box__text">${p.quote.split('\n').map(esc).join('<br>')}</p><p class="ct-quote-box__by">מה הלקוחות אומרים</p></blockquote>` : ''}
+    ${credits.map(creditsHtml).join('\n    ')}
+    ${p.quote ?`<blockquote class="ct-quote-box${p.quote.length > 420 ? ' ct-quote-box--long' : ''}" data-reveal="fade"><span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span><p class="ct-quote-box__text">${p.quote.split('\n').map(esc).join('<br>')}</p><p class="ct-quote-box__by">מה הלקוחות אומרים</p></blockquote>` : ''}
     <nav class="ct-pnav" aria-label="פרויקטים נוספים">
       <a href="${projUrl(prev)}"><small>לפרויקט הקודם</small><strong>${prev.title}</strong></a>
       <a href="${projUrl(next)}"><small>לפרויקט הבא</small><strong>${next.title}</strong></a>

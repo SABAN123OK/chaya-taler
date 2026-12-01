@@ -1070,3 +1070,18 @@ html body .ct-page:has(.ct-q__form){overflow:visible;overflow-x:clip}
 /* טקסט שעומד לבדו (בלי תמונה) — צמוד לימין הגריד */
 html body .ct-page .ct-row--text{margin:0 0 0 auto;align-self:flex-start;max-width:calc(820 * var(--u))}
 @media (max-width:1099.98px){html body .ct-page .ct-row--text{max-width:none}}
+
+/* עמוד פרויקט: קרדיטים כשורת סעיפים לרוחב, מעל ההמלצה — תפקיד קטן באפור, ומתחתיו השם */
+html body .ct-page .ct-credits{margin-top:calc(150 * var(--u));padding-top:calc(40 * var(--u));border-top:1px solid var(--line)}
+html body .ct-page .ct-credits__t{font-size:var(--fs-5);font-weight:700;letter-spacing:.08em;color:var(--gold);margin:0 0 calc(32 * var(--u))}
+html body .ct-page .ct-credits__list{display:flex;flex-wrap:wrap;gap:calc(28 * var(--u)) calc(64 * var(--u));margin:0}
+html body .ct-page .ct-credits__item{display:flex;flex-direction:column;gap:6px;min-width:0}
+html body .ct-page .ct-credits__item dt{font-size:var(--fs-5);color:var(--gray);margin:0}
+html body .ct-page .ct-credits__item dd{font-size:var(--fs-4);color:var(--dark);font-weight:700;margin:0}
+html body .ct-page .ct-credits + .ct-quote-box{margin-top:calc(110 * var(--u))}
+@media (max-width:1099.98px){
+  html body .ct-page .ct-credits{margin-top:64px;padding-top:24px}
+  html body .ct-page .ct-credits__t{margin-bottom:18px}
+  html body .ct-page .ct-credits__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+  html body .ct-page .ct-credits + .ct-quote-box{margin-top:56px}
+}
