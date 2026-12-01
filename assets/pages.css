@@ -1091,3 +1091,33 @@ html body .ct-page .ct-q__stepper li{padding-top:16px;gap:6px}
 @media (max-width:1099.98px){html body .ct-page .ct-q__stepper{gap:16px}}
 /* מחוון השלבים: בלי הקו הדק בתחתית */
 html body .ct-page .ct-q__stepper{box-shadow:none;border-bottom:0}
+
+/* ---------- לקוחות מספרים: כרטיסי המלצות (2 בשורה במחשב) ---------- */
+.ct-tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(72 * var(--u));align-items:start;direction:rtl}
+.ct-tcard{background:#eeeeee;direction:rtl;display:grid;grid-template-columns:calc(272 * var(--u)) minmax(0,1fr);gap:calc(34 * var(--u));padding:calc(42 * var(--u)) calc(58 * var(--u)) calc(48 * var(--u))}
+.ct-tcard__side{display:flex;flex-direction:column;align-items:stretch;text-align:right}
+.ct-tcard__mark{display:block;font-family:"Plinko FS",sans-serif;font-weight:900;color:var(--gold);font-size:calc(150 * var(--u));line-height:.62;height:calc(52 * var(--u));overflow:visible;text-align:right}
+html body .ct-page .ct-tcard__title{font-weight:700;color:var(--text);font-size:var(--fs-4);line-height:1.2;margin:calc(26 * var(--u)) 0 calc(10 * var(--u))}
+.ct-tcard__img{margin:0;aspect-ratio:272/302;overflow:hidden;background:#e2ded8}
+.ct-tcard__img img{display:block;width:100%;height:100%;object-fit:cover}
+html body .ct-page .ct-tcard__who{font-weight:700;color:var(--gold);font-size:var(--fs-4);line-height:1.25;margin:calc(20 * var(--u)) 0 0}
+html body .ct-page .ct-tcard__proj{display:inline-block;margin-top:6px;color:var(--green);font-size:var(--fs-5);text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start}
+.ct-tcard__body{padding-top:calc(95 * var(--u));min-width:0}
+html body .ct-page .ct-tcard__text{max-height:calc(1.3em * 16);overflow:hidden;line-height:1.3}
+html body .ct-page .ct-tcard__text p{margin:0 0 .45em;line-height:1.3}
+.ct-tcard.is-open .ct-tcard__text{max-height:none}
+html body .ct-page .ct-tcard__more{background:none;border:0;padding:0;margin-top:calc(24 * var(--u));color:var(--green);font-family:inherit;font-weight:700;font-size:var(--fs-4);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.ct-tcard__more[hidden]{display:none}
+.ct-tcard.is-open .ct-tcard__more span[aria-hidden]{transform:rotate(90deg)}
+.ct-tcard__more:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+@media (max-width:1099.98px){
+  .ct-tcards{grid-template-columns:1fr;gap:24px}
+  .ct-tcard{grid-template-columns:1fr;gap:0;padding:28px 22px 30px}
+  .ct-tcard__mark{font-size:110px;height:40px}
+  html body .ct-page .ct-tcard__title{margin:18px 0 12px}
+  .ct-tcard__img{aspect-ratio:4/3}
+  html body .ct-page .ct-tcard__who{margin-top:14px}
+  .ct-tcard__body{padding-top:16px}
+  html body .ct-page .ct-tcard__text{max-height:calc(1.3em * 10)}
+  html body .ct-page .ct-tcard__more{margin-top:16px}
+}

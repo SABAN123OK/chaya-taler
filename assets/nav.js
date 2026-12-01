@@ -52,3 +52,21 @@
   function setSbw(){ document.documentElement.style.setProperty('--sbw', (window.innerWidth - document.documentElement.clientWidth) + 'px'); }
   setSbw(); window.addEventListener('resize', setSbw); window.addEventListener('load', setSbw);
 })();
+
+/* לקוחות מספרים: "להמשך ההמלצה" — פותח את הטקסט המלא; הכפתור מוצג רק כשהטקסט באמת נחתך */
+(function(){
+  var cards=document.querySelectorAll('.ct-tcard'); if(!cards.length) return;
+  [].forEach.call(cards,function(card){
+    var t=card.querySelector('.ct-tcard__text'), b=card.querySelector('.ct-tcard__more'); if(!t||!b) return;
+    var label=b.querySelector('.ct-tcard__more-label');
+    function check(){ if(card.classList.contains('is-open')) return; b.hidden = t.scrollHeight <= t.clientHeight+2; }
+    check(); window.addEventListener('resize',check); window.addEventListener('load',check);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(check);
+    b.addEventListener('click',function(){
+      var open=card.classList.toggle('is-open');
+      b.setAttribute('aria-expanded',open?'true':'false');
+      label.textContent=open?'סגירת ההמלצה':'להמשך ההמלצה';
+      if(!open){ var r=card.getBoundingClientRect(); if(r.top<0) window.scrollBy(0,r.top-100); }
+    });
+  });
+})();

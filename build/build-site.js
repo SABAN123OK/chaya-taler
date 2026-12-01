@@ -541,23 +541,36 @@ function storyHtml(text) {
 }
 function buildTestimonials() {
   const byId = new Map(ALL_PROJECTS.map(p => [p.id, p]));
+  const CARDS = window.TESTIMONIAL_CARDS || {};
+  // לכרטיסים בלי פרויקט מקושר — תמונות מעבודות אחרות של חיה (להחלפה בתמונות של הבית עצמו כשיהיו)
+  const FALLBACK = ['images/hero/hero-1.webp', 'images/living-room.jpg', 'images/hero/hero-3.webp', 'images/bedroom.jpg', 'images/hero/hero-5.webp', 'images/proj-1.jpg', 'images/hero/hero-6.jpg', 'images/proj-3.jpg', 'images/hero/hero-2.jpg'];
+  let fb = 0;
   const items = TESTIMONIALS.map(t => {
     const proj = t.project ? byId.get(t.project) : null;
     const text = t.fromProject ? (proj && proj.quote) : t.text;
     if (!text) return '';
+    const card = CARDS[t.id] || {};
     const shown = proj && !HIDDEN_PROJECTS.has(proj.id); // לפרויקט מוסתר: ההמלצה נשארת, בלי קישור
-    const projLink = shown ? `<a class="ct-story__proj" href="${projUrl(proj)}">לפרויקט: ${esc(proj.title)}</a>` : '';
-    const who = t.name || (shown ? 'לקוחות הפרויקט' : '');
-    return `      <article class="ct-story ct-body" data-reveal="fade" id="${t.id}">
-        <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
-        <div class="ct-story__text">${storyHtml(text)}</div>
-        ${who || projLink ? `<footer class="ct-story__by">${who ? `<strong>${esc(who)}</strong>` : ''}${projLink}</footer>` : ''}
+    const projLink = shown ? `<a class="ct-tcard__proj" href="${projUrl(proj)}">לפרויקט: ${esc(proj.title)}</a>` : '';
+    const who = card.who || t.name || (shown ? 'לקוחות הפרויקט' : '');
+    const src = (proj && proj.cover) || FALLBACK[fb++ % FALLBACK.length];
+    return `      <article class="ct-tcard" id="${t.id}" data-reveal="fade">
+        <div class="ct-tcard__side">
+          <span class="ct-tcard__mark" aria-hidden="true">&rdquo;</span>
+          ${card.title ? `<h2 class="ct-tcard__title">${esc(card.title)}</h2>` : ''}
+          <figure class="ct-tcard__img"><img src="${src}" alt="" loading="lazy"></figure>
+          ${who ? `<p class="ct-tcard__who">${esc(who)}</p>` : ''}${projLink}
+        </div>
+        <div class="ct-tcard__body">
+          <div class="ct-tcard__text ct-body" id="txt-${t.id}">${storyHtml(text)}</div>
+          <button class="ct-tcard__more" type="button" aria-expanded="false" aria-controls="txt-${t.id}" hidden><span class="ct-tcard__more-label">להמשך ההמלצה</span> <span aria-hidden="true">&lsaquo;</span></button>
+        </div>
       </article>`;
   }).filter(Boolean);
   return head('לקוחות מספרים | חיה טאלר', 'ההמלצות המלאות של לקוחות חיה טאלר — במילים שלהם, כמו שנכתבו.', 'testimonials.html') + pageOpen()
     + ph({ kicker: 'לקוחות מספרים', big: 'KIND<br><span>WORDS</span>', lead: '<p>ההמלצות המלאות, במילים של הלקוחות עצמם — כמו שנכתבו לחיה.</p>' })
     + `  <section class="ct-wrap ct-sec">
-    <div class="ct-stories">
+    <div class="ct-tcards">
 ${items.join('\n')}
     </div>
   </section>
