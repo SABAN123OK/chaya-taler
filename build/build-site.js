@@ -576,13 +576,17 @@ function buildQuestionnaire() {
       </section>`).join('\n');
   return head('שאלון התאמה | חיה טאלר', 'שאלון ההתאמה של חיה טאלר — אדריכלות ועיצוב פנים. כמה תשובות קצרות שיעזרו לנו להבין אתכם ואת הפרויקט שלכם לעומק.', 'questionnaire.html') + pageOpen()
     + `  <div class="ct-q__progress" aria-hidden="true"><span></span></div>
-  <section class="ct-q ct-wrap" id="top">
-    <header class="ct-q__head">
+  <section class="ct-qhero" id="top">
+    <img class="ct-qhero__bg" src="images/wide-room.jpg" alt="" aria-hidden="true">
+    <div class="ct-qhero__shade" aria-hidden="true"></div>
+    <header class="ct-q__head ct-qhero__inner">
       <p class="ct-q__eyebrow">LET'S BEGIN</p>
       <h1 class="ct-q__title">שאלון התאמה</h1>
       <div class="ct-q__intro ct-body">${Q.intro.map((t) => `<p>${t}</p>`).join('')}</div>
       <p class="ct-q__legend">שאלות המסומנות ב-${star} הן שאלות חובה</p>
     </header>
+  </section>
+  <section class="ct-q ct-wrap">
     <form class="ct-q__form" novalidate>
 ${parts}
       <div class="ct-q__submit">

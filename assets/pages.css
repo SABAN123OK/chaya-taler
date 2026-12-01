@@ -990,3 +990,24 @@ html body .ct-page .ct-sum__cover img{width:auto;height:auto;max-width:100%;max-
   html body .ct-page .ct-sum__cover{justify-content:center}
   html body .ct-page .ct-sum__cover img{max-height:75svh}
 }
+
+/* שאלון: כותרת עליונה על רקע תמונה עם גוון כהה (בצבע הכהה של האתר), לכל רוחב התוכן */
+html body .ct-page .ct-qhero{position:relative;overflow:hidden;margin:var(--head-h) calc(50% - (100vw - var(--sbw, 0px)) / 2 + 2.5vw) 0;
+  padding:calc(150 * var(--u)) 0 calc(140 * var(--u))}
+.ct-qhero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.ct-qhero__shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(38,41,36,.86) 0%,rgba(38,41,36,.74) 55%,rgba(38,41,36,.62) 100%)}
+html body .ct-page .ct-qhero__inner{position:relative;z-index:1;max-width:calc(1000 * var(--u));margin-inline:auto}
+html body .ct-page .ct-qhero .ct-q__eyebrow{color:#a9bdb7}
+html body .ct-page .ct-qhero .ct-q__title{color:#fff}
+html body .ct-page .ct-qhero .ct-q__intro{color:rgba(255,255,255,.88)}
+html body .ct-page .ct-qhero .ct-q__intro p{color:inherit}
+html body .ct-page .ct-qhero .ct-q__legend{color:rgba(255,255,255,.65)}
+html body .ct-page .ct-qhero .ct-q__req{color:#a9bdb7}
+/* הטופס מתחיל אחרי הבאנר */
+html body .ct-page .ct-qhero + .ct-q{padding-top:calc(30 * var(--u))}
+@media (max-width:1099.98px){
+  html body .ct-page .ct-qhero{margin:var(--head-h) 0 0;padding:56px 20px 52px}
+  html body .ct-page .ct-qhero + .ct-q{padding-top:8px}
+}
+html body .ct-page .ct-qhero + .ct-q .ct-q__part:first-child{border-top:0;margin-top:calc(70 * var(--u));padding-top:0}
+@media (max-width:1099.98px){html body .ct-page .ct-qhero + .ct-q .ct-q__part:first-child{margin-top:40px}}
