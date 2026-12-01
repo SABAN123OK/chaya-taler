@@ -1093,7 +1093,10 @@ html body .ct-page .ct-q__stepper li{padding-top:16px;gap:6px}
 html body .ct-page .ct-q__stepper{box-shadow:none;border-bottom:0}
 
 /* ---------- לקוחות מספרים: כרטיסי המלצות (2 בשורה במחשב) ---------- */
-.ct-tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(72 * var(--u));align-items:start;direction:rtl}
+/* שני טורים מדורגים: הטור השמאלי מתחיל נמוך יותר; כל טור גדל לבד כשפותחים המלצה */
+.ct-tcards{display:flex;gap:calc(120 * var(--u));align-items:flex-start;direction:rtl}
+.ct-tcards__col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:calc(130 * var(--u))}
+.ct-tcards__col--offset{margin-top:calc(150 * var(--u))}
 .ct-tcard{background:#eeeeee;direction:rtl;display:grid;grid-template-columns:calc(272 * var(--u)) minmax(0,1fr);gap:calc(34 * var(--u));padding:calc(42 * var(--u)) calc(58 * var(--u)) calc(48 * var(--u))}
 .ct-tcard__side{display:flex;flex-direction:column;align-items:stretch;text-align:right}
 .ct-tcard__mark{display:block;font-family:"Plinko FS",sans-serif;font-weight:900;color:var(--gold);font-size:calc(150 * var(--u));line-height:.62;height:calc(52 * var(--u));overflow:visible;text-align:right}
@@ -1111,7 +1114,10 @@ html body .ct-page .ct-tcard__more{background:none;border:0;padding:0;margin-top
 .ct-tcard.is-open .ct-tcard__more span[aria-hidden]{transform:rotate(90deg)}
 .ct-tcard__more:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 @media (max-width:1099.98px){
-  .ct-tcards{grid-template-columns:1fr;gap:24px}
+  .ct-tcards{display:flex;flex-direction:column;gap:24px}
+  .ct-tcards__col{display:contents}
+  .ct-tcards__col--offset{margin-top:0}
+  .ct-tcard{order:var(--o)}
   .ct-tcard{grid-template-columns:1fr;gap:0;padding:28px 22px 30px}
   .ct-tcard__mark{font-size:110px;height:40px}
   html body .ct-page .ct-tcard__title{margin:18px 0 12px}

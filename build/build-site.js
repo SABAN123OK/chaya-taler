@@ -584,12 +584,17 @@ function buildTestimonials() {
           <button class="ct-tcard__more" type="button" aria-expanded="false" aria-controls="txt-${t.id}" hidden><span class="ct-tcard__more-label">להמשך ההמלצה</span> <span aria-hidden="true">&lsaquo;</span></button>
         </div>
       </article>`;
-  }).filter(Boolean);
+  }).filter(Boolean).map((html, i) => html.replace('<article class="ct-tcard"', `<article class="ct-tcard" style="--o:${i}"`)); // --o: הסדר המקורי (לנייד, טור אחד)
   return head('לקוחות מספרים | חיה טאלר', 'ההמלצות המלאות של לקוחות חיה טאלר — במילים שלהם, כמו שנכתבו.', 'testimonials.html') + pageOpen()
     + ph({ kicker: 'לקוחות מספרים', big: 'KIND<br><span>WORDS</span>', lead: '<p>ההמלצות המלאות, במילים של הלקוחות עצמם — כמו שנכתבו לחיה.</p>' })
     + `  <section class="ct-wrap ct-sec">
     <div class="ct-tcards">
-${items.join('\n')}
+      <div class="ct-tcards__col">
+${items.filter((x, i) => i % 2 === 0).join('\n')}
+      </div>
+      <div class="ct-tcards__col ct-tcards__col--offset">
+${items.filter((x, i) => i % 2 === 1).join('\n')}
+      </div>
     </div>
   </section>
 ` + CTA2 + pageClose();
