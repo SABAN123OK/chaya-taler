@@ -118,7 +118,8 @@ const body = between(design, '<main class="ct-page" id="ct-page">', '</main>')
   .replace(/\s*<a class="ct-btn ct-btn--ghost"[^>]*>[\s\S]*?<\/a>/, '');
 let CTA2 = between(body, '<!-- ===== CTA 2 ===== -->', '<!-- ===== FOOTER ===== -->')
   .replace('https://wa.me/972500000000', S.whatsapp)
-  .replace('href="#contact" data-magnetic><span class="ct-btn__label">לתיאום', 'href="contact.html" data-magnetic><span class="ct-btn__label">לתיאום')
+  // כפתור האזור "הבית שלכם ראוי..." בכל העמודים: לשאלון ההתאמה (כמו בדף הבית)
+  .replace('href="#contact" data-magnetic><span class="ct-btn__label">לתיאום פגישת היכרות</span>', 'href="questionnaire.html" data-magnetic><span class="ct-btn__label">לחצו כאן לשאלון התאמה</span>')
   .replace('class="ct-badge" href="#contact"', 'class="ct-badge" href="contact.html"');
 const CONTACT = (opts = {}) => {
   let s = between(body, '<!-- ===== CONTACT / CTA ===== -->', '<!-- ===== MANIFESTO ===== -->');
