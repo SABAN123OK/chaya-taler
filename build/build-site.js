@@ -556,7 +556,7 @@ function buildViz() {
 function buildContact() {
   return head('יצירת קשר | חיה טאלר', `צרו קשר עם חיה טאלר — אדריכלות ועיצוב פנים. טלפון ${S.phone}, ${S.email}.`, 'contact.html') + pageOpen()
     + ph({ kicker: 'יצירת קשר', big: "LET'S<br><span>TALK</span>", lead: '<p>רוצה לדבר איתי על הפרויקט שלך? מזמינה אותך למלא את הטופס, להתקשר או לשלוח הודעה, ואחזור אליך בהקדם.</p>' })
-    + CONTACT_SIMPLE() + CTA2 + pageClose();
+    + CONTACT_SIMPLE() + pageClose(); // בלי האזור "הבית שלכם ראוי..." בעמוד הזה (בקשת הלקוחה)
 }
 // עמוד יצירת קשר: טופס פנייה פשוט (שם, טלפון, נושא, הודעה) + קולאז' 6 תמונות מעבודות הסטודיו
 function CONTACT_SIMPLE() {
