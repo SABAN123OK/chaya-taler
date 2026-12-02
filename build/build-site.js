@@ -588,7 +588,7 @@ ${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-col
               <div class="ct-field"><input id="cf-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required pattern="[0-9+\\-\\s]{9,15}"><label for="cf-phone">טלפון *</label><span class="ct-field__err">נא להזין מספר טלפון תקין</span></div>
               <div class="ct-field"><input id="cf-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="cf-email">אימייל *</label><span class="ct-field__err">נא להזין כתובת אימייל תקינה</span></div>
             </div>
-            <div class="ct-field"><textarea id="cf-msg" name="message" rows="4" placeholder=" "></textarea><label for="cf-msg">הודעה</label></div>
+            <div class="ct-field"><textarea id="cf-msg" name="message" rows="2" placeholder=" "></textarea><label for="cf-msg">הודעה</label></div>
             <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שליחה</span>${ARROW_SVG}</button>
             <p class="ct-form__note">הפרטים נשמרים אצלנו בלבד ומשמשים רק לחזרה אליכם.</p>
           </form>

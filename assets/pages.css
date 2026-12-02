@@ -1206,3 +1206,6 @@ html body .ct-page .ct-cform__q-text strong{display:block;font-weight:700;color:
 
 /* יצירת קשר: הכותרת "מזמינה אתכם למלא את הטופס..." באקסיומה */
 html body .ct-page .ct-cform__title,html body .ct-page .ct-cform__title *{font-family:"Axioma","Plinko FS",sans-serif;font-weight:400;font-synthesis:none}
+
+/* יצירת קשר: שדה ההודעה בגובה 2 שורות */
+html body .ct-page .ct-cform .ct-field textarea{min-height:0;height:calc(2 * 1.35em + 36px);line-height:1.35}
