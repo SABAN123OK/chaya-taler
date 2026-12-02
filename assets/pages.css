@@ -1209,3 +1209,203 @@ html body .ct-page .ct-cform__title,html body .ct-page .ct-cform__title *{font-f
 
 /* יצירת קשר: שדה ההודעה בגובה 2 שורות */
 html body .ct-page .ct-cform .ct-field textarea{min-height:0;height:calc(2 * 1.35em + 36px);line-height:1.35}
+
+/* ===================== דף הפרוגרמה (program.html) — דף נחיתה למעצבות =====================
+   שפת האתר: אקסיומה לכותרות, פלינקו לטקסט, Kanit למספר הענק, ירוק/זהב/כהה (#262924). */
+.ct-pg{--pg-w:calc(1180 * var(--u));--dark2:#262924}
+.ct-pg .ct-pg-sec{max-width:var(--pg-w);margin:0 auto;padding:calc(130 * var(--u)) 0 0}
+.ct-pg__eyebrow{direction:ltr;text-align:right;font-size:var(--fs-5);letter-spacing:.3em;color:var(--green);margin:0}
+.ct-pg__kicker{font-family:"Axioma","Plinko FS",sans-serif;font-synthesis:none;font-size:var(--fs-3);color:var(--green);margin:0 0 calc(18 * var(--u))}
+html body .ct-page .ct-pg__h2{font-family:"Axioma","Plinko FS",sans-serif;font-synthesis:none;font-weight:400;font-size:var(--fs-2);line-height:1.15;color:var(--dark);margin:0 0 calc(24 * var(--u))}
+.ct-pg__center{text-align:center}
+.ct-pg__no{display:block;direction:ltr;text-align:right;font-size:var(--fs-5);letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+.ct-pg__textlink{color:var(--green);font-size:var(--fs-4);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.ct-pg__textlink--light{color:#fff}
+html body .ct-page.ct-pg .ct-btn{width:auto;min-width:0;padding:15px 34px;gap:24px}
+html body .ct-page.ct-pg .ct-btn .ct-btn__arrow{width:32px}
+html body .ct-page.ct-pg .ct-btn--light{background:#d9d9d9;border-color:#d9d9d9;color:var(--dark2)}
+html body .ct-page.ct-pg .ct-btn--light .ct-btn__arrow{color:var(--dark2)}
+html body .ct-page.ct-pg .ct-btn--light:hover,html body .ct-page.ct-pg .ct-btn--light:focus-visible{color:#fff;border-color:var(--green)}
+html body .ct-page.ct-pg .ct-btn--light:hover .ct-btn__arrow{color:#fff}
+/* הדר מינימלי */
+.ct-pg-head{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--head-h);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+  padding:5px 2.5vw;background:#fff;box-shadow:0 1px 0 rgba(181,189,183,.5)}
+.ct-pg-head__logo img{display:block;height:calc(var(--head-h) - 18px);width:auto}
+.ct-pg-head__cta{order:-1;font-size:var(--fs-4);color:var(--dark2);text-decoration:none;border:1px solid var(--dark2);padding:6px 18px;transition:background-color .3s,color .3s}
+.ct-pg-head__cta:hover,.ct-pg-head__cta:focus-visible{background:var(--dark2);color:#fff}
+/* פתיחה */
+html body .ct-page .ct-pg-hero{position:relative;margin:var(--head-h) calc(50% - (100vw - var(--sbw, 0px)) / 2 + 2.5vw) 0;background:var(--dark2);color:#fff;overflow:hidden}
+.ct-pg-hero__inner{max-width:calc(1500 * var(--u));margin:0 auto;padding:calc(120 * var(--u)) 6% calc(130 * var(--u));display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:calc(90 * var(--u));align-items:center}
+.ct-pg-hero .ct-pg__eyebrow{color:#a9bdb7}
+html body .ct-page .ct-pg-hero__title{font-family:"Axioma","Plinko FS",sans-serif;font-synthesis:none;font-weight:400;font-size:calc(var(--fs-1) * .62);line-height:1.12;color:#fff;margin:calc(22 * var(--u)) 0 calc(30 * var(--u))}
+.ct-pg-hero__lead{font-size:var(--fs-4);line-height:1.5;color:rgba(255,255,255,.82);max-width:calc(620 * var(--u));margin:0}
+.ct-pg-hero__btns{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:calc(46 * var(--u))}
+/* מסגרת "מחשב" לצילומי המסך */
+.ct-pg-device{margin:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(0,0,0,.35)}
+.ct-pg-device__bar{display:flex;gap:6px;padding:10px 12px;background:#eef0ef;direction:ltr}
+.ct-pg-device__bar i{width:9px;height:9px;border-radius:50%;background:#c9cfcc}
+.ct-pg-device img{display:block;width:100%;height:auto}
+.ct-pg-hero .ct-pg-device{transform:rotate(-1.5deg)}
+/* ציטוטי הלקוחה */
+.ct-pg-quotes__intro{font-family:"Axioma","Plinko FS",sans-serif;font-size:var(--fs-2);color:var(--dark);text-align:center;margin:0 0 calc(50 * var(--u))}
+.ct-pg-quotes__list{display:flex;flex-direction:column;align-items:center;gap:calc(18 * var(--u))}
+.ct-pg-bubble{position:relative;margin:0;max-width:calc(820 * var(--u));background:#f3f4f2;border-radius:22px 22px 4px 22px;padding:calc(30 * var(--u)) calc(40 * var(--u))}
+.ct-pg-bubble p{margin:0;font-size:var(--fs-3);line-height:1.35;color:var(--dark)}
+.ct-pg-bubble:nth-of-type(2){align-self:flex-start;border-radius:22px 22px 22px 4px}
+.ct-pg-bubble:nth-of-type(1){align-self:flex-end}
+.ct-pg-bubble--fav{background:var(--green)}
+.ct-pg-bubble--fav p{color:#fff}
+.ct-pg-bubble__tag{position:absolute;top:-14px;right:28px;background:var(--gold);color:#fff;font-size:var(--fs-5);padding:3px 12px}
+.ct-pg-quotes__or{font-size:var(--fs-5);letter-spacing:.2em;color:var(--gray)}
+/* 80% */
+.ct-pg-stat{text-align:center}
+.ct-pg-stat__row{display:flex;align-items:center;justify-content:center;gap:calc(50 * var(--u));text-align:right}
+.ct-pg-stat__num{font-family:"Kanit","Plinko FS",sans-serif;font-weight:400;font-size:calc(var(--fs-1) * 1.9);line-height:.9;color:var(--green);margin:0;direction:ltr;letter-spacing:-.03em}
+.ct-pg-stat__text{font-family:"Axioma","Plinko FS",sans-serif;font-size:var(--fs-3);line-height:1.3;color:var(--dark);max-width:calc(520 * var(--u));margin:0}
+.ct-pg-stat__body{max-width:calc(680 * var(--u));margin:calc(56 * var(--u)) auto 0}
+html body .ct-page .ct-pg-stat__body p{margin:0 0 .5em}
+/* הסיוט */
+.ct-pg-pain__card{border:1px solid var(--line);padding:calc(70 * var(--u)) calc(80 * var(--u))}
+.ct-pg-pain__lead{color:var(--gray);max-width:calc(760 * var(--u));margin:0 0 calc(34 * var(--u))}
+.ct-pg-pain__list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px calc(40 * var(--u))}
+.ct-pg-pain__list li{font-size:var(--fs-4);color:var(--dark);padding-right:28px;position:relative}
+.ct-pg-pain__list li::before{content:"";position:absolute;right:0;top:.55em;width:14px;height:1px;background:#a8503a}
+.ct-pg-pain__client{margin:calc(46 * var(--u)) 0 0;font-family:"Axioma","Plinko FS",sans-serif;font-size:var(--fs-3);color:var(--dark)}
+.ct-pg-pain__client span{display:block;font-family:"Plinko FS",sans-serif;font-size:var(--fs-4);color:var(--gray);margin-bottom:6px}
+/* הפתרון */
+.ct-pg-sol{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:calc(90 * var(--u));align-items:center}
+.ct-pg-sol__img{margin:0;aspect-ratio:4/5;overflow:hidden;background:#ebe7e1}
+.ct-pg-sol__img img{width:100%;height:100%;object-fit:cover;display:block}
+.ct-pg-sol__text .ct-body{margin:0}
+html body .ct-page .ct-pg-sol__name{font-family:"Axioma","Plinko FS",sans-serif;font-synthesis:none;font-weight:400;font-size:var(--fs-2);color:var(--green);line-height:1.15;margin:calc(10 * var(--u)) 0 calc(24 * var(--u))}
+.ct-pg-sol__p3{margin-bottom:calc(40 * var(--u)) !important}
+/* מה יוצא לך */
+.ct-pg-ben__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(28 * var(--u));margin-top:calc(40 * var(--u))}
+.ct-pg-ben__card{grid-column:span 2;border-top:2px solid var(--green);padding-top:22px}
+.ct-pg-ben__card:nth-child(4){grid-column:2 / span 2}
+html body .ct-page .ct-pg-ben__card h3{font-family:"Axioma","Plinko FS",sans-serif;font-weight:400;font-size:var(--fs-3);color:var(--dark);margin:0 0 10px}
+html body .ct-page .ct-pg-ben__card p{margin:0;color:var(--gray)}
+/* מה כוללת */
+.ct-pg-top__head{text-align:center;margin-bottom:calc(50 * var(--u))}
+.ct-pg-top__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(26 * var(--u))}
+.ct-pg-top__item{display:grid;grid-template-columns:calc(300 * var(--u)) minmax(0,1fr);gap:calc(50 * var(--u));align-items:center;padding-bottom:calc(26 * var(--u));border-bottom:1px solid var(--line)}
+.ct-pg-top__item:nth-child(even){grid-template-columns:minmax(0,1fr) calc(300 * var(--u))}
+.ct-pg-top__item:nth-child(even) .ct-pg-top__img{order:2}
+.ct-pg-top__img{margin:0;aspect-ratio:3/2;overflow:hidden;background:#ebe7e1}
+.ct-pg-top__img img{width:100%;height:100%;object-fit:cover;display:block}
+html body .ct-page .ct-pg-top__txt h3{font-family:"Axioma","Plinko FS",sans-serif;font-weight:400;font-size:var(--fs-3);color:var(--dark);margin:0 0 8px}
+html body .ct-page .ct-pg-top__txt p{margin:0;color:var(--gray)}
+.ct-pg-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(30 * var(--u));margin-top:calc(80 * var(--u))}
+.ct-pg-device--sm{box-shadow:0 calc(16 * var(--u)) calc(40 * var(--u)) rgba(30,28,25,.16);border:1px solid #e6e8e7}
+.ct-pg-device--sm img{aspect-ratio:642/520;object-fit:cover;object-position:top}
+/* ציטוט גדול */
+.ct-pg-big{text-align:center;max-width:calc(900 * var(--u)) !important}
+.ct-pg-big .ct-tm-card__mark{display:block;color:var(--green);line-height:.5}
+.ct-pg-big__t{font-family:"Axioma","Plinko FS",sans-serif;font-size:var(--fs-2);color:var(--dark);margin:calc(20 * var(--u)) 0}
+html body .ct-page .ct-pg-big__p{color:var(--gray);margin:0}
+/* מחיר */
+.ct-pg-price__card{max-width:calc(720 * var(--u));margin:0 auto;text-align:center;border:1px solid var(--line);padding:calc(70 * var(--u)) calc(60 * var(--u));position:relative}
+.ct-pg-price__card .ct-pg__eyebrow{text-align:center;direction:ltr}
+html body .ct-page .ct-pg-price__name{font-family:"Axioma","Plinko FS",sans-serif;font-weight:400;font-size:var(--fs-3);color:var(--dark);margin:14px 0 0}
+.ct-pg-price__num{font-family:"Kanit","Plinko FS",sans-serif;font-size:calc(var(--fs-1) * 1.15);line-height:1;color:var(--dark);margin:calc(20 * var(--u)) 0 0;direction:ltr}
+.ct-pg-price__num span{color:var(--green)}
+.ct-pg-price__note{font-size:var(--fs-5);color:var(--gray);margin:10px 0 0}
+.ct-pg-price__bonus{margin:calc(34 * var(--u)) 0;padding:18px 22px;border:1px solid var(--gold);background:rgba(184,145,63,.07);display:flex;flex-direction:column;gap:4px}
+.ct-pg-price__bonus strong{color:var(--gold);font-size:var(--fs-4)}
+.ct-pg-price__bonus span{font-size:var(--fs-4);color:var(--dark)}
+/* מה קורה אחרי */
+.ct-pg-after__list{list-style:none;padding:0;margin:calc(50 * var(--u)) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(40 * var(--u))}
+.ct-pg-after__list li{border-top:2px solid var(--line);padding-top:18px}
+.ct-pg-after__list p{margin:0;font-size:var(--fs-4);color:var(--dark)}
+.ct-pg-after__end{margin:calc(44 * var(--u)) 0 0;font-family:"Axioma","Plinko FS",sans-serif;font-size:var(--fs-3);color:var(--green)}
+/* המלצות */
+.ct-pg-rev__grid{columns:3;column-gap:calc(28 * var(--u));margin-top:calc(40 * var(--u))}
+.ct-pg-rev__card{break-inside:avoid;margin:0 0 calc(28 * var(--u));background:#f6f6f4;padding:calc(34 * var(--u)) calc(34 * var(--u)) calc(28 * var(--u))}
+.ct-pg-rev__card .ct-tm-card__mark{display:block;color:var(--green);line-height:.5;font-size:calc(var(--fs-1) * .6)}
+html body .ct-page .ct-pg-rev__card blockquote{margin:0}
+html body .ct-page .ct-pg-rev__card blockquote p{margin:0 0 .5em;color:var(--text)}
+.ct-pg-rev__card figcaption{margin-top:14px;font-weight:700;font-size:var(--fs-4);color:var(--dark)}
+/* שו"ת */
+.ct-pg-faq{max-width:calc(900 * var(--u)) !important}
+.ct-pg-faq__item{border-top:1px solid var(--line)}
+.ct-pg-faq__item:last-child{border-bottom:1px solid var(--line)}
+.ct-pg-faq__item summary{cursor:pointer;list-style:none;padding:22px 0;font-family:"Axioma","Plinko FS",sans-serif;font-size:var(--fs-3);color:var(--dark);display:flex;justify-content:space-between;gap:20px}
+.ct-pg-faq__item summary::-webkit-details-marker{display:none}
+.ct-pg-faq__item summary::after{content:"+";color:var(--green);font-family:"Plinko FS",sans-serif;transition:transform .3s}
+.ct-pg-faq__item[open] summary::after{transform:rotate(45deg)}
+.ct-pg-faq__item .ct-body{padding:0 0 24px}
+html body .ct-page .ct-pg-faq__item .ct-body p{margin:0 0 .6em;color:var(--gray)}
+/* הצצה */
+.ct-pg-peek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(90 * var(--u));align-items:start}
+.ct-pg-peek__links{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:calc(36 * var(--u))}
+.ct-pg-peek__box{background:#f6f6f4;padding:calc(50 * var(--u))}
+.ct-pg-form__f{margin-bottom:22px}
+.ct-pg-form__f label{display:block;font-size:var(--fs-5);color:var(--gray);margin-bottom:4px}
+.ct-pg-form__f label span{color:var(--green)}
+.ct-pg-form__f input,.ct-pg-form__f textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #b9c0bc;background:transparent;padding:6px 0;font:inherit;font-size:var(--fs-4);color:var(--text);outline:none;border-radius:0}
+.ct-pg-form__f input[dir="ltr"]{text-align:right}
+.ct-pg-form__f textarea{resize:vertical;min-height:80px}
+.ct-pg-form__f input:focus,.ct-pg-form__f textarea:focus{border-bottom-color:var(--green)}
+.ct-pg-form__f.is-error input{border-bottom-color:#a8503a}
+.ct-pg-form__err{color:#a8503a;font-size:var(--fs-5);margin:0 0 14px}
+.ct-pg-form__err[hidden],.ct-pg-form__done[hidden]{display:none}
+html body .ct-page .ct-pg-form__done h3{font-family:"Axioma","Plinko FS",sans-serif;font-weight:400;font-size:var(--fs-2);color:var(--green);margin:0 0 10px}
+/* סגירה */
+html body .ct-page .ct-pg-close{margin:calc(150 * var(--u)) calc(50% - (100vw - var(--sbw, 0px)) / 2 + 2.5vw) 0;background:var(--dark2);color:#fff;text-align:center}
+.ct-pg-close__inner{max-width:calc(900 * var(--u));margin:0 auto;padding:calc(120 * var(--u)) 20px}
+.ct-pg-close__q{font-family:"Axioma","Plinko FS",sans-serif;font-size:var(--fs-2);line-height:1.25;margin:0;color:#fff}
+.ct-pg-close__punch{font-family:"Axioma","Plinko FS",sans-serif;font-size:var(--fs-2);color:#a9bdb7;margin:calc(20 * var(--u)) 0 calc(40 * var(--u))}
+.ct-pg-close__sub{font-size:var(--fs-4);color:rgba(255,255,255,.8);margin:0 0 calc(30 * var(--u))}
+.ct-pg-close__ask{margin:calc(40 * var(--u)) 0 0;font-size:var(--fs-4);color:rgba(255,255,255,.7)}
+.ct-pg-close__ask a{color:#fff}
+.ct-pg-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 2.5vw;font-size:var(--fs-5);color:var(--gray)}
+.ct-pg-foot p{margin:0}.ct-pg-foot a{color:inherit}
+/* פס רכישה בנייד */
+.ct-pg-bar{display:none}
+@media (max-width:1099.98px){
+  .ct-pg .ct-pg-sec{padding:72px 20px 0}
+  html body .ct-page .ct-pg-hero{margin:var(--head-h) 0 0}
+  .ct-pg-hero__inner{grid-template-columns:1fr;padding:48px 20px 56px;gap:40px}
+  html body .ct-page .ct-pg-hero__title{font-size:clamp(34px,9.5vw,52px)}
+  .ct-pg-hero .ct-pg-device{transform:none}
+  .ct-pg-head__cta{padding:5px 12px}
+  .ct-pg-bubble{max-width:none;align-self:stretch !important;padding:20px 22px}
+  .ct-pg-stat__row{flex-direction:column;text-align:center;gap:10px}
+  .ct-pg-stat__num{font-size:clamp(110px,34vw,170px)}
+  .ct-pg-stat__text{max-width:none}
+  .ct-pg-stat__body{max-width:none}
+  .ct-pg-pain__card{padding:32px 22px}
+  .ct-pg-pain__list{grid-template-columns:1fr}
+  .ct-pg-sol,.ct-pg-peek{grid-template-columns:1fr;gap:32px}
+  .ct-pg-sol__img{aspect-ratio:4/3}
+  .ct-pg-ben__grid{grid-template-columns:1fr;gap:26px}
+  .ct-pg-ben__card,.ct-pg-ben__card:nth-child(4){grid-column:auto}
+  .ct-pg-top__item,.ct-pg-top__item:nth-child(even){grid-template-columns:1fr;gap:16px}
+  .ct-pg-top__item:nth-child(even) .ct-pg-top__img{order:0}
+  .ct-pg-shots{grid-template-columns:1fr;gap:20px}
+  .ct-pg-price__card{padding:40px 22px}
+  .ct-pg-after__list{grid-template-columns:1fr;gap:20px}
+  .ct-pg-rev__grid{columns:1}
+  .ct-pg-peek__box{padding:26px 20px}
+  html body .ct-page .ct-pg-close{margin:80px 0 0}
+  .ct-pg-close__inner{padding:64px 20px}
+  .ct-pg-foot{padding:22px 20px 90px;flex-direction:column}
+  .ct-pg-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--dark2);color:#fff;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+    transform:translateY(140%);transition:transform .4s ease}
+  .ct-pg-bar.is-on{transform:none}
+  .ct-pg-bar span{font-size:15px;line-height:1.3}
+  .ct-pg-bar a{flex:none;background:#d9d9d9;color:var(--dark2);text-decoration:none;font-size:17px;padding:10px 18px}
+}
+@media (min-width:1100px){
+  .ct-pg-hero__inner{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:calc(80 * var(--u))}
+  html body .ct-page .ct-pg-hero__title{font-size:calc(var(--fs-2) * 1.15);line-height:1.15}
+}
+.ct-pg-head,.ct-pg-bar{font-family:"Plinko FS","Heebo",sans-serif;direction:rtl}
+@media (min-width:1100px){
+  .ct-pg-hero__inner{grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);padding-inline:5%}
+  html body .ct-page .ct-pg-hero__title{font-size:calc(var(--fs-2) * 1.1)}
+}
+.ct-pg-big .ct-tm-card__mark,.ct-pg-rev__card .ct-tm-card__mark{position:static;transform:none;inset:auto}
+.ct-pg-big .ct-tm-card__mark{font-size:calc(var(--fs-1) * .8);margin:0 auto}
+.ct-pg-price__num small{font-size:.42em;color:var(--dark);margin-left:.18em;vertical-align:.55em}

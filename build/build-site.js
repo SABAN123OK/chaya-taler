@@ -749,6 +749,8 @@ else if (fs.existsSync(path.join(ROOT, 'visualizations.html'))) fs.unlinkSync(pa
 out('contact.html', buildContact());
 out('testimonials.html', buildTestimonials());
 out('questionnaire.html', buildQuestionnaire());
+// דף נחיתה למעצבות (לא מקושר מהאתר) — build/program-page.js
+out('program.html', require('./program-page.js')({ head, S, ARROW, ASSET_V }));
 out('privacy.html', buildLegal('הצהרת פרטיות', 'הצהרת הפרטיות של אתר חיה טאלר — אדריכלות ועיצוב פנים.'));
 out('accessibility.html', buildLegal('הצהרת נגישות', 'הצהרת הנגישות של אתר חיה טאלר — אדריכלות ועיצוב פנים.'));
 console.log('built', 7 + S.projects.length + S.posts.length, 'pages');
