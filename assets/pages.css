@@ -1192,7 +1192,7 @@ html body .ct-page .ct-cform__wrap{width:100%;background:#f4f2ef;padding:calc(44
 }
 
 /* יצירת קשר: הפניה לשאלון ההתאמה (התאמת מחיר) מתחת לטופס */
-.ct-cform__q{display:flex;align-items:center;justify-content:space-between;gap:calc(30 * var(--u));margin-top:calc(30 * var(--u));padding:calc(28 * var(--u)) 0 0;border-top:1px solid var(--line)}
+.ct-cform__q{display:flex;align-items:center;justify-content:space-between;gap:calc(30 * var(--u));margin-top:calc(30 * var(--u));padding:calc(28 * var(--u)) 0 0;border-top:0}
 html body .ct-page .ct-cform__q-text{margin:0;color:var(--text);font-size:var(--fs-4);line-height:1.35;max-width:calc(560 * var(--u))}
 html body .ct-page .ct-cform__q-text strong{display:block;font-weight:700;color:var(--green)}
 .ct-cform__q .ct-btn{flex:none;min-width:0}
