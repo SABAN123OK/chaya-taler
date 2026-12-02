@@ -1199,3 +1199,7 @@ html body .ct-page .ct-cform__q-text strong{display:block;font-weight:700;color:
 @media (max-width:1099.98px){
   .ct-cform__q{flex-direction:column;align-items:stretch;gap:16px;margin-top:24px;padding-top:22px}
 }
+
+/* יצירת קשר: שם, טלפון ואימייל בשורה אחת (שליש לכל שדה) */
+.ct-cform__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(26 * var(--u))}
+@media (max-width:1099.98px){.ct-cform__row{grid-template-columns:1fr;gap:0}}
