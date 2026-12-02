@@ -314,7 +314,7 @@ function buildHome() {
 // =========================================================
 function buildProjects() {
   return head('פרויקטים | חיה טאלר', 'פרויקטים נבחרים של חיה טאלר — אדריכלות ועיצוב פנים לבתים, מטבחים ומשרדים.', 'projects.html') + pageOpen()
-    + ph({ kicker: 'פרויקטים נבחרים', big: 'SELECTED<br><span>PROJECTS</span>', lead: '<p>כל בית מתחיל ברשימת חלומות ואתגרים, ממשיך בתכנון עומק ומסתיים בבית שעובד בשבילכם כל יום. הנה חלק מהסיפורים.</p>' })
+    + ph({ kicker: 'פרויקטים נבחרים', big: 'SELECTED<br><span>PROJECTS</span>', lead: '<p>כל בית מתחיל ברשימת חלומות ואתגרים, ממשיך בתכנון עומק ומסתיים בבית שעובד בשבילכם כל יום. הנה אלה שכבר מתפנקים כל יום מחדש בבית עוצר נשימה.</p>' })
     + `  <section class="ct-wrap ct-sec">
       <div class="ct-filter" role="group" aria-label="סינון פרויקטים" data-filter>
         <button type="button" data-type="all" aria-pressed="true">כל הפרויקטים</button>
