@@ -556,14 +556,7 @@ function buildViz() {
 function buildContact() {
   return head('יצירת קשר | חיה טאלר', `צרו קשר עם חיה טאלר — אדריכלות ועיצוב פנים. טלפון ${S.phone}, ${S.email}.`, 'contact.html') + pageOpen()
     + ph({ kicker: 'יצירת קשר', big: "LET'S<br><span>TALK</span>", lead: '<p>רוצה לדבר איתי על הפרויקט שלך? מזמינה אותך למלא את הטופס, להתקשר או לשלוח הודעה, ואחזור אליך בהקדם.</p>' })
-    + `  <section class="ct-wrap">
-    <div class="ct-contact-list" data-reveal="fade">
-      <a href="tel:${S.phoneIntl}"><small>טלפון</small><strong>${S.phone}</strong></a>
-      <a href="mailto:${S.email}"><small>אימייל</small><strong>${S.email}</strong></a>
-      <a href="${S.whatsapp}" target="_blank" rel="noopener"><small>וואטסאפ</small><strong>שליחת הודעה</strong></a>
-    </div>
-  </section>
-` + CONTACT_SIMPLE() + CTA2 + pageClose();
+    + CONTACT_SIMPLE() + CTA2 + pageClose();
 }
 // עמוד יצירת קשר: טופס פנייה פשוט (שם, טלפון, נושא, הודעה) + קולאז' 6 תמונות מעבודות הסטודיו
 function CONTACT_SIMPLE() {
@@ -578,8 +571,16 @@ function CONTACT_SIMPLE() {
   ];
   return `  <section class="ct-wrap ct-sec ct-cform" id="contact-form">
     <div class="ct-cform__grid">
+      <div class="ct-collage">
+${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-collage__item--${i + 1} ct-media" data-reveal="media"><img src="${src}" alt="${alt}" loading="lazy"></figure>`).join('\n')}
+      </div>
       <div class="ct-cform__side" data-reveal="fade">
         <h2 class="ct-cform__title">מזמינה אתכם למלא את הטופס <span>ואחזור אליכם בהקדם</span></h2>
+        <div class="ct-contact-list ct-cform__contacts">
+          <a href="tel:${S.phoneIntl}"><small>טלפון</small><strong>${S.phone}</strong></a>
+          <a href="mailto:${S.email}"><small>אימייל</small><strong>${S.email}</strong></a>
+          <a href="${S.whatsapp}" target="_blank" rel="noopener"><small>וואטסאפ</small><strong>שליחת הודעה</strong></a>
+        </div>
         <div class="ct-form-wrap ct-cform__wrap">
           <form class="ct-form" novalidate action="#" method="post">
             <div class="ct-field"><input id="cf-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="cf-name">שם מלא *</label><span class="ct-field__err">נשמח לדעת איך לפנות אליכם</span></div>
@@ -595,9 +596,6 @@ function CONTACT_SIMPLE() {
             <p class="ct-body">אחזור אליכם בהקדם.</p>
           </div>
         </div>
-      </div>
-      <div class="ct-collage">
-${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-collage__item--${i + 1} ct-media" data-reveal="media"><img src="${src}" alt="${alt}" loading="lazy"></figure>`).join('\n')}
       </div>
     </div>
   </section>
