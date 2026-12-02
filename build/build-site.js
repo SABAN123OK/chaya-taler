@@ -596,6 +596,10 @@ ${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-col
             <p class="ct-body">אחזור אליכם בהקדם.</p>
           </div>
         </div>
+        <div class="ct-cform__q">
+          <p class="ct-cform__q-text"><strong>רוצים לקבל הצעת מחיר מותאמת?</strong> מלאו את שאלון ההתאמה, ונחזור אליכם עם התאמת מחיר לפרויקט שלכם.</p>
+          ${btn('לשאלון ההתאמה', 'questionnaire.html')}
+        </div>
       </div>
     </div>
   </section>
