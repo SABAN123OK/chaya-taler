@@ -1,0 +1,143 @@
+/* דף הפרוגרמה — אנימציות. פועל רק כש-html.pg-anim (נקבע ב-assets/program-anim.js כשהתנועה מופעלת).
+   בלי JS / ב-?static / ב"הפחתת תנועה" — הכול מוצג רגיל. */
+.pg-anim .ct-pg{--ease-out:cubic-bezier(.16,1,.3,1);--ease-io2:cubic-bezier(.77,0,.18,1)}
+
+/* ---------- חשיפה כללית ---------- */
+.pg-anim [data-a]{opacity:0;transform:translate3d(0,46px,0);transition:opacity 1s var(--ease-out),transform 1.2s var(--ease-out);transition-delay:var(--sd,0s)}
+.pg-anim [data-a].is-in{opacity:1;transform:none}
+
+/* ---------- מילים מפוצלות: עולות מתוך מסכה ---------- */
+.pg-anim .pg-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.pg-anim .pg-w > span{display:inline-block;transform:translate3d(0,110%,0) rotate(5deg);transform-origin:right bottom;opacity:0;
+  transition:transform 1.05s var(--ease-out),opacity .6s ease;transition-delay:var(--d,0s)}
+.pg-anim .is-on .pg-w > span,.pg-anim .is-in .pg-w > span,.pg-anim .is-in.pg-split .pg-w > span{transform:none;opacity:1}
+
+/* ---------- פתיחה ---------- */
+.pg-anim .ct-pg-hero{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease-io2)}
+.pg-anim .ct-pg-hero.is-on{clip-path:inset(0)}
+.pg-anim .ct-pg-hero__text[data-a]{opacity:1;transform:none}
+.pg-anim .ct-pg-hero .ct-pg__eyebrow{opacity:0;letter-spacing:.8em;transition:opacity 1.2s ease .5s,letter-spacing 1.6s var(--ease-out) .5s}
+.pg-anim .ct-pg-hero.is-on .ct-pg__eyebrow{opacity:1;letter-spacing:.3em}
+.pg-anim .ct-pg-hero__lead,.pg-anim .ct-pg-hero__btns{opacity:0;transform:translate3d(0,24px,0);transition:opacity .9s ease,transform 1.1s var(--ease-out)}
+.pg-anim .ct-pg-hero.is-on .ct-pg-hero__lead{opacity:1;transform:none;transition-delay:1s}
+.pg-anim .ct-pg-hero.is-on .ct-pg-hero__btns{opacity:1;transform:none;transition-delay:1.2s}
+/* המכשיר: נכנס בתלת-ממד ואחר כך מגיב לעכבר (--rx / --ry) */
+.pg-anim .ct-pg-hero .ct-pg-device[data-a]{opacity:0;transform:perspective(1400px) translate3d(0,80px,0) rotateX(22deg) rotateY(-24deg) scale(.86);
+  transition:opacity 1.2s ease .55s,transform 1.8s var(--ease-out) .55s}
+.pg-anim .ct-pg-hero.is-on .ct-pg-device[data-a]{opacity:1;transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-1.5deg)}
+.pg-anim .ct-pg-hero.is-on .ct-pg-device.is-settled{transition:transform .5s ease-out}
+.pg-anim .ct-pg-device{position:relative}
+.pg-anim .ct-pg-device::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);transform:translateX(120%);transition:transform 1.6s var(--ease-io2) 1.9s}
+.pg-anim .is-on .ct-pg-device::after,.pg-anim .ct-pg-shots.is-in .ct-pg-device::after{transform:translateX(-120%)}
+@media (min-width:1100px){.pg-anim .ct-pg-hero.is-on .ct-pg-device{animation:pg-float 7s ease-in-out 2.6s infinite}}
+@keyframes pg-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* ---------- בועות צ'אט ---------- */
+.pg-anim .ct-pg-bubble{opacity:0;transform:scale(.6) translate3d(0,20px,0);transform-origin:100% 100%;transition:opacity .5s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.pg-anim .ct-pg-bubble:nth-of-type(2){transform-origin:0 100%}
+.pg-anim .ct-pg-bubble.is-in{opacity:1;transform:none}
+.pg-anim .ct-pg-bubble--fav.is-in{animation:pg-pulse 1.4s ease .5s 1}
+@keyframes pg-pulse{0%{box-shadow:0 0 0 0 rgba(121,147,141,.5)}100%{box-shadow:0 0 0 22px rgba(121,147,141,0)}}
+.pg-anim .ct-pg-bubble__tag{transform:scale(0) rotate(-8deg);transition:transform .6s cubic-bezier(.34,1.56,.64,1) .45s}
+.pg-anim .ct-pg-bubble.is-in .ct-pg-bubble__tag{transform:rotate(-3deg)}
+.pg-anim .ct-pg-quotes__or{opacity:0;transition:opacity .5s ease}
+.pg-anim .ct-pg-quotes__or.is-in{opacity:1}
+.pg-typing{display:none}
+.pg-anim .pg-typing{display:flex;gap:5px;align-items:center;justify-content:center;height:0;opacity:0;overflow:hidden;background:#f3f4f2;border-radius:18px;
+  padding:0 18px;transition:height .3s ease,opacity .3s ease,padding .3s ease}
+.pg-anim .pg-typing.is-on{height:44px;opacity:1;padding:0 18px}
+.pg-anim .pg-typing.is-gone{display:none}
+.pg-typing i{width:7px;height:7px;border-radius:50%;background:#9aa8a3;animation:pg-dot 1s ease-in-out infinite}
+.pg-typing i:nth-child(2){animation-delay:.15s}.pg-typing i:nth-child(3){animation-delay:.3s}
+@keyframes pg-dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+.pg-anim .pg-typing:nth-of-type(odd){align-self:flex-end}
+
+/* ---------- 80% ---------- */
+.pg-anim .ct-pg-stat__num .pg-pct{display:inline-block;transform:scale(.3) rotate(-30deg);opacity:0;transition:transform 1s cubic-bezier(.34,1.56,.64,1) 1.5s,opacity .4s ease 1.5s}
+.pg-anim .ct-pg-stat__row.is-in .pg-pct{transform:none;opacity:1}
+.pg-anim .ct-pg-stat__text{clip-path:inset(0 0 0 100%);transition:clip-path 1.4s var(--ease-io2) .4s}
+.pg-anim .ct-pg-stat__row.is-in .ct-pg-stat__text{clip-path:inset(0)}
+
+/* ---------- הסיוט: קווים אדומים מצטיירים לפני כל פריט ---------- */
+.pg-anim .ct-pg-pain__list li{opacity:0;transform:translate3d(-16px,0,0);transition:opacity .6s ease,transform .8s var(--ease-out)}
+.pg-anim .ct-pg-pain__list li::before{transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease-io2)}
+.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li{opacity:1;transform:none}
+.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li::before{transform:scaleX(1)}
+.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li:nth-child(1),.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li:nth-child(1)::before{transition-delay:.5s}
+.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li:nth-child(2),.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li:nth-child(2)::before{transition-delay:.7s}
+.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li:nth-child(3),.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li:nth-child(3)::before{transition-delay:.9s}
+.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li:nth-child(4),.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__list li:nth-child(4)::before{transition-delay:1.1s}
+.pg-anim .ct-pg-pain__client{opacity:0;transform:translate3d(0,16px,0);transition:opacity .8s ease 1.5s,transform 1s var(--ease-out) 1.5s}
+.pg-anim .ct-pg-pain__card.is-in .ct-pg-pain__client{opacity:1;transform:none}
+
+/* ---------- תמונות: חשיפה בווילון + פרלקסה (ה-JS מזיז את התמונה) ---------- */
+.pg-anim .ct-pg-sol__img[data-a],.pg-anim .ct-pg-top__item[data-a] .ct-pg-top__img{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease-io2)}
+.pg-anim .ct-pg-sol__img[data-a]{opacity:1;transform:none}
+.pg-anim .ct-pg-sol__img.is-in,.pg-anim .ct-pg-top__item.is-in .ct-pg-top__img{clip-path:inset(0)}
+.pg-anim .ct-pg-top__img img,.pg-anim .ct-pg-sol__img img{will-change:transform;transform:scale(1.14)}
+.pg-anim .ct-pg-top__item:nth-child(even).is-in .ct-pg-top__img{transition-delay:.1s}
+/* שם המוצר: ברק שעובר פעם אחת */
+.pg-anim .ct-pg-sol__name{background:linear-gradient(100deg,var(--green) 40%,#c9b07a 50%,var(--green) 60%) 200% 0/250% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:background-position 2.2s var(--ease-io2) .6s}
+.pg-anim .ct-pg-sol__text.is-in .ct-pg-sol__name{background-position:-60% 0}
+
+/* ---------- יתרונות ושלבים: הקו העליון מצטייר ---------- */
+.pg-anim .ct-pg-ben__card,.pg-anim .ct-pg-after__list li{border-top-color:transparent;position:relative}
+.pg-anim .ct-pg-ben__card::before,.pg-anim .ct-pg-after__list li::before{content:"";position:absolute;top:-2px;right:0;left:0;height:2px;background:var(--green);transform:scaleX(0);transform-origin:right;
+  transition:transform 1.1s var(--ease-io2);transition-delay:calc(var(--sd,0s) + .2s)}
+.pg-anim .ct-pg-after__list li::before{background:var(--line)}
+.pg-anim .ct-pg-ben__card.is-in::before,.pg-anim .ct-pg-after__list li.is-in::before{transform:scaleX(1)}
+.pg-anim .ct-pg__no{transition:letter-spacing 1.2s var(--ease-out);letter-spacing:.6em}
+.pg-anim .is-in .ct-pg__no,.pg-anim .is-in.ct-pg__no{letter-spacing:.2em}
+
+/* ---------- צילומי המסך: מניפה תלת-ממדית שמתיישרת עם הגלילה (--sp: 0..1) ---------- */
+.pg-anim .ct-pg-shots{perspective:1600px}
+.pg-anim .ct-pg-shots[data-a]{opacity:1;transform:none}
+.pg-anim .ct-pg-shots .ct-pg-device{transition:transform .15s linear;will-change:transform}
+.pg-anim .ct-pg-shots .ct-pg-device:nth-child(1){transform:translate3d(calc((1 - var(--sp,0)) * -60px),calc((1 - var(--sp,0)) * 90px),0) rotateY(calc((1 - var(--sp,0)) * 28deg)) rotateZ(calc((1 - var(--sp,0)) * 3deg))}
+.pg-anim .ct-pg-shots .ct-pg-device:nth-child(2){transform:translate3d(0,calc((1 - var(--sp,0)) * 140px),0) rotateX(calc((1 - var(--sp,0)) * 18deg))}
+.pg-anim .ct-pg-shots .ct-pg-device:nth-child(3){transform:translate3d(calc((1 - var(--sp,0)) * 60px),calc((1 - var(--sp,0)) * 90px),0) rotateY(calc((1 - var(--sp,0)) * -28deg)) rotateZ(calc((1 - var(--sp,0)) * -3deg))}
+
+/* ---------- הציטוט הגדול: מילים נדלקות לפי הגלילה ---------- */
+.pg-anim .ct-pg-big[data-a]{opacity:1;transform:none}
+.pg-anim .pg-scrub .pg-w > span{opacity:.14;transform:none;transition:opacity .35s ease,color .35s ease}
+.pg-anim .pg-scrub .pg-w > span.is-lit{opacity:1}
+.pg-anim .ct-pg-big .ct-tm-card__mark{display:inline-block;transform:scale(.4) rotate(-20deg);opacity:0;transition:transform 1s cubic-bezier(.34,1.56,.64,1),opacity .5s}
+.pg-anim .ct-pg-big.is-in .ct-tm-card__mark{transform:none;opacity:1}
+
+/* ---------- מחיר: המסגרת מצטיירת, הסכום סופר, ברק על ההטבה ---------- */
+.pg-anim .ct-pg-price__card{border-color:transparent}
+.pg-anim .ct-pg-price__card::before,.pg-anim .ct-pg-price__card::after{content:"";position:absolute;inset:0;pointer-events:none}
+.pg-anim .ct-pg-price__card::before{border-top:1px solid var(--green);border-bottom:1px solid var(--green);transform:scaleX(0);transition:transform 1.3s var(--ease-io2) .1s}
+.pg-anim .ct-pg-price__card::after{border-left:1px solid var(--green);border-right:1px solid var(--green);transform:scaleY(0);transition:transform 1.3s var(--ease-io2) .5s}
+.pg-anim .ct-pg-price__card.is-in::before{transform:scaleX(1)}
+.pg-anim .ct-pg-price__card.is-in::after{transform:scaleY(1)}
+.pg-anim .ct-pg-price__bonus{position:relative;overflow:hidden}
+.pg-anim .ct-pg-price__bonus::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(130%);animation:pg-sheen 4.5s ease-in-out 2s infinite}
+@keyframes pg-sheen{0%{transform:translateX(130%)}35%,100%{transform:translateX(-130%)}}
+.pg-anim .ct-pg-price__card .ct-btn{animation:pg-breathe 3.2s ease-in-out 2.2s infinite}
+@keyframes pg-breathe{0%,100%{box-shadow:0 0 0 0 rgba(121,147,141,0)}50%{box-shadow:0 0 0 10px rgba(121,147,141,.18)}}
+
+/* ---------- סגירה: זרקור שעוקב אחרי העכבר ---------- */
+.pg-anim .ct-pg-close{background:radial-gradient(circle at var(--mx,50%) var(--my,40%),rgba(121,147,141,.28),transparent 42%),#262924;transition:background .2s}
+.pg-anim .ct-pg-close__inner[data-a]{opacity:1;transform:none}
+.pg-anim .ct-pg-close__sub,.pg-anim .ct-pg-close .ct-btn,.pg-anim .ct-pg-close__ask{opacity:0;transform:translate3d(0,20px,0);transition:opacity .8s ease,transform 1s var(--ease-out)}
+.pg-anim .ct-pg-close__inner.is-in .ct-pg-close__sub{opacity:1;transform:none;transition-delay:1.3s}
+.pg-anim .ct-pg-close__inner.is-in .ct-btn{opacity:1;transform:none;transition-delay:1.5s}
+.pg-anim .ct-pg-close__inner.is-in .ct-pg-close__ask{opacity:1;transform:none;transition-delay:1.7s}
+
+/* ---------- פס התקדמות + הדר שמתחבא בגלילה למטה ---------- */
+.pg-progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--gold);transform-origin:right;transform:scaleX(0);z-index:60;pointer-events:none}
+.pg-anim .ct-pg-head{transition:transform .5s var(--ease-out),box-shadow .3s}
+.pg-anim .ct-pg-head.is-hidden{transform:translateY(-100%)}
+
+/* כפתורים: החץ "מושך" קדימה במעבר עכבר */
+.pg-anim .ct-pg .ct-btn .ct-btn__arrow{transition:transform .5s var(--ease-out),color .4s}
+.pg-anim .ct-pg .ct-btn:hover .ct-btn__arrow{transform:translateX(-8px)}
+
+@media (max-width:1099.98px){
+  .pg-anim .ct-pg-hero .ct-pg-device[data-a]{transform:translate3d(0,50px,0) rotateX(12deg) scale(.94)}
+  .pg-anim .ct-pg-hero.is-on .ct-pg-device[data-a]{transform:none}
+  .pg-anim .ct-pg-shots .ct-pg-device{transform:none !important}
+}
