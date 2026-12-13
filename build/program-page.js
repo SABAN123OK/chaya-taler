@@ -1,6 +1,7 @@
 // =========================================================
 // דף נחיתה למעצבות: "פרוגרמת המערכות והמטבח המלאה" (program.html)
 // לא בתפריט ולא מקושר מהאתר — רק מקישור שחיה מפיצה. התוכן ב-build/program-data.js
+// עיצוב: assets/program.css · אנימציות: assets/program-anim.css + program-anim.js · טופס: assets/program.js
 // =========================================================
 
 // קישור התשלום: כשחיה תשלח — להדביק כאן. ריק = הכפתורים פותחים וואטסאפ עם הודעה מוכנה.
@@ -14,6 +15,9 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
   const askUrl = wa('היי חיה, יש לי שאלה על ' + P.name);
   const buy = (label, cls = 'ct-btn--solid') => `<a class="ct-btn ${cls} ct-pg__buy" href="${payUrl}"${payAttrs}><span class="ct-btn__label">${label}</span>${ARROW}</a>`;
   const num = (i) => String(i + 1).padStart(2, '0');
+  // data-img: נחשפת בווילון וזזה בפרלקסה. data-a: עולה ומופיעה.
+  const pic = (src, alt, cls, eager) => `<figure class="ct-pg-img ${cls}" data-img><img src="${src}" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async"></figure>`;
+  const ghost = (lines, cls = '') => `<p class="ct-pg-ghost ${cls}" aria-hidden="true">${lines.map((l) => `<span>${l}</span>`).join('')}</p>`;
 
   const miniHead = `<header class="ct-pg-head">
   <a class="ct-pg-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לאתר"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
@@ -21,81 +25,89 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
 </header>`;
   const top = head(P.name + ' | חיה טאלר', 'פרוגרמת המערכות והמטבח המלאה — שאלון חכם ללקוח שעובר על כל החלטות החשמל, התאורה, האינסטלציה, הגבס והמטבח לפני תוכניות העבודה. למעצבות פנים ואדריכליות.', 'program.html')
     .replace(/<header class="ct-head[\s\S]*?<\/header>/, miniHead)
-    .replace('</head>', `<link rel="stylesheet" href="assets/program-anim.css?v=${ASSET_V}">\n</head>`);
+    .replace('</head>', `<link rel="stylesheet" href="assets/program.css?v=${ASSET_V}">\n<link rel="stylesheet" href="assets/program-anim.css?v=${ASSET_V}">\n</head>`);
 
-  const quotes = P.quotes.map((q, i) => `${i ? '<span class="ct-pg-quotes__or" aria-hidden="true">או</span>' : ''}<blockquote class="ct-pg-bubble${q.tag ? ' ct-pg-bubble--fav' : ''}" data-a>${q.tag ? `<span class="ct-pg-bubble__tag">${q.tag}</span>` : ''}<p>"${q.t}"</p></blockquote>`).join('\n      ');
-  const benefits = P.benefits.map(([t, d], i) => `<article class="ct-pg-ben__card" data-a><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p></article>`).join('\n      ');
-  const topics = P.topics.map(([t, d, img], i) => `<li class="ct-pg-top__item" data-a><figure class="ct-pg-top__img"><img src="${img}" alt="${t}" loading="lazy"></figure><div class="ct-pg-top__txt"><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p></div></li>`).join('\n      ');
-  const shots = P.shots.map((src, i) => `<figure class="ct-pg-device ct-pg-device--sm"><div class="ct-pg-device__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="${src}" alt="צילום מסך ${i + 1} מתוך הפרוגרמה" loading="lazy"></figure>`).join('');
-  const reviews = P.reviews.map(([n, ps]) => `<figure class="ct-pg-rev__card" data-a><span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span><blockquote class="ct-body">${ps.map((t) => `<p>${t}</p>`).join('')}</blockquote><figcaption>${n}</figcaption></figure>`).join('\n      ');
-  const faq = P.faq.map(([q, a], i) => `<details class="ct-pg-faq__item"${i === 0 ? ' open' : ''}><summary>${q}</summary><div class="ct-body">${a.map((t) => `<p>${t}</p>`).join('')}</div></details>`).join('\n    ');
+  const quotes = P.quotes.map((q, i) => `${i ? '<span class="ct-pg-quote__or" aria-hidden="true">או</span>' : ''}<blockquote class="ct-pg-quote${q.tag ? ' ct-pg-quote--fav' : ''}" data-a>${q.tag ? `<span class="ct-pg-quote__tag">${q.tag}:</span>` : ''}<p>"${q.t}"</p></blockquote>`).join('\n        ');
+  const benefits = P.benefits.map(([t, d], i) => `<li class="ct-pg-ben__row" data-a><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p></li>`).join('\n      ');
+  const topics = P.topics.map(([t, d, img], i) => `<li class="ct-pg-top__item ct-pg-top__item--${i + 1}">${pic(img, t, 'ct-pg-top__img')}<div class="ct-pg-top__txt" data-a><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p></div></li>`).join('\n      ');
+  const reviews = P.reviews.map(([n, ps]) => `<figure class="ct-pg-rev__card" data-a><blockquote class="ct-body">${ps.map((t) => `<p>${t}</p>`).join('')}</blockquote><figcaption>${n}</figcaption></figure>`).join('\n      ');
+  const faq = P.faq.map(([q, a], i) => `<details class="ct-pg-faq__item"${i === 0 ? ' open' : ''}><summary>${q}</summary><div class="ct-body">${a.map((t) => `<p>${t}</p>`).join('')}</div></details>`).join('\n      ');
 
   return top + `<main class="ct-page ct-pg" id="ct-page">
-  <!-- פתיחה -->
+  <!-- פתיחה: תמונה על כל הכרטיס, כותרת, מסך הפרוגרמה במסגרת לבנה, ומילה ענקית שנחתכת בתחתית -->
   <section class="ct-pg-hero" id="top">
-    <div class="ct-pg-hero__inner">
-      <div class="ct-pg-hero__text" data-a>
-        <p class="ct-pg__eyebrow">FOR DESIGNERS &amp; ARCHITECTS</p>
-        <h1 class="ct-pg-hero__title">${P.hero.title.join('<br>')}</h1>
-        <p class="ct-pg-hero__lead">${P.hero.lead}</p>
-        <div class="ct-pg-hero__btns">${buy('לרכישת הפרוגרמה', 'ct-btn--light')}<a class="ct-pg__textlink ct-pg__textlink--light" href="#peek">רוצה להציץ קודם?</a></div>
+    <img class="ct-pg-hero__bg" src="${P.photos.hero}" alt="פינת אוכל בעיצוב חיה טאלר">
+    <div class="ct-pg-hero__shade" aria-hidden="true"></div>
+    <div class="ct-pg-hero__text">
+      <h1 class="ct-pg-hero__title">${P.hero.title.join('<br>')}</h1>
+      <div class="ct-pg-hero__btns">${buy('לרכישת הפרוגרמה', 'ct-btn--light')}<a class="ct-pg__textlink ct-pg__textlink--light" href="#peek">רוצה להציץ קודם?</a></div>
+    </div>
+    <figure class="ct-pg-hero__inset"><img src="${P.shots[1]}" alt="מתוך הפרוגרמה: בחירת פתרונות חשמל עם תמונות המחשה" width="642" height="604"></figure>
+    <p class="ct-pg-hero__word" aria-hidden="true">${'PROGRAM'.split('').map((l) => `<span>${l}</span>`).join('')}</p>
+  </section>
+
+  <!-- הסיפור: הנגר מתקין את המטבח... ואז היא מביטה בך ואומרת -->
+  <section class="ct-pg-sec ct-pg-story">
+    <p class="ct-pg-state" data-scrub>${P.hero.lead}</p>
+    <div class="ct-pg-story__row">
+      <h2 class="ct-pg__h2 ct-pg-story__then" data-a>${P.quotesIntro}</h2>
+      ${pic(P.photos.story, 'פמוטים על מדף עץ, פרויקט של חיה טאלר', 'ct-pg-story__img')}
+      <div class="ct-pg-story__quotes">
+        ${quotes}
       </div>
-      <figure class="ct-pg-device" data-a aria-label="צילום מסך מתוך הפרוגרמה">
-        <div class="ct-pg-device__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="${P.shots[1]}" alt="מתוך הפרוגרמה: בחירת פתרונות חשמל עם תמונות המחשה" width="642" height="604">
-      </figure>
     </div>
   </section>
 
-  <!-- "ואז היא מביטה בך ואומרת" -->
-  <section class="ct-pg-sec ct-pg-quotes">
-    <p class="ct-pg-quotes__intro" data-a>${P.quotesIntro}</p>
-    <div class="ct-pg-quotes__list">
-      ${quotes}
-    </div>
-  </section>
-
-  <!-- 80% -->
+  <!-- 80% + שלוש תמונות -->
   <section class="ct-pg-sec ct-pg-stat">
-    <p class="ct-pg__kicker" data-a>${P.stat.kicker}</p>
-    <div class="ct-pg-stat__row" data-a>
+    <div class="ct-pg-stat__col" data-a>
+      <p class="ct-pg-stat__kicker">${P.stat.kicker}</p>
       <p class="ct-pg-stat__num">${P.stat.num}</p>
       <p class="ct-pg-stat__text">${P.stat.text}</p>
+    </div>
+    <div class="ct-pg-stat__pics">
+      ${P.photos.trio.map((src, i) => pic(src, ['כיסאות בר במטבח', 'חדר רחצה', 'מטבח עם פתח מקושת'][i] + ' בעיצוב חיה טאלר', '')).join('\n      ')}
     </div>
     <div class="ct-pg-stat__body ct-body" data-a>${P.stat.body.map((t) => `<p>${t}</p>`).join('')}</div>
   </section>
 
-  <!-- הסיוט -->
+  <!-- הסיוט הרשמי: תמונה גדולה מול תמונה קטנה, ומשפט ענק שקוף מתחתיהן -->
   <section class="ct-pg-sec ct-pg-pain">
-    <div class="ct-pg-pain__card" data-a>
-      <p class="ct-pg-pain__lead ct-body">${P.pain.lead}</p>
-      <h2 class="ct-pg__h2">${P.pain.title}</h2>
-      <ul class="ct-pg-pain__list">${P.pain.list.map((t) => `<li>${t}</li>`).join('')}</ul>
-      <p class="ct-pg-pain__client"><span>${P.pain.clientLead}</span>"${P.pain.client}"</p>
+    <div class="ct-pg-pain__text">
+      <p class="ct-body" data-a>${P.pain.lead}</p>
+      <h2 class="ct-pg__h2" data-a>${P.pain.title}</h2>
+      <ul class="ct-pg-pain__list" data-a>${P.pain.list.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <p class="ct-pg-pain__client" data-a><span>${P.pain.clientLead}</span>"${P.pain.client}"</p>
     </div>
+    ${pic(P.photos.painBig, 'מטבח בהיר עם אי וכיסאות בר בעיצוב חיה טאלר', 'ct-pg-pain__big')}
+    ${pic(P.photos.painSmall, 'אגרטל וצמח על רקע קיר כחול', 'ct-pg-pain__small')}
+    ${ghost(P.ghosts.pain)}
   </section>
 
-  <!-- הפתרון -->
+  <!-- הפתרון: תמונה רחבה, ומסך הפרוגרמה שעולה עליה -->
   <section class="ct-pg-sec ct-pg-sol">
-    <figure class="ct-pg-sol__img" data-a><img src="${P.solution.img}" alt="השלט של משרד חיה טאלר — CHAYA, אדריכלות שרואה אנשים" loading="lazy"></figure>
-    <div class="ct-pg-sol__text" data-a>
-      <p class="ct-pg__kicker">${P.solution.p1}</p>
-      <p class="ct-body">${P.solution.p2}</p>
-      <h2 class="ct-pg-sol__name">'${P.name}'</h2>
-      <p class="ct-body ct-pg-sol__p3">${P.solution.p3}</p>
-      ${buy('אני רוצה את הפרוגרמה')}
+    ${pic(P.photos.solution, 'סלון מודרני בעיצוב חיה טאלר', 'ct-pg-sol__img')}
+    <div class="ct-pg-sol__row">
+      <div class="ct-pg-sol__text" data-a>
+        <p class="ct-pg-sol__p1">${P.solution.p1}</p>
+        <p class="ct-body">${P.solution.p2}</p>
+        <h2 class="ct-pg-sol__name">'${P.name}'</h2>
+        <p class="ct-body ct-pg-sol__p3">${P.solution.p3}</p>
+        ${buy('אני רוצה את הפרוגרמה')}
+      </div>
+      <figure class="ct-pg-screen" data-a><img src="${P.shots[0]}" alt="עמוד הפתיחה של הפרוגרמה" loading="lazy" width="642" height="604"></figure>
     </div>
   </section>
 
   <!-- מה יוצא לך -->
   <section class="ct-pg-sec ct-pg-ben">
-    <h2 class="ct-pg__h2 ct-pg__center" data-a>${P.benefitsTitle}</h2>
-    <div class="ct-pg-ben__grid">
+    <h2 class="ct-pg__h2" data-a>${P.benefitsTitle}</h2>
+    <ol class="ct-pg-ben__list">
       ${benefits}
-    </div>
+    </ol>
   </section>
 
-  <!-- מה כוללת -->
+  <!-- מה כוללת: חמישה נושאים בפריסה חופשית -->
   <section class="ct-pg-sec ct-pg-top">
     <div class="ct-pg-top__head" data-a>
       <h2 class="ct-pg__h2">${P.topicsTitle}</h2>
@@ -104,39 +116,41 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     <ol class="ct-pg-top__list">
       ${topics}
     </ol>
-    <div class="ct-pg-shots" data-a aria-label="צילומי מסך מתוך הפרוגרמה">${shots}</div>
+    ${ghost(P.ghosts.topics)}
   </section>
 
-  <!-- ציטוט גדול -->
-  <section class="ct-pg-sec ct-pg-big" data-a>
-    <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
-    <p class="ct-pg-big__t">${P.big[0]}</p>
-    <p class="ct-body ct-pg-big__p">${P.big[1]}</p>
+  <!-- משפט גדול -->
+  <section class="ct-pg-sec ct-pg-big">
+    <p class="ct-pg-state" data-scrub>${P.big[0]}</p>
+    <p class="ct-body ct-pg-big__p" data-a>${P.big[1]}</p>
   </section>
 
   <!-- מחיר -->
   <section class="ct-pg-sec ct-pg-price" id="price">
-    <div class="ct-pg-price__card" data-a>
-      <p class="ct-pg__eyebrow">THE PROGRAM</p>
+    <div class="ct-pg-price__info" data-a>
       <h2 class="ct-pg-price__name">${P.name}</h2>
       <p class="ct-pg-price__num"><span>${P.price}</span><small>₪</small></p>
       <p class="ct-pg-price__note">רכישה חד־פעמית · לשימוש בכל הלקוחות שלך, לתמיד</p>
       <div class="ct-pg-price__bonus"><strong>${P.bonus.title}</strong><span>${P.bonus.text}</span></div>
       ${buy('לרכישה ישירה')}
     </div>
+    ${pic(P.photos.price, 'סלון ופינת אוכל בגוונים בהירים בעיצוב חיה טאלר', 'ct-pg-price__img')}
   </section>
 
   <!-- מה קורה אחרי -->
   <section class="ct-pg-sec ct-pg-after">
-    <h2 class="ct-pg__h2 ct-pg__center" data-a>${P.afterTitle}</h2>
-    <p class="ct-body ct-pg__center" data-a>${P.afterLead}</p>
+    <div class="ct-pg-after__head" data-a>
+      <h2 class="ct-pg__h2">${P.afterTitle}</h2>
+      <p class="ct-body">${P.afterLead}</p>
+    </div>
     <ol class="ct-pg-after__list">${P.after.map((t, i) => `<li data-a><span class="ct-pg__no">${num(i)}</span><p>${t}</p></li>`).join('')}</ol>
-    <p class="ct-pg-after__end ct-pg__center" data-a>${P.afterEnd}</p>
+    <p class="ct-pg-after__end" data-a>${P.afterEnd}</p>
   </section>
 
   <!-- המלצות -->
   <section class="ct-pg-sec ct-pg-rev">
-    <h2 class="ct-pg__h2 ct-pg__center" data-a>${P.reviewsTitle}</h2>
+    ${ghost(P.ghosts.reviews, 'ct-pg-ghost--top')}
+    <h2 class="ct-pg__h2" data-a>${P.reviewsTitle}</h2>
     <div class="ct-pg-rev__grid">
       ${reviews}
     </div>
@@ -144,8 +158,10 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
 
   <!-- שו"ת -->
   <section class="ct-pg-sec ct-pg-faq">
-    <h2 class="ct-pg__h2 ct-pg__center" data-a>שאלות ותשובות</h2>
-    ${faq}
+    <h2 class="ct-pg__h2" data-a>שאלות ותשובות</h2>
+    <div class="ct-pg-faq__list">
+      ${faq}
+    </div>
   </section>
 
   <!-- הצצה -->
@@ -153,23 +169,24 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     <div class="ct-pg-peek__text" data-a>
       <h2 class="ct-pg__h2">${P.peek.title}</h2>
       <p class="ct-body">${P.peek.text}</p>
-      <div class="ct-pg-peek__links">${buy('לרכישה ישירה')}<a class="ct-pg__textlink" href="${askUrl}" target="_blank" rel="noopener">לכל שאלה נוספת — אנחנו כאן</a></div>
-    </div>
-    <div class="ct-pg-peek__box" data-a>
       <form class="ct-pg-form" novalidate>
         <div class="ct-pg-form__f"><label for="pg-name">שם <span>*</span></label><input id="pg-name" name="name" type="text" autocomplete="name" required></div>
         <div class="ct-pg-form__f"><label for="pg-phone">טלפון <span>*</span></label><input id="pg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
         <div class="ct-pg-form__f"><label for="pg-email">מייל <span>*</span></label><input id="pg-email" name="email" type="email" autocomplete="email" dir="ltr" required></div>
-        <div class="ct-pg-form__f"><label for="pg-q">יש לי שאלה על הפרוגרמה</label><textarea id="pg-q" name="question" rows="3"></textarea></div>
+        <div class="ct-pg-form__f ct-pg-form__f--wide"><label for="pg-q">יש לי שאלה על הפרוגרמה</label><textarea id="pg-q" name="question" rows="2"></textarea></div>
         <p class="ct-pg-form__err" role="alert" hidden>נא למלא שם, טלפון ומייל תקינים</p>
         <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שלחי לי קישור הצצה</span>${ARROW}</button>
       </form>
       <div class="ct-pg-form__done" role="status" aria-live="polite" hidden><h3>תודה!</h3><p class="ct-body">קיבלתי את הפרטים — קישור ההצצה בדרך אלייך.</p></div>
+      <p class="ct-pg-peek__links"><a class="ct-pg__textlink" href="${payUrl}"${payAttrs}>לרכישה ישירה</a><a class="ct-pg__textlink" href="${askUrl}" target="_blank" rel="noopener">לכל שאלה נוספת — אנחנו כאן</a></p>
     </div>
+    ${pic(P.photos.peek, 'שולחנות סלון עגולים בעיצוב חיה טאלר', 'ct-pg-peek__img')}
   </section>
 
-  <!-- סגירה -->
+  <!-- סגירה: תמונה על כל הכרטיס עם גוון כהה -->
   <section class="ct-pg-close">
+    <img class="ct-pg-close__bg" src="${P.photos.close}" alt="" aria-hidden="true" loading="lazy">
+    <div class="ct-pg-close__shade" aria-hidden="true"></div>
     <div class="ct-pg-close__inner" data-a>
       ${P.close.lines.map((t) => `<p class="ct-pg-close__q">${t}</p>`).join('')}
       <p class="ct-pg-close__punch">${P.close.punch}</p>
