@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400&display=swap"><!-- Kanit Regular: כל הכותרות הענקיות באנגלית -->
 <link rel="preload" href="fonts/Plinko_Fs-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=mxluca3k">
-<link rel="stylesheet" href="assets/pages.css?v=mxluca3k">
-<link rel="stylesheet" href="assets/program.css?v=mxluca3k">
-<link rel="stylesheet" href="assets/program-anim.css?v=mxluca3k">
+<link rel="stylesheet" href="assets/site.css?v=mxna0idv">
+<link rel="stylesheet" href="assets/pages.css?v=mxna0idv">
+<link rel="stylesheet" href="assets/program.css?v=mxna0idv">
+<link rel="stylesheet" href="assets/program-anim.css?v=mxna0idv">
 </head>
 <body style="margin:0">
 <header class="ct-pg-head">
@@ -33,7 +33,42 @@
       <h1 class="ct-pg-hero__title">הבית כבר כמעט גמור...<br>ואפשר אפילו להדליק את התאורה המושקעת!</h1>
       <div class="ct-pg-hero__btns"><a class="ct-btn ct-btn--light ct-pg__buy" href="https://wa.me/972527632772?text=%D7%94%D7%99%D7%99%20%D7%97%D7%99%D7%94%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%A4%D7%A8%D7%95%D7%92%D7%A8%D7%9E%D7%AA%20%D7%94%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA%20%D7%95%D7%94%D7%9E%D7%98%D7%91%D7%97%20%D7%94%D7%9E%D7%9C%D7%90%D7%94" target="_blank" rel="noopener"><span class="ct-btn__label">לרכישת הפרוגרמה</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="ct-pg__textlink ct-pg__textlink--light" href="#peek">רוצה להציץ קודם?</a></div>
     </div>
-    <figure class="ct-pg-hero__inset"><img src="images/program/program-2.jpg" alt="מתוך הפרוגרמה: בחירת פתרונות חשמל עם תמונות המחשה" width="642" height="604"></figure>
+    <div class="ct-pg-tab ct-pg-tab--hero" data-demo="2" role="group" aria-label="הדגמה של הפרוגרמה: אפשר לבחור תשובות ולעבור בין הפרקים">
+      <div class="ct-pg-tab__screen" data-lenis-prevent-touch>
+        <div class="pd-head"><strong>שאלון מערכות ללקוח</strong><span class="pd-logo">הלוגו שלך</span></div>
+        <div class="pd-nav"><button type="button" data-go="0" aria-label="פרק 1: מערכות חשמל"></button><button type="button" data-go="1" aria-label="פרק 2: תכנון תאורה"></button><button type="button" data-go="2" aria-label="פרק 3: גבס" aria-current="step"></button><button type="button" data-go="3" aria-label="פרק 4: אינסטלציה"></button><button type="button" data-go="4" aria-label="פרק 5: מיזוג וחימום"></button></div>
+        <div class="pd-step" data-step="0" hidden>
+          <p class="pd-chap">מערכות חשמל</p>
+          <p class="pd-q">אילו מערכות נוספות תרצו לקחת בחשבון בתכנון?</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/smart.jpg" alt="" loading="lazy"><span>בית חכם</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/audio.jpg" alt="" loading="lazy"><span>רמקולים שקועים בתקרת גבס</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/alarm.jpg" alt="" loading="lazy"><span>מערכת אזעקה ומצלמות</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/intercom.jpg" alt="" loading="lazy"><span>אינטרקום בין שתי הקומות</span></button></div>
+        </div>
+        <div class="pd-step" data-step="1" data-one hidden>
+          <p class="pd-chap">תכנון תאורה</p>
+          <p class="pd-q">איזו תאורה תרצו מעל כיור האמבטיה?</p>
+          <div class="pd-opts pd-opts--2"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/walllamp.jpg" alt="" loading="lazy"><span>תאורת קיר רגילה</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/mirror.jpg" alt="" loading="lazy"><span>תאורה משולבת במראה</span></button></div>
+        </div>
+        <div class="pd-step" data-step="2">
+          <p class="pd-chap">גבס</p>
+          <p class="pd-q">האם אתם מעוניינים ב:</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/groove.jpg" alt="" loading="lazy"><span>פס ניתוק בגבס</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/curve.jpg" alt="" loading="lazy"><span>פרופיל ריכוך</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/hidden.jpg" alt="" loading="lazy"><span>תאורה נסתרת</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/apron.jpg" alt="" loading="lazy"><span>סינר גבס</span></button></div>
+        </div>
+        <div class="pd-step" data-step="3" data-one hidden>
+          <p class="pd-chap">אינסטלציה</p>
+          <p class="pd-q">איך תעדיפו למלא את האמבטיה?</p>
+          <div class="pd-opts pd-opts--2"><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/filler.jpg" alt="" loading="lazy"><span>אביק מילוי — בתוך האמבטיה עצמה</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/spout.jpg" alt="" loading="lazy"><span>פיית מילוי — מעל האמבטיה</span></button></div>
+        </div>
+        <div class="pd-step" data-step="4" hidden>
+          <p class="pd-chap">מיזוג וחימום</p>
+          <p class="pd-q">מה תרצו עבור חימום הבית?</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/floor.jpg" alt="" loading="lazy"><span>חימום תת רצפתי</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/radiator.jpg" alt="" loading="lazy"><span>הסקות</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/ac.jpg" alt="" loading="lazy"><span>מזגנים</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/dekoheat.jpg" alt="" loading="lazy"><span>דקוהיט</span></button></div>
+        </div>
+        <div class="pd-step pd-sum" data-step="5" hidden>
+          <p class="pd-chap">כל התשובות במקום אחד</p>
+          <dl><div><dt>מערכות חשמל</dt><dd></dd></div><div><dt>תכנון תאורה</dt><dd></dd></div><div><dt>גבס</dt><dd></dd></div><div><dt>אינסטלציה</dt><dd></dd></div><div><dt>מיזוג וחימום</dt><dd></dd></div></dl>
+        </div>
+        <div class="pd-foot"><button type="button" class="pd-next">הבא</button><button type="button" class="pd-back">הקודם</button></div>
+      </div>
+    </div>
     <p class="ct-pg-hero__word" aria-hidden="true"><span>P</span><span>R</span><span>O</span><span>G</span><span>R</span><span>A</span><span>M</span></p>
   </section>
 
@@ -42,7 +77,11 @@
     <p class="ct-pg-state" data-scrub>הנגר מתקין את המטבח. הלקוחה ואת כבר עייפות ורק רוצות לקבל את המפתח לדירת החלומות.</p>
     <div class="ct-pg-story__row">
       <h2 class="ct-pg__h2 ct-pg-story__then" data-a>ואז היא מביטה בך ואומרת:</h2>
-      <figure class="ct-pg-img ct-pg-story__img" data-img><img src="https://taler-arc.com/wp-content/uploads/2025/12/תקריב-מרקם-טפט-768x1152.jpg" alt="פמוטים על מדף עץ, פרויקט של חיה טאלר" loading="lazy" decoding="async"></figure>
+      <div class="ct-pg-story__pics">
+        <figure class="ct-pg-img " data-img><img src="https://taler-arc.com/wp-content/uploads/2025/12/תקריב-מרקם-טפט-768x1152.jpg" alt="פמוטים על מדף עץ, פרויקט של חיה טאלר" loading="lazy" decoding="async"></figure>
+        <figure class="ct-pg-img " data-img><img src="https://taler-arc.com/wp-content/uploads/2025/12/1-19-768x1152.jpg" alt="צלחות ירוקות על שולחן האוכל, פרויקט של חיה טאלר" loading="lazy" decoding="async"></figure>
+        <figure class="ct-pg-img " data-img><img src="https://taler-arc.com/wp-content/uploads/2024/07/חדר-שינה-תקריב-768x1152.webp" alt="חדר שינה עם גב מיטה מרופד, פרויקט של חיה טאלר" loading="lazy" decoding="async"></figure>
+      </div>
       <div class="ct-pg-story__quotes">
         <blockquote class="ct-pg-quote" data-a><p>"ראיתי אצל חברה שלי רמקול שקוע בגבס. למה לא עשינו כזה?"</p></blockquote>
         <span class="ct-pg-quote__or" aria-hidden="true">או</span><blockquote class="ct-pg-quote" data-a><p>"רגע, לא ידעתי שיש תאורת חירום שמגיעה בתוך ספוט…"</p></blockquote>
@@ -63,19 +102,25 @@
       <figure class="ct-pg-img " data-img><img src="https://taler-arc.com/wp-content/uploads/2025/12/אמבטיה-768x1152.jpg" alt="חדר רחצה בעיצוב חיה טאלר" loading="lazy" decoding="async"></figure>
       <figure class="ct-pg-img " data-img><img src="https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_רמת-אשכול-_מטבח.webp" alt="מטבח עם פתח מקושת בעיצוב חיה טאלר" loading="lazy" decoding="async"></figure>
     </div>
-    <div class="ct-pg-stat__body ct-body" data-a><p>ואז את עומדת שם, נחנקת ומבינה...</p><p><strong>לא עשית משהו לא בסדר.</strong></p><p>הרי תכננת, שרטטת, התרוצצת, חפרת בשטח והשקעת את הנשמה.</p><p>פשוט, כמה מפתיע... גם מעצבת פנים היא בן אדם.</p></div>
   </section>
 
-  <!-- הסיוט הרשמי: תמונה גדולה מול תמונה קטנה, ומשפט ענק שקוף מתחתיהן -->
-  <section class="ct-pg-sec ct-pg-pain">
-    <div class="ct-pg-pain__text">
-      <p class="ct-body" data-a>אי אפשר לזכור מראש ולהציג ללקוח בעל פה מאות אפשרויות, מוצרים, טרנדים ופונקציות שקיימים היום בשוק.</p>
-      <h2 class="ct-pg__h2" data-a>אבל מאותו רגע? מתחיל הסיוט הרשמי:</h2>
-      <ul class="ct-pg-pain__list" data-a><li>סבב אינסופי של תמונות במייל</li><li>מיילים בשתיים בלילה</li><li>הסברים מתישים</li><li>שינויים של הרגע האחרון</li></ul>
-      <p class="ct-pg-pain__client" data-a><span>והלקוח? מרגיש רק:</span>"לא ידעתי וסמכתי עלייך שתספרי לי."</p>
+  <!-- "לא עשית משהו לא בסדר": האזור נצמד למסך — המשפט במרכז, עולה ונצמד למעלה, ואז הטקסט נחשף לאט עם הגלילה -->
+  <section class="ct-pg-pin">
+    <div class="ct-pg-pin__view">
+      <div class="ct-pg-pin__big">
+        <p class="ct-pg-pin__pre">ואז את עומדת שם, נחנקת ומבינה...</p>
+        <h2 class="ct-pg-pin__t">לא עשית משהו לא בסדר.</h2>
+      </div>
+      <div class="ct-pg-pin__text"><p>הרי תכננת, שרטטת, התרוצצת, חפרת בשטח והשקעת את הנשמה.</p><p>פשוט, כמה מפתיע... גם מעצבת פנים היא בן אדם.</p></div>
     </div>
-    <figure class="ct-pg-img ct-pg-pain__big" data-img><img src="https://taler-arc.com/wp-content/uploads/2026/02/מטבח-חכם-שפשוט-עובד-4-1024x1536.jpg" alt="מטבח בהיר עם אי וכיסאות בר בעיצוב חיה טאלר" loading="lazy" decoding="async"></figure>
-    <figure class="ct-pg-img ct-pg-pain__small" data-img><img src="https://taler-arc.com/wp-content/uploads/2025/03/8.jpg" alt="אגרטל וצמח על רקע קיר כחול" loading="lazy" decoding="async"></figure>
+  </section>
+
+  <!-- הסיוט הרשמי: ממורכז לכל הרוחב, ארבעה פתקים זה לצד זה (נכנסים כערימה ונפרשים) -->
+  <section class="ct-pg-sec ct-pg-pain">
+    <p class="ct-body ct-pg-pain__lead" data-a>אי אפשר לזכור מראש ולהציג ללקוח בעל פה מאות אפשרויות, מוצרים, טרנדים ופונקציות שקיימים היום בשוק.</p>
+    <h2 class="ct-pg-pain__t" data-a>אבל מאותו רגע?<br>מתחיל הסיוט הרשמי:</h2>
+    <ul class="ct-pg-pain__list" data-a><li><span>סבב אינסופי של תמונות במייל</span></li><li><span>מיילים בשתיים בלילה</span></li><li><span>הסברים מתישים</span></li><li><span>שינויים של הרגע האחרון</span></li></ul>
+    <p class="ct-pg-pain__client" data-a><span>והלקוח? מרגיש רק:</span>"לא ידעתי וסמכתי עלייך שתספרי לי."</p>
     <p class="ct-pg-ghost " aria-hidden="true"><span>EVERY DETAIL</span><span>MATTERS</span></p>
   </section>
 
@@ -90,7 +135,42 @@
         <p class="ct-body ct-pg-sol__p3">שאלון חכם ומדויק שעובר עם הלקוח על כל ההחלטות הקריטיות עוד לפני שאת מותחת את הקו הראשון בתוכניות העבודה! ולא שוכח כלום.</p>
         <a class="ct-btn ct-btn--solid ct-pg__buy" href="https://wa.me/972527632772?text=%D7%94%D7%99%D7%99%20%D7%97%D7%99%D7%94%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%A4%D7%A8%D7%95%D7%92%D7%A8%D7%9E%D7%AA%20%D7%94%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA%20%D7%95%D7%94%D7%9E%D7%98%D7%91%D7%97%20%D7%94%D7%9E%D7%9C%D7%90%D7%94" target="_blank" rel="noopener"><span class="ct-btn__label">אני רוצה את הפרוגרמה</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
-      <figure class="ct-pg-screen" data-a><img src="images/program/program-1.jpg" alt="עמוד הפתיחה של הפרוגרמה" loading="lazy" width="642" height="604"></figure>
+      <div class="ct-pg-sol__tab" data-a><div class="ct-pg-tab ct-pg-tab--sol" data-demo="3" role="group" aria-label="הדגמה של הפרוגרמה: אפשר לבחור תשובות ולעבור בין הפרקים">
+      <div class="ct-pg-tab__screen" data-lenis-prevent-touch>
+        <div class="pd-head"><strong>שאלון מערכות ללקוח</strong><span class="pd-logo">הלוגו שלך</span></div>
+        <div class="pd-nav"><button type="button" data-go="0" aria-label="פרק 1: מערכות חשמל"></button><button type="button" data-go="1" aria-label="פרק 2: תכנון תאורה"></button><button type="button" data-go="2" aria-label="פרק 3: גבס"></button><button type="button" data-go="3" aria-label="פרק 4: אינסטלציה" aria-current="step"></button><button type="button" data-go="4" aria-label="פרק 5: מיזוג וחימום"></button></div>
+        <div class="pd-step" data-step="0" hidden>
+          <p class="pd-chap">מערכות חשמל</p>
+          <p class="pd-q">אילו מערכות נוספות תרצו לקחת בחשבון בתכנון?</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/smart.jpg" alt="" loading="lazy"><span>בית חכם</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/audio.jpg" alt="" loading="lazy"><span>רמקולים שקועים בתקרת גבס</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/alarm.jpg" alt="" loading="lazy"><span>מערכת אזעקה ומצלמות</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/intercom.jpg" alt="" loading="lazy"><span>אינטרקום בין שתי הקומות</span></button></div>
+        </div>
+        <div class="pd-step" data-step="1" data-one hidden>
+          <p class="pd-chap">תכנון תאורה</p>
+          <p class="pd-q">איזו תאורה תרצו מעל כיור האמבטיה?</p>
+          <div class="pd-opts pd-opts--2"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/walllamp.jpg" alt="" loading="lazy"><span>תאורת קיר רגילה</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/mirror.jpg" alt="" loading="lazy"><span>תאורה משולבת במראה</span></button></div>
+        </div>
+        <div class="pd-step" data-step="2" hidden>
+          <p class="pd-chap">גבס</p>
+          <p class="pd-q">האם אתם מעוניינים ב:</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/groove.jpg" alt="" loading="lazy"><span>פס ניתוק בגבס</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/curve.jpg" alt="" loading="lazy"><span>פרופיל ריכוך</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/hidden.jpg" alt="" loading="lazy"><span>תאורה נסתרת</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/apron.jpg" alt="" loading="lazy"><span>סינר גבס</span></button></div>
+        </div>
+        <div class="pd-step" data-step="3" data-one>
+          <p class="pd-chap">אינסטלציה</p>
+          <p class="pd-q">איך תעדיפו למלא את האמבטיה?</p>
+          <div class="pd-opts pd-opts--2"><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/filler.jpg" alt="" loading="lazy"><span>אביק מילוי — בתוך האמבטיה עצמה</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/spout.jpg" alt="" loading="lazy"><span>פיית מילוי — מעל האמבטיה</span></button></div>
+        </div>
+        <div class="pd-step" data-step="4" hidden>
+          <p class="pd-chap">מיזוג וחימום</p>
+          <p class="pd-q">מה תרצו עבור חימום הבית?</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/floor.jpg" alt="" loading="lazy"><span>חימום תת רצפתי</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/radiator.jpg" alt="" loading="lazy"><span>הסקות</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/ac.jpg" alt="" loading="lazy"><span>מזגנים</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/dekoheat.jpg" alt="" loading="lazy"><span>דקוהיט</span></button></div>
+        </div>
+        <div class="pd-step pd-sum" data-step="5" hidden>
+          <p class="pd-chap">כל התשובות במקום אחד</p>
+          <dl><div><dt>מערכות חשמל</dt><dd></dd></div><div><dt>תכנון תאורה</dt><dd></dd></div><div><dt>גבס</dt><dd></dd></div><div><dt>אינסטלציה</dt><dd></dd></div><div><dt>מיזוג וחימום</dt><dd></dd></div></dl>
+        </div>
+        <div class="pd-foot"><button type="button" class="pd-next">הבא</button><button type="button" class="pd-back">הקודם</button></div>
+      </div>
+    </div></div>
     </div>
   </section>
 
@@ -115,7 +195,42 @@
     <ol class="ct-pg-top__list">
       <li class="ct-pg-top__item ct-pg-top__item--1"><figure class="ct-pg-img ct-pg-top__img" data-img><img src="https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_רמת-אשכול-5-768x1152.webp" alt="אינסטלציה וחדרי רחצה" loading="lazy" decoding="async"></figure><div class="ct-pg-top__txt" data-a><span class="ct-pg__no">01</span><h3>אינסטלציה וחדרי רחצה</h3><p class="ct-body">אביק מילוי, נישות, ניקוז תעלה, ברז מילוי לסירים, מערכות מים ועוד.</p></div></li>
       <li class="ct-pg-top__item ct-pg-top__item--2"><figure class="ct-pg-img ct-pg-top__img" data-img><img src="https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_רמת-אשכול-1-768x1152.webp" alt="תאורה" loading="lazy" decoding="async"></figure><div class="ct-pg-top__txt" data-a><span class="ct-pg__no">02</span><h3>תאורה</h3><p class="ct-body">תאורת חירום, תאורת לילה, תאורה אווירתית מול פונקציונלית, גווני אור — עם תמונות המחשה ברורות.</p></div></li>
-      <li class="ct-pg-top__item ct-pg-top__item--3"><figure class="ct-pg-img ct-pg-top__img" data-img><img src="images/program/program-3.jpg" alt="חשמל ומערכות" loading="lazy" decoding="async"></figure><div class="ct-pg-top__txt" data-a><span class="ct-pg__no">03</span><h3>חשמל ומערכות</h3><p class="ct-body">נקודות תקשורת, בית חכם, שמע, סירקולציה ומיקומים אסטרטגיים.</p></div></li>
+      <li class="ct-pg-top__item ct-pg-top__item--3"><div class="ct-pg-tab ct-pg-tab--topic" data-demo="0" role="group" aria-label="הדגמה של הפרוגרמה: אפשר לבחור תשובות ולעבור בין הפרקים">
+      <div class="ct-pg-tab__screen" data-lenis-prevent-touch>
+        <div class="pd-head"><strong>שאלון מערכות ללקוח</strong><span class="pd-logo">הלוגו שלך</span></div>
+        <div class="pd-nav"><button type="button" data-go="0" aria-label="פרק 1: מערכות חשמל" aria-current="step"></button><button type="button" data-go="1" aria-label="פרק 2: תכנון תאורה"></button><button type="button" data-go="2" aria-label="פרק 3: גבס"></button><button type="button" data-go="3" aria-label="פרק 4: אינסטלציה"></button><button type="button" data-go="4" aria-label="פרק 5: מיזוג וחימום"></button></div>
+        <div class="pd-step" data-step="0">
+          <p class="pd-chap">מערכות חשמל</p>
+          <p class="pd-q">אילו מערכות נוספות תרצו לקחת בחשבון בתכנון?</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/smart.jpg" alt="" loading="lazy"><span>בית חכם</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/audio.jpg" alt="" loading="lazy"><span>רמקולים שקועים בתקרת גבס</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/alarm.jpg" alt="" loading="lazy"><span>מערכת אזעקה ומצלמות</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/intercom.jpg" alt="" loading="lazy"><span>אינטרקום בין שתי הקומות</span></button></div>
+        </div>
+        <div class="pd-step" data-step="1" data-one hidden>
+          <p class="pd-chap">תכנון תאורה</p>
+          <p class="pd-q">איזו תאורה תרצו מעל כיור האמבטיה?</p>
+          <div class="pd-opts pd-opts--2"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/walllamp.jpg" alt="" loading="lazy"><span>תאורת קיר רגילה</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/mirror.jpg" alt="" loading="lazy"><span>תאורה משולבת במראה</span></button></div>
+        </div>
+        <div class="pd-step" data-step="2" hidden>
+          <p class="pd-chap">גבס</p>
+          <p class="pd-q">האם אתם מעוניינים ב:</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/groove.jpg" alt="" loading="lazy"><span>פס ניתוק בגבס</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/curve.jpg" alt="" loading="lazy"><span>פרופיל ריכוך</span></button><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/hidden.jpg" alt="" loading="lazy"><span>תאורה נסתרת</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/apron.jpg" alt="" loading="lazy"><span>סינר גבס</span></button></div>
+        </div>
+        <div class="pd-step" data-step="3" data-one hidden>
+          <p class="pd-chap">אינסטלציה</p>
+          <p class="pd-q">איך תעדיפו למלא את האמבטיה?</p>
+          <div class="pd-opts pd-opts--2"><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/filler.jpg" alt="" loading="lazy"><span>אביק מילוי — בתוך האמבטיה עצמה</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/spout.jpg" alt="" loading="lazy"><span>פיית מילוי — מעל האמבטיה</span></button></div>
+        </div>
+        <div class="pd-step" data-step="4" hidden>
+          <p class="pd-chap">מיזוג וחימום</p>
+          <p class="pd-q">מה תרצו עבור חימום הבית?</p>
+          <div class="pd-opts pd-opts--4"><button type="button" class="pd-opt" aria-pressed="true"><img src="images/program/opts/floor.jpg" alt="" loading="lazy"><span>חימום תת רצפתי</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/radiator.jpg" alt="" loading="lazy"><span>הסקות</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/ac.jpg" alt="" loading="lazy"><span>מזגנים</span></button><button type="button" class="pd-opt" aria-pressed="false"><img src="images/program/opts/dekoheat.jpg" alt="" loading="lazy"><span>דקוהיט</span></button></div>
+        </div>
+        <div class="pd-step pd-sum" data-step="5" hidden>
+          <p class="pd-chap">כל התשובות במקום אחד</p>
+          <dl><div><dt>מערכות חשמל</dt><dd></dd></div><div><dt>תכנון תאורה</dt><dd></dd></div><div><dt>גבס</dt><dd></dd></div><div><dt>אינסטלציה</dt><dd></dd></div><div><dt>מיזוג וחימום</dt><dd></dd></div></dl>
+        </div>
+        <div class="pd-foot"><button type="button" class="pd-next">הבא</button><button type="button" class="pd-back">הקודם</button></div>
+      </div>
+    </div><div class="ct-pg-top__txt" data-a><span class="ct-pg__no">03</span><h3>חשמל ומערכות</h3><p class="ct-body">נקודות תקשורת, בית חכם, שמע, סירקולציה ומיקומים אסטרטגיים.</p></div></li>
       <li class="ct-pg-top__item ct-pg-top__item--4"><figure class="ct-pg-img ct-pg-top__img" data-img><img src="images/hero/hero-3.webp" alt="גבס ומיזוג" loading="lazy" decoding="async"></figure><div class="ct-pg-top__txt" data-a><span class="ct-pg__no">04</span><h3>גבס ומיזוג</h3><p class="ct-body">נישות, הנמכות, גרילים מעוצבים ופתרונות חימום/קירור מתקדמים.</p></div></li>
       <li class="ct-pg-top__item ct-pg-top__item--5"><figure class="ct-pg-img ct-pg-top__img" data-img><img src="https://taler-arc.com/wp-content/uploads/2025/12/מטבח-עגול-2-1-768x1152.jpg" alt="פרוגרמת מטבח מפורטת" loading="lazy" decoding="async"></figure><div class="ct-pg-top__txt" data-a><span class="ct-pg__no">05</span><h3>פרוגרמת מטבח מפורטת</h3><p class="ct-body">תכנון אחסון, משטחים, חלוקת מגירות, מכשירי חשמל ומשולש עבודה מושלם.</p></div></li>
     </ol>
@@ -211,8 +326,9 @@
   <div class="ct-pg-bar"><span>פרוגרמת המערכות והמטבח המלאה · <strong>500 ₪</strong></span><a href="https://wa.me/972527632772?text=%D7%94%D7%99%D7%99%20%D7%97%D7%99%D7%94%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%A4%D7%A8%D7%95%D7%92%D7%A8%D7%9E%D7%AA%20%D7%94%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA%20%D7%95%D7%94%D7%9E%D7%98%D7%91%D7%97%20%D7%94%D7%9E%D7%9C%D7%90%D7%94" target="_blank" rel="noopener">לרכישה</a></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=mxluca3k"></script>
-<script src="assets/program.js?v=mxluca3k"></script>
-<script src="assets/program-anim.js?v=mxluca3k"></script>
+<script src="assets/site.js?v=mxna0idv"></script>
+<script src="assets/program.js?v=mxna0idv"></script>
+<script src="assets/program-demo.js?v=mxna0idv"></script>
+<script src="assets/program-anim.js?v=mxna0idv"></script>
 </body>
 </html>

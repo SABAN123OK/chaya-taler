@@ -21,22 +21,48 @@
 /* אותיות המילה הענקית עולות אחת-אחת */
 .pg-anim .ct-pg-hero__word span{transform:translate3d(0,105%,0);transition:transform 1.5s var(--ease-out);transition-delay:calc(.55s + var(--i,0) * .075s)}
 .pg-anim .ct-pg-hero.is-on .ct-pg-hero__word span{transform:none}
-/* מסך הפרוגרמה נפתח מהמרכז, ואחר כך זז מעט עם העכבר (--tx / --ty) */
-.pg-anim .ct-pg-hero__inset{clip-path:inset(50%);translate:var(--tx,0) var(--ty,0);transition:clip-path 1.2s var(--ease-io2) .9s,translate .6s ease-out}
-.pg-anim .ct-pg-hero.is-on .ct-pg-hero__inset{clip-path:inset(0)}
+/* הטאבלט עולה מלמטה */
+.pg-anim .ct-pg-tab--hero{opacity:0;transform:translate3d(0,70px,0);transition:opacity .8s ease .95s,transform 1.3s var(--ease-out) .95s}
+.pg-anim .ct-pg-hero.is-on .ct-pg-tab--hero{opacity:1;transform:none}
 
 /* ---------- משפטים גדולים: המילים נדלקות לפי הגלילה ---------- */
 .pg-anim .pg-scrub .pg-w{overflow:visible}
 .pg-anim .pg-scrub .pg-w > span{opacity:.2;transform:none;transition:opacity .4s ease;transition-delay:0s}
 .pg-anim .pg-scrub .pg-w > span.is-lit{opacity:1}
 
+/* ---------- האזור הנצמד: --pl = כמה המשפט כבר עלה (0 במרכז, 1 צמוד למעלה) ---------- */
+.pg-anim .ct-pg-pin{height:330svh;padding-top:0;margin-top:calc(var(--sec) * .5)}
+.pg-anim .ct-pg-pin__view{position:sticky;top:0;height:100svh;overflow:hidden}
+.pg-anim .ct-pg-pin__big{position:absolute;left:0;right:0;top:50%;transform:translate3d(0,calc(-50% - var(--pl,0) * 18svh),0) scale(calc(1 - var(--pl,0) * .14));will-change:transform}
+.pg-anim .ct-pg-pin__text{position:absolute;left:0;right:0;top:52%;margin-top:0}
+.pg-anim .ct-pg-pin__text .pg-w{overflow:visible}
+.pg-anim .ct-pg-pin__text .pg-w > span{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s ease,transform 1s var(--ease-out);transition-delay:0s}
+.pg-anim .ct-pg-pin__text .pg-w > span.is-lit{opacity:1;transform:none}
+
+/* ---------- הסיוט: הפתקים נוחתים כערימה מבולגנת באמצע, ואז נפרשים כל אחד למקומו ----------
+   --x/--y = הדרך מהמקום הסופי אל מרכז השורה, --r = הזווית בערימה */
+.pg-anim .ct-pg-pain__list[data-a]{opacity:1;transform:none}
+.pg-anim .ct-pg-pain__list li{opacity:0;--y:0%}
+.pg-anim .ct-pg-pain__list li:nth-child(1){--x:-156%;--r:-7deg;--t:0s}
+.pg-anim .ct-pg-pain__list li:nth-child(2){--x:-52%;--r:5deg;--t:.22s}
+.pg-anim .ct-pg-pain__list li:nth-child(3){--x:52%;--r:-3deg;--t:.44s}
+.pg-anim .ct-pg-pain__list li:nth-child(4){--x:156%;--r:8deg;--t:.66s}
+@media (max-width:1099.98px){
+  .pg-anim .ct-pg-pain__list li:nth-child(1){--x:-52%;--y:52%}
+  .pg-anim .ct-pg-pain__list li:nth-child(2){--x:52%;--y:52%}
+  .pg-anim .ct-pg-pain__list li:nth-child(3){--x:-52%;--y:-52%}
+  .pg-anim .ct-pg-pain__list li:nth-child(4){--x:52%;--y:-52%}
+}
+.pg-anim .ct-pg-pain__list.is-in li{animation:pg-drop .6s cubic-bezier(.2,.9,.3,1) var(--t) both,pg-deal 1.15s var(--ease-io2) 1.65s forwards}
+@keyframes pg-drop{from{opacity:0;transform:translate3d(var(--x),calc(var(--y) - 90%),0) rotate(calc(var(--r) * 2.2)) scale(1.18)}
+  40%{opacity:1}to{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r))}}
+@keyframes pg-deal{from{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r))}to{opacity:1;transform:none}}
+
 /* ---------- תמונות: וילון מלמטה + פרלקסה (ה-JS מזיז את התמונה).
    הווילון על ה-img ולא על המסגרת: אלמנט שחתוך לגמרי לא מדווח כ"נראה" ולא היה נחשף ---------- */
 .pg-anim [data-img]{background:transparent}
 .pg-anim [data-img] img{clip-path:inset(100% 0 0 0);transform:scale(1.14);will-change:transform;transition:clip-path 1.5s var(--ease-io2) var(--sd,0s)}
 .pg-anim [data-img].is-in img{clip-path:inset(0)}
-.pg-anim .ct-pg-top__item--3 [data-img]{border-color:transparent;transition:border-color .6s ease 1s}
-.pg-anim .ct-pg-top__item--3 [data-img].is-in{border-color:var(--rule)}
 
 /* ---------- משפטי האנגלית: שתי השורות מחליקות בכיוונים הפוכים עם הגלילה (--gx) ---------- */
 .pg-anim .ct-pg-ghost span{transform:translate3d(var(--gx,0),0,0);will-change:transform}

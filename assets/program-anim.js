@@ -8,7 +8,6 @@
   var page = document.querySelector('.ct-pg');
   if (!page || !root.classList.contains('ct-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('pg-anim');
-  var fine = matchMedia('(pointer:fine)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
 
@@ -49,12 +48,6 @@
     split($('.ct-pg-hero__title'), 0.7, 0.055);
     $$('.ct-pg-hero__word span').forEach(function (s, i) { s.style.setProperty('--i', i); });
     setTimeout(function () { hero.classList.add('is-on'); }, 80);
-    var inset = $('.ct-pg-hero__inset');
-    if (inset && fine) hero.addEventListener('mousemove', function (e) {
-      var r = hero.getBoundingClientRect();
-      inset.style.setProperty('--tx', (((e.clientX - r.left) / r.width - 0.5) * -26).toFixed(1) + 'px');
-      inset.style.setProperty('--ty', (((e.clientY - r.top) / r.height - 0.5) * -18).toFixed(1) + 'px');
-    });
   }
 
   /* ---------- מונים: 80% ו-500 ₪ ---------- */
@@ -74,6 +67,10 @@
 
   /* ---------- משפטים גדולים: נדלקים מילה-מילה ---------- */
   var scrubs = $$('[data-scrub]').map(function (el) { split(el, 0, 0); el.classList.add('pg-scrub'); return { el: el, w: $$('.pg-w > span', el) }; });
+
+  /* ---------- האזור הנצמד: המשפט במרכז, עולה ונצמד למעלה, ואז הטקסט נחשף לאט ---------- */
+  var pin = $('.ct-pg-pin'), pinBig = $('.ct-pg-pin__big'), pinWords = [];
+  if (pin) { split($('.ct-pg-pin__text'), 0, 0); pinWords = $$('.ct-pg-pin__text .pg-w > span'); }
 
   /* ---------- סגירה: המילים עולות ---------- */
   $$('.ct-pg-close__q, .ct-pg-close__punch').forEach(function (el, i) { split(el, 0.1 + i * 0.28, 0.04); });
@@ -104,6 +101,14 @@
       if (r.bottom < -80 || r.top > vh + 80) return;
       g.style.setProperty('--gx', (((r.top + r.height / 2 - vh / 2) / vh) * vw * 0.09).toFixed(1) + 'px');
     });
+    if (pin) {
+      var pr = pin.getBoundingClientRect();
+      var t = Math.max(0, Math.min(1, -pr.top / (pr.height - vh))); // 0..1 לאורך ההצמדה
+      var up = Math.max(0, Math.min(1, (t - 0.16) / 0.24)); // המתנה במרכז, ואז עלייה
+      pinBig.style.setProperty('--pl', (up * up * (3 - 2 * up)).toFixed(4));
+      var n = Math.round(Math.max(0, Math.min(1, (t - 0.42) / 0.42)) * pinWords.length);
+      for (var w = 0; w < pinWords.length; w++) pinWords[w].classList.toggle('is-lit', w < n);
+    }
     scrubs.forEach(function (s) {
       var r = s.el.getBoundingClientRect();
       var q = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (r.height + vh * 0.28)));
