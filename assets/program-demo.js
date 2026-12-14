@@ -2,6 +2,25 @@
    התוכן נבנה ב-build/program-page.js מתוך demo שב-build/program-data.js. שום דבר לא נשמר ולא נשלח.
    בטאבלט של הפתיחה הפרקים מתחלפים לבד עד שהגולשת נוגעת בו (לא כשהתנועה כבויה). */
 (function () {
+  /* אייפד הפתיחה: מלביש את המסך (480x360) על ארבע הפינות של המסך בצילום images/program/ipad.webp.
+     הפינות במידות הצילום המקורי (רוחב 2480): שמאל-עליון, ימין-עליון, ימין-תחתון, שמאל-תחתון */
+  var pad = document.querySelector('.ct-pg-ipad');
+  if (pad) {
+    var scr = pad.querySelector('.ct-pg-tab'), Q = [[100, 61], [1096, 77], [1591, 1106], [646, 1260]], SW = 480, SH = 360;
+    var fit = function () {
+      var k = pad.offsetWidth / 2480; if (!k) return;
+      var q = Q.map(function (c) { return [c[0] * k, c[1] * k]; });
+      var sx = q[0][0] - q[1][0] + q[2][0] - q[3][0], sy = q[0][1] - q[1][1] + q[2][1] - q[3][1];
+      var dx1 = q[1][0] - q[2][0], dx2 = q[3][0] - q[2][0], dy1 = q[1][1] - q[2][1], dy2 = q[3][1] - q[2][1], d = dx1 * dy2 - dx2 * dy1;
+      var g = (sx * dy2 - dx2 * sy) / d, h = (dx1 * sy - sx * dy1) / d;
+      scr.style.transform = 'matrix3d(' + [(q[1][0] - q[0][0] + g * q[1][0]) / SW, (q[1][1] - q[0][1] + g * q[1][1]) / SW, 0, g / SW,
+        (q[3][0] - q[0][0] + h * q[3][0]) / SH, (q[3][1] - q[0][1] + h * q[3][1]) / SH, 0, h / SH, 0, 0, 1, 0, q[0][0], q[0][1], 0, 1].join(',') + ')';
+      scr.style.visibility = 'visible';
+    };
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(pad); else window.addEventListener('resize', fit);
+  }
+
   var motion = document.documentElement.classList.contains('ct-motion');
   [].forEach.call(document.querySelectorAll('[data-demo]'), function (tab) {
     var steps = [].slice.call(tab.querySelectorAll('.pd-step'));

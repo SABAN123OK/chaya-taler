@@ -22,8 +22,8 @@
 .pg-anim .ct-pg-hero__word span{transform:translate3d(0,105%,0);transition:transform 1.5s var(--ease-out);transition-delay:calc(.55s + var(--i,0) * .075s)}
 .pg-anim .ct-pg-hero.is-on .ct-pg-hero__word span{transform:none}
 /* הטאבלט עולה מלמטה */
-.pg-anim .ct-pg-tab--hero{opacity:0;transform:translate3d(0,70px,0);transition:opacity .8s ease .95s,transform 1.3s var(--ease-out) .95s}
-.pg-anim .ct-pg-hero.is-on .ct-pg-tab--hero{opacity:1;transform:none}
+.pg-anim .ct-pg-ipad{opacity:0;transform:translate3d(0,70px,0);transition:opacity .8s ease .95s,transform 1.3s var(--ease-out) .95s}
+.pg-anim .ct-pg-hero.is-on .ct-pg-ipad{opacity:1;transform:none}
 
 /* ---------- משפטים גדולים: המילים נדלקות לפי הגלילה ---------- */
 .pg-anim .pg-scrub .pg-w{overflow:visible}
@@ -32,37 +32,42 @@
 
 /* ---------- האזור הנצמד: --pl = כמה המשפט כבר עלה (0 במרכז, 1 צמוד למעלה) ---------- */
 .pg-anim .ct-pg-pin{height:330svh;padding-top:0;margin-top:calc(var(--sec) * .5)}
-.pg-anim .ct-pg-pin__view{position:sticky;top:0;height:100svh;overflow:hidden}
-.pg-anim .ct-pg-pin__big{position:absolute;left:0;right:0;top:50%;transform:translate3d(0,calc(-50% - var(--pl,0) * 18svh),0) scale(calc(1 - var(--pl,0) * .14));will-change:transform}
-.pg-anim .ct-pg-pin__text{position:absolute;left:0;right:0;top:52%;margin-top:0}
+.pg-anim .ct-pg-pin__view{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+/* בסוף הגוש כולו ממורכז בגובה המסך; בהתחלה המשפט לבד במרכז, ולכן מוזז מטה בחצי גובה הטקסט (--half, נמדד ב-JS) */
+.pg-anim .ct-pg-pin__big{transform:translate3d(0,calc((1 - var(--pl,0)) * var(--half,70px)),0) scale(calc(1.13 - var(--pl,0) * .13));will-change:transform}
 .pg-anim .ct-pg-pin__text .pg-w{overflow:visible}
 .pg-anim .ct-pg-pin__text .pg-w > span{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s ease,transform 1s var(--ease-out);transition-delay:0s}
 .pg-anim .ct-pg-pin__text .pg-w > span.is-lit{opacity:1;transform:none}
 
-/* ---------- הסיוט: הפתקים נוחתים כערימה מבולגנת באמצע, ואז נפרשים כל אחד למקומו ----------
-   --x/--y = הדרך מהמקום הסופי אל מרכז השורה, --r = הזווית בערימה */
+/* ---------- הסיוט: V נכתב ביד על כל פריט, ואז שוב, ושוב. הסימונים הקודמים נשארים חיוורים מתחת,
+   ובסוף הכול נמחק והסבב מתחיל מחדש ---------- */
 .pg-anim .ct-pg-pain__list[data-a]{opacity:1;transform:none}
-.pg-anim .ct-pg-pain__list li{opacity:0;--y:0%}
-.pg-anim .ct-pg-pain__list li:nth-child(1){--x:-156%;--r:-7deg;--t:0s}
-.pg-anim .ct-pg-pain__list li:nth-child(2){--x:-52%;--r:5deg;--t:.22s}
-.pg-anim .ct-pg-pain__list li:nth-child(3){--x:52%;--r:-3deg;--t:.44s}
-.pg-anim .ct-pg-pain__list li:nth-child(4){--x:156%;--r:8deg;--t:.66s}
-@media (max-width:1099.98px){
-  .pg-anim .ct-pg-pain__list li:nth-child(1){--x:-52%;--y:52%}
-  .pg-anim .ct-pg-pain__list li:nth-child(2){--x:52%;--y:52%}
-  .pg-anim .ct-pg-pain__list li:nth-child(3){--x:-52%;--y:-52%}
-  .pg-anim .ct-pg-pain__list li:nth-child(4){--x:52%;--y:-52%}
-}
-.pg-anim .ct-pg-pain__list.is-in li{animation:pg-drop .6s cubic-bezier(.2,.9,.3,1) var(--t) both,pg-deal 1.15s var(--ease-io2) 1.65s forwards}
-@keyframes pg-drop{from{opacity:0;transform:translate3d(var(--x),calc(var(--y) - 90%),0) rotate(calc(var(--r) * 2.2)) scale(1.18)}
-  40%{opacity:1}to{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r))}}
-@keyframes pg-deal{from{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r))}to{opacity:1;transform:none}}
+.pg-anim .ct-pg-pain__list li{--d:0s}
+.pg-anim .ct-pg-pain__list li:nth-child(2){--d:.45s}
+.pg-anim .ct-pg-pain__list li:nth-child(3){--d:.9s}
+.pg-anim .ct-pg-pain__list li:nth-child(4){--d:1.35s}
+.pg-anim .ct-pg-pain__list li > span{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s ease var(--d),transform 1s var(--ease-out) var(--d)}
+.pg-anim .ct-pg-pain__list.is-in li > span{opacity:1;transform:none}
+.pg-anim .ct-pg-vv path{opacity:0;stroke-dashoffset:1}
+.pg-anim .ct-pg-pain__list.is-in .ct-pg-vv path:nth-child(1){animation:pg-v1 10.5s cubic-bezier(.45,.05,.35,1) calc(.35s + var(--d)) infinite both}
+.pg-anim .ct-pg-pain__list.is-in .ct-pg-vv path:nth-child(2){animation:pg-v2 10.5s cubic-bezier(.45,.05,.35,1) calc(.35s + var(--d)) infinite both}
+.pg-anim .ct-pg-pain__list.is-in .ct-pg-vv path:nth-child(3){animation:pg-v3 10.5s cubic-bezier(.45,.05,.35,1) calc(.35s + var(--d)) infinite both}
+.pg-anim .ct-pg-pain__list.is-in .ct-pg-vv path:nth-child(4){animation:pg-v4 10.5s cubic-bezier(.45,.05,.35,1) calc(.35s + var(--d)) infinite both}
+@keyframes pg-v1{0%{opacity:0;stroke-dashoffset:1}0.3%{opacity:1;stroke-dashoffset:1}6%{opacity:1;stroke-dashoffset:0}21%{opacity:1}25%,93%{opacity:.2}98%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes pg-v2{0%,21%{opacity:0;stroke-dashoffset:1}21.3%{opacity:1;stroke-dashoffset:1}27%{opacity:1;stroke-dashoffset:0}42%{opacity:1}46%,93%{opacity:.2}98%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes pg-v3{0%,42%{opacity:0;stroke-dashoffset:1}42.3%{opacity:1;stroke-dashoffset:1}48%{opacity:1;stroke-dashoffset:0}63%{opacity:1}67%,93%{opacity:.2}98%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes pg-v4{0%,63%{opacity:0;stroke-dashoffset:1}63.3%{opacity:1;stroke-dashoffset:1}69%{opacity:1;stroke-dashoffset:0}93%{opacity:1}98%,100%{opacity:0;stroke-dashoffset:0}}
 
 /* ---------- תמונות: וילון מלמטה + פרלקסה (ה-JS מזיז את התמונה).
    הווילון על ה-img ולא על המסגרת: אלמנט שחתוך לגמרי לא מדווח כ"נראה" ולא היה נחשף ---------- */
 .pg-anim [data-img]{background:transparent}
 .pg-anim [data-img] img{clip-path:inset(100% 0 0 0);transform:scale(1.14);will-change:transform;transition:clip-path 1.5s var(--ease-io2) var(--sd,0s)}
 .pg-anim [data-img].is-in img{clip-path:inset(0)}
+/* המצגת: הווילון על המסגרת, והתמונות מתחלפות בהמסה עם התקרבות איטית */
+.pg-anim [data-img] .ct-pg-show{clip-path:inset(100% 0 0 0);transform:scale(1.14);will-change:transform;transition:clip-path 1.5s var(--ease-io2)}
+.pg-anim [data-img].is-in .ct-pg-show{clip-path:inset(0)}
+.pg-anim [data-img] .ct-pg-show__s{clip-path:none;transform:none;scale:1;transition:none}
+.pg-anim [data-img] .ct-pg-show__s.is-on,.pg-anim [data-img] .ct-pg-show__s.was-on{scale:1.06;transition:opacity 1.4s ease,scale 7s linear}
 
 /* ---------- משפטי האנגלית: שתי השורות מחליקות בכיוונים הפוכים עם הגלילה (--gx) ---------- */
 .pg-anim .ct-pg-ghost span{transform:translate3d(var(--gx,0),0,0);will-change:transform}
@@ -76,3 +81,6 @@
 /* כפתורים: החץ נמשך קדימה במעבר עכבר */
 html.pg-anim body .ct-page.ct-pg .ct-btn .ct-btn__arrow{transition:transform .5s var(--ease-out),color .4s}
 html.pg-anim body .ct-page.ct-pg .ct-btn:hover .ct-btn__arrow{transform:translateX(-8px)}
+
+/* ---------- שאלות ותשובות: הכרטיסים נוחתים זה על זה, מהתחתון לעליון ---------- */
+.pg-anim .ct-pg-faq__deck.is-wait .ct-pg-faq__card{opacity:0;transform:translate3d(-30vw,-60px,0) rotate(-16deg);transition:none}

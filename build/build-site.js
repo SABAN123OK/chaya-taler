@@ -736,7 +736,27 @@ function buildLegal(title, desc) {
 }
 
 // ---------- write ----------
-const out = (f, html) => fs.writeFileSync(path.join(ROOT, f), html, 'utf8');
+// תמונות קלות: כל <img> מקבל גרסת WebP מ-images/opt (נוצרות ב-build/opt-images.py), והדפדפן בוחר רוחב לפי המסך.
+// SIZES = הרוחב שבו התמונה מוצגת, באחוזי מסך: [נייד, מחשב]. הראשון שמתאים למחלקה של התמונה או של האלמנט שעוטף אותה.
+const OPT = (() => { try { return require('./opt-images.json'); } catch { return {}; } })();
+const SIZES = [
+  [/ct-post__thumb|ct-cta__float|ct-pg-ben__pic/, [32, 15]], [/ct-tcard__img/, [70, 28]], [/ct-tm-card__img/, [50, 85]], [/pd-opt/, [40, 26]],
+  [/ct-pg-ipad/, [105, 52]], [/ct-pg-top__img/, [65, 60]], [/ct-pg-price__img|ct-pg-show__s/, [85, 85]], [/ct-pg-img/, [40, 28]],
+  [/ct-row__img/, [65, 73]], [/ct-sum__cover/, [65, 48]], [/ct-article/, [65, 43]], [/ct-xp__bg/, [70, 55]],
+  [/ct-slide|ct-cta2__bg|ct-pg-close__bg/, [130, 100]], [/./, [75, 95]]
+];
+const optimize = (html) => html.replace(/(<(?!img)[a-z][^<>]*>\s*)?(<img\b[^>]*>)/g, (all, parent = '', tag) => {
+  const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
+  const o = src && OPT[src.replace(/&amp;/g, '&')];
+  if (!o) return all;
+  const file = (w) => `images/opt/${o.id}-${w}.webp`;
+  const cls = (tag.match(/class="([^"]*)"/) || [''])[0] + ' ' + (parent.match(/class="([^"]*)"/) || [''])[0];
+  const [m, d] = SIZES.find(([re]) => re.test(cls))[1];
+  const base = o.w.find((w) => w >= 960) || o.w[o.w.length - 1];
+  const set = o.w.length > 1 ? ` srcset="${o.w.map((w) => `${file(w)} ${w}w`).join(', ')}" sizes="(max-width:1099px) ${m}vw, ${d}vw"` : '';
+  return parent + tag.replace(/\ssrc="[^"]+"/, () => ` src="${file(base)}"${set}`);
+});
+const out = (f, html) => fs.writeFileSync(path.join(ROOT, f), process.env.RAW_IMAGES ? html : optimize(html), 'utf8');
 out('index.html', buildHome());
 out('projects.html', buildProjects());
 S.projects.forEach((p, i) => out(projUrl(p), buildProject(p, i)));

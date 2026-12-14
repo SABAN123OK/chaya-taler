@@ -39,7 +39,7 @@
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }) : null;
   var watch = function (el, onIn) { if (!el) return; if (onIn) el._onIn = onIn; if (io) io.observe(el); else reveal(el); };
   $$('.ct-pg-stat__pics [data-img]').forEach(function (el, i) { el.style.setProperty('--sd', i * 0.14 + 's'); });
-  $$('.ct-pg-rev__card').forEach(function (el, i) { el.style.setProperty('--sd', (i % 3) * 0.08 + 's'); });
+  $$('.ct-pg-rev__card').forEach(function (el, i) { el.style.setProperty('--sd', (i % 3) * 0.1 + 's'); });
   $$('[data-a],[data-img]').forEach(function (el) { watch(el); });
 
   /* ---------- פתיחה ---------- */
@@ -68,9 +68,25 @@
   /* ---------- משפטים גדולים: נדלקים מילה-מילה ---------- */
   var scrubs = $$('[data-scrub]').map(function (el) { split(el, 0, 0); el.classList.add('pg-scrub'); return { el: el, w: $$('.pg-w > span', el) }; });
 
+  /* ---------- מצגת התמונות הגדולה: מתחלפת רק כשהיא על המסך ---------- */
+  var show = $('.ct-pg-show');
+  if (show) {
+    var slides = $$('.ct-pg-show__s'), at = 0;
+    setInterval(function () {
+      var r = show.parentNode.getBoundingClientRect(), nx = (at + 1) % slides.length;
+      if (document.hidden || r.bottom < 0 || r.top > innerHeight || !slides[nx].complete || !slides[nx].naturalWidth) return;
+      slides.forEach(function (s, i) { s.classList.toggle('was-on', i === at); s.classList.toggle('is-on', i === nx); });
+      at = nx;
+    }, 4200);
+  }
+
   /* ---------- האזור הנצמד: המשפט במרכז, עולה ונצמד למעלה, ואז הטקסט נחשף לאט ---------- */
   var pin = $('.ct-pg-pin'), pinBig = $('.ct-pg-pin__big'), pinWords = [];
-  if (pin) { split($('.ct-pg-pin__text'), 0, 0); pinWords = $$('.ct-pg-pin__text .pg-w > span'); }
+  if (pin) { split($('.ct-pg-pin__text'), 0, 0); pinWords = $$('.ct-pg-pin__text .pg-w > span');
+    var pinText = $('.ct-pg-pin__text');
+    var half = function () { pinBig.style.setProperty('--half', (pinText.offsetHeight + parseFloat(getComputedStyle(pinText).marginTop)) / 2 + 'px'); };
+    half(); window.addEventListener('resize', half); if (document.fonts) document.fonts.ready.then(half);
+  }
 
   /* ---------- סגירה: המילים עולות ---------- */
   $$('.ct-pg-close__q, .ct-pg-close__punch').forEach(function (el, i) { split(el, 0.1 + i * 0.28, 0.04); });
@@ -80,6 +96,7 @@
   document.body.appendChild(prog);
   var head = $('.ct-pg-head'), lastY = scrollY, ticking = false;
   var pics = $$('[data-img]'), ghosts = $$('.ct-pg-ghost'), heroBg = $('.ct-pg-hero__bg');
+  var cards = $$('.ct-pg-top__card'), cardLis = $$('.ct-pg-top__item');
   var frame = function () {
     ticking = false;
     var vh = innerHeight, vw = innerWidth, y = scrollY, max = root.scrollHeight - vh;
@@ -101,6 +118,15 @@
       if (r.bottom < -80 || r.top > vh + 80) return;
       g.style.setProperty('--gx', (((r.top + r.height / 2 - vh / 2) / vh) * vw * 0.09).toFixed(1) + 'px');
     });
+    // כרטיסיות: ככל שהבאה מכסה אותה, הכרטיסייה נסוגה מעט לאחור
+    for (var c = 0, back; c < cards.length; c++) {
+      back = 0;
+      for (var k = c + 1; k < cards.length; k++) {
+        var lr = cardLis[c].getBoundingClientRect();
+        back += Math.max(0, Math.min(1, 1 - (cardLis[k].getBoundingClientRect().top - lr.top - 16 * (k - c)) / lr.height));
+      }
+      cards[c].style.setProperty('--back', back.toFixed(3));
+    }
     if (pin) {
       var pr = pin.getBoundingClientRect();
       var t = Math.max(0, Math.min(1, -pr.top / (pr.height - vh))); // 0..1 לאורך ההצמדה

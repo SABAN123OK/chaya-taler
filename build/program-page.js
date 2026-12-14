@@ -17,6 +17,8 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
   const num = (i) => String(i + 1).padStart(2, '0');
   // data-img: נחשפת בווילון וזזה בפרלקסה. data-a: עולה ומופיעה.
   const pic = (src, alt, cls, eager) => `<figure class="ct-pg-img ${cls}" data-img><img src="${src}" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async"></figure>`;
+  // ארבע כתיבות של אותו V, כל אחת קצת אחרת — סבבי התיקונים
+  const VV = ['M18 48C26 54 34 66 41 76C56 48 76 26 104 10', 'M12 39C23 49 32 61 38 71C49 46 71 29 96 20', 'M24 55C31 61 38 71 46 82C60 57 84 36 114 23', 'M16 45C27 54 35 67 42 79C53 44 79 21 109 5'];
   const ghost = (lines, cls = '') => `<p class="ct-pg-ghost ${cls}" aria-hidden="true">${lines.map((l) => `<span>${l}</span>`).join('')}</p>`;
 
   // מוקאפ טאבלט עם הפרוגרמה הקטנה (assets/program-demo.js). start = הפרק שבו היא נפתחת.
@@ -46,21 +48,24 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     .replace('</head>', `<link rel="stylesheet" href="assets/program.css?v=${ASSET_V}">\n<link rel="stylesheet" href="assets/program-anim.css?v=${ASSET_V}">\n</head>`);
 
   const quotes = P.quotes.map((q, i) => `${i ? '<span class="ct-pg-quote__or" aria-hidden="true">או</span>' : ''}<blockquote class="ct-pg-quote${q.tag ? ' ct-pg-quote--fav' : ''}" data-a>${q.tag ? `<span class="ct-pg-quote__tag">${q.tag}:</span>` : ''}<p>"${q.t}"</p></blockquote>`).join('\n        ');
-  const benefits = P.benefits.map(([t, d], i) => `<li class="ct-pg-ben__row" data-a><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p></li>`).join('\n      ');
-  const topics = P.topics.map(([t, d, img], i) => `<li class="ct-pg-top__item ct-pg-top__item--${i + 1}">${img === 'tablet' ? tablet(0, 'ct-pg-tab--topic') : pic(img, t, 'ct-pg-top__img')}<div class="ct-pg-top__txt" data-a><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p></div></li>`).join('\n      ');
-  const reviews = P.reviews.map(([n, ps]) => `<figure class="ct-pg-rev__card" data-a><blockquote class="ct-body">${ps.map((t) => `<p>${t}</p>`).join('')}</blockquote><figcaption>${n}</figcaption></figure>`).join('\n      ');
-  const faq = P.faq.map(([q, a], i) => `<details class="ct-pg-faq__item"${i === 0 ? ' open' : ''}><summary>${q}</summary><div class="ct-body">${a.map((t) => `<p>${t}</p>`).join('')}</div></details>`).join('\n      ');
+  const benefits = P.benefits.map(([t, d], i) => `<li class="ct-pg-ben__row" data-a><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p><img class="ct-pg-ben__pic" src="${P.photos.benefits[i]}" alt="" loading="lazy" decoding="async"></li>`).join('\n      ');
+  const topics = P.topics.map(([t, d, img], i) => `<li class="ct-pg-top__item" style="--i:${i}"><article class="ct-pg-top__card ct-pg-top__card--${i + 1}">${pic(img, t, 'ct-pg-top__img')}<div class="ct-pg-top__txt"><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p></div></article></li>`).join('\n      ');
+  // כרטיסי המלצה בסגנון עמוד ההמלצות, בלי תמונה: שני טורים מדורגים (בנייד טור אחד, בסדר המקורי לפי --o)
+  const review = ([n, [first, ...rest]], i) => `<figure class="ct-pg-rev__card" data-a style="--o:${i}"><div class="ct-pg-rev__side"><span class="ct-pg-rev__mark" aria-hidden="true">&rdquo;</span><p class="ct-pg-rev__t">${first}</p><figcaption>${n}</figcaption></div><blockquote class="ct-body">${rest.map((t) => `<p>${t}</p>`).join('')}</blockquote></figure>`;
+  const reviewCols = [0, 1].map((c) => `<div class="ct-pg-rev__col">${P.reviews.map(review).filter((_, i) => i % 2 === c).join('\n        ')}</div>`).join('\n      ');
+  const faq = P.faq.map(([q, a], i) => `<li class="ct-pg-faq__card"><span class="ct-pg-faq__no" aria-hidden="true">${num(i)}/${num(P.faq.length - 1)}</span><h3>${q}</h3><div class="ct-body">${a.map((t) => `<p>${t}</p>`).join('')}</div></li>`).join('\n      ');
 
   return top + `<main class="ct-page ct-pg" id="ct-page">
   <!-- פתיחה: תמונה על כל הכרטיס, כותרת, מסך הפרוגרמה במסגרת לבנה, ומילה ענקית שנחתכת בתחתית -->
   <section class="ct-pg-hero" id="top">
-    <img class="ct-pg-hero__bg" src="${P.photos.hero}" alt="פינת אוכל בעיצוב חיה טאלר">
+    <img class="ct-pg-hero__bg" fetchpriority="high" src="${P.photos.hero}" alt="פינת אוכל בעיצוב חיה טאלר">
     <div class="ct-pg-hero__shade" aria-hidden="true"></div>
     <div class="ct-pg-hero__text">
       <h1 class="ct-pg-hero__title">${P.hero.title.join('<br>')}</h1>
       <div class="ct-pg-hero__btns">${buy('לרכישת הפרוגרמה', 'ct-btn--light')}<a class="ct-pg__textlink ct-pg__textlink--light" href="#peek">רוצה להציץ קודם?</a></div>
     </div>
-    ${tablet(2, 'ct-pg-tab--hero')}
+    <!-- מוקאפ אייפד מצולם; המסך החי מולבש עליו בזווית ע"י assets/program-demo.js -->
+    <div class="ct-pg-ipad"><img src="images/program/ipad.webp" alt="" width="1860" height="1305">${tablet(2, 'ct-pg-tab--hero')}</div>
     <p class="ct-pg-hero__word" aria-hidden="true">${'PROGRAM'.split('').map((l) => `<span>${l}</span>`).join('')}</p>
   </section>
 
@@ -101,18 +106,18 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     </div>
   </section>
 
-  <!-- הסיוט הרשמי: ממורכז לכל הרוחב, ארבעה פתקים זה לצד זה (נכנסים כערימה ונפרשים) -->
+  <!-- הסיוט הרשמי: ממורכז לכל הרוחב, ארבעה פריטים זה לצד זה, ומעל כל אחד V בכתב יד שנכתב שוב ושוב, סבב אחרי סבב -->
   <section class="ct-pg-sec ct-pg-pain">
     <p class="ct-body ct-pg-pain__lead" data-a>${P.pain.lead}</p>
     <h2 class="ct-pg-pain__t" data-a>${P.pain.title.replace('? ', '?<br>')}</h2>
-    <ul class="ct-pg-pain__list" data-a>${P.pain.list.map((t) => `<li><span>${t}</span></li>`).join('')}</ul>
+    <ul class="ct-pg-pain__list" data-a>${P.pain.list.map((t) => `<li><svg class="ct-pg-vv" viewBox="0 0 124 92" aria-hidden="true">${VV.map((d) => `<path pathLength="1" d="${d}"/>`).join('')}</svg><span>${t}</span></li>`).join('')}</ul>
     <p class="ct-pg-pain__client" data-a><span>${P.pain.clientLead}</span>"${P.pain.client}"</p>
     ${ghost(P.ghosts.pain)}
   </section>
 
   <!-- הפתרון: תמונה רחבה, ומסך הפרוגרמה שעולה עליה -->
   <section class="ct-pg-sec ct-pg-sol">
-    ${pic(P.photos.solution, 'סלון מודרני בעיצוב חיה טאלר', 'ct-pg-sol__img')}
+    <figure class="ct-pg-img ct-pg-sol__img" data-img><div class="ct-pg-show">${P.photos.solution.map(([src, alt], i) => `<img class="ct-pg-show__s${i ? '' : ' is-on'}" src="${src}" alt="${alt}" loading="lazy" decoding="async">`).join('')}</div></figure>
     <div class="ct-pg-sol__row">
       <div class="ct-pg-sol__text" data-a>
         <p class="ct-pg-sol__p1">${P.solution.p1}</p>
@@ -160,7 +165,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
       <div class="ct-pg-price__bonus"><strong>${P.bonus.title}</strong><span>${P.bonus.text}</span></div>
       ${buy('לרכישה ישירה')}
     </div>
-    ${pic(P.photos.price, 'סלון ופינת אוכל בגוונים בהירים בעיצוב חיה טאלר', 'ct-pg-price__img')}
+    ${pic(P.photos.price, 'מטבח כפרי בהיר עם אי וכיסאות ירוקים בעיצוב חיה טאלר', 'ct-pg-price__img')}
   </section>
 
   <!-- מה קורה אחרי -->
@@ -178,16 +183,23 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     ${ghost(P.ghosts.reviews, 'ct-pg-ghost--top')}
     <h2 class="ct-pg__h2" data-a>${P.reviewsTitle}</h2>
     <div class="ct-pg-rev__grid">
-      ${reviews}
+      ${reviewCols}
     </div>
   </section>
 
   <!-- שו"ת -->
   <section class="ct-pg-sec ct-pg-faq">
-    <h2 class="ct-pg__h2" data-a>שאלות ותשובות</h2>
-    <div class="ct-pg-faq__list">
-      ${faq}
+    <!-- ערימת כרטיסים (assets/program.js): מעיפים כרטיס בגרירה, או לוחצים על החץ. בלי JS זו רשימה רגילה -->
+    <div class="ct-pg-faq__side" data-a>
+      <h2 class="ct-pg__h2">שאלות ותשובות</h2>
+      <div class="ct-pg-faq__nav" hidden>
+        <button type="button" class="ct-pg-faq__next"><span class="ct-pg-faq__sq">${ARROW}</span><span class="ct-pg-faq__lbl"><strong>לשאלה הבאה</strong><span class="ct-pg-faq__peek"></span></span></button>
+        <button type="button" class="ct-pg-faq__back">לשאלה הקודמת</button>
+      </div>
     </div>
+    <ul class="ct-pg-faq__deck" aria-live="polite">
+      ${faq}
+    </ul>
   </section>
 
   <!-- הצצה -->
@@ -206,7 +218,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
       <div class="ct-pg-form__done" role="status" aria-live="polite" hidden><h3>תודה!</h3><p class="ct-body">קיבלתי את הפרטים — קישור ההצצה בדרך אלייך.</p></div>
       <p class="ct-pg-peek__links"><a class="ct-pg__textlink" href="${payUrl}"${payAttrs}>לרכישה ישירה</a><a class="ct-pg__textlink" href="${askUrl}" target="_blank" rel="noopener">לכל שאלה נוספת — אנחנו כאן</a></p>
     </div>
-    ${pic(P.photos.peek, 'שולחנות סלון עגולים בעיצוב חיה טאלר', 'ct-pg-peek__img')}
+    <div class="ct-pg-peek__tab" data-a>${tablet(1, 'ct-pg-tab--peek')}</div>
   </section>
 
   <!-- סגירה: תמונה על כל הכרטיס עם גוון כהה -->
