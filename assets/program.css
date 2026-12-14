@@ -46,13 +46,13 @@ html body .ct-page .ct-pg-hero{position:relative;margin:var(--head-h) calc(50% -
   background:var(--dark2);color:#fff;overflow:hidden;container-type:inline-size}
 /* גבוהה מהכרטיס: סימן המים שבתחתית הצילום נחתך */
 .ct-pg-hero__bg{position:absolute;top:0;left:0;width:100%;height:114%;object-fit:cover;object-position:50% 0}
-.ct-pg-hero__shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(38,41,36,.72) 0%,rgba(38,41,36,.3) 45%,rgba(38,41,36,.06) 75%),linear-gradient(to top,rgba(38,41,36,.62) 0%,rgba(38,41,36,0) 52%)}
+.ct-pg-hero__shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(30,33,29,.5) 0%,rgba(30,33,29,.22) 55%,rgba(30,33,29,0) 100%),linear-gradient(to top,rgba(30,33,29,.45) 0%,rgba(30,33,29,0) 55%),rgba(30,33,29,.46)}
 /* הטקסט יושב מעל המילה הענקית (גובה האותיות ~15.5cqw), לא בראש הכרטיס */
 .ct-pg-hero__text{position:absolute;z-index:3;right:4cqw;bottom:calc(16cqw + clamp(28px,5svh,64px));width:min(46cqw,820px)}
 html body .ct-page .ct-pg-hero__title{font-family:var(--ax);font-synthesis:none;font-weight:400;font-size:clamp(34px,3.5cqw,66px);line-height:1.14;color:#fff;margin:0}
 .ct-pg-hero__btns{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:clamp(24px,2.4cqw,44px)}
 /* המילה הענקית: על כל רוחב הכרטיס, נחתכת בתחתית ונמשכת אל הלבן של הדף */
-.ct-page .ct-pg-hero__word{position:absolute;z-index:2;left:0;right:0;bottom:-.2em;margin:0;direction:ltr;display:flex;justify-content:space-between;padding:0 1.6cqw;
+.ct-page .ct-pg-hero__word{position:absolute;z-index:1;left:0;right:0;bottom:-.2em;margin:0;direction:ltr;display:flex;justify-content:space-between;padding:0 1.6cqw;
   font-family:var(--kn);font-weight:400;font-size:23.6cqw;line-height:1;color:#fff;opacity:.5;pointer-events:none;user-select:none}
 .ct-pg-hero__word span{display:block;margin-inline:-.035em}
 
@@ -90,6 +90,8 @@ html body .ct-page .ct-pg-pin__t{margin:0;font-family:var(--ax);font-synthesis:n
 .ct-pg-pin__text{max-width:min(90vw,40em);margin:clamp(14px,1.5vw,28px) auto 0;font-size:clamp(20px,1.7vw,32px)}
 .ct-page .ct-pg-pin__text p{margin:0;line-height:1.36;color:var(--dark);text-wrap:balance}
 
+/* מילים מודגשות: צבע וקו זהב מתחת */
+.ct-pg-key{color:var(--green);background:linear-gradient(var(--gold),var(--gold)) 100% 100%/100% .065em no-repeat;padding-bottom:.02em}
 /* המשפט הפותח עומד לבד, והאזור שאחריו הוא בדיוק מסך אחד */
 .ct-pg-story > :first-child{padding-block:clamp(50px,17svh,200px) clamp(90px,27svh,300px)}
 html body .ct-page .ct-pg-story__row{margin-top:0}
@@ -134,17 +136,17 @@ html body .ct-page.ct-pg .ct-pg-sol__p3{max-width:32em;margin-bottom:clamp(28px,
 .ct-pg-ben__row{--w:.7s cubic-bezier(.2,.8,.2,1);position:relative;display:grid;grid-template-columns:2.2fr 3.6fr 6.2fr;gap:var(--g);align-items:center;min-height:clamp(120px,11.4vw,218px);padding:clamp(10px,.8vw,16px) 0;box-sizing:border-box;border-top:1px solid var(--rule)}
 .ct-pg-ben__row:last-child{border-bottom:1px solid var(--rule)}
 /* הרצועה הירוקה שממלאת את השורה; נכנסת מהצד שממנו הגיע העכבר (--from נקבע ב-program-anim.js) */
-.ct-pg-ben__row::before{content:"";position:absolute;z-index:-1;top:-1px;bottom:-1px;left:calc(50% - 47.5vw);right:calc(50% - 47.5vw);background:#4f6a64;transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .55s cubic-bezier(.65,0,.2,1)}
-.ct-pg-ben__row .ct-pg__no{font-size:clamp(64px,8.6vw,165px);line-height:.8;letter-spacing:-.04em;transition:color .35s,transform var(--w)}
+.ct-pg-ben__row::before{content:"";position:absolute;z-index:-1;top:-1px;bottom:-1px;left:calc(50% - 47.5vw);right:calc(50% - 47.5vw);background:#f3f3f1;transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .55s cubic-bezier(.65,0,.2,1)}
+.ct-pg-ben__row .ct-pg__no{color:var(--green);font-size:clamp(64px,8.6vw,165px);line-height:.8;letter-spacing:-.04em;transition:color .35s,transform var(--w)}
 .ct-pg-ben__row h3,html body .ct-page.ct-pg .ct-pg-ben__row .ct-body{transition:color .35s,transform var(--w)}
 html body .ct-page.ct-pg .ct-pg-ben__row .ct-body{max-width:21em}
 .ct-pg-ben__pic{position:absolute;z-index:3;left:-1.4vw;top:50%;width:clamp(110px,10.4vw,200px);aspect-ratio:4/5;object-fit:cover;pointer-events:none;
   clip-path:inset(50% 0);transform:translate3d(var(--mx,0px),calc(-50% + var(--my,0px)),0) rotate(-5deg) scale(.86);transition:clip-path .55s cubic-bezier(.65,0,.2,1),transform var(--w)}
 .ct-pg-ben__row.is-hot{z-index:2}
 .ct-pg-ben__row.is-hot::before{transform:none}
-.ct-pg-ben__row.is-hot .ct-pg__no{color:#fff;transform:translate3d(-.14em,0,0)}
-.ct-page .ct-pg-ben__row.is-hot h3{color:#fff;transform:translate3d(-1.4vw,0,0)}
-html body .ct-page.ct-pg .ct-pg-ben__row.is-hot .ct-body{color:#fff;transform:translate3d(-.6vw,0,0)}
+.ct-pg-ben__row.is-hot .ct-pg__no{color:#4f6a64;transform:translate3d(-.14em,0,0)}
+.ct-page .ct-pg-ben__row.is-hot h3{transform:translate3d(-1.4vw,0,0)}
+html body .ct-page.ct-pg .ct-pg-ben__row.is-hot .ct-body{transform:translate3d(-.6vw,0,0)}
 .ct-pg-ben__row.is-hot .ct-pg-ben__pic{clip-path:inset(0);transform:translate3d(var(--mx,0px),calc(-50% + var(--my,0px)),0) rotate(3deg)}
 
 /* ---------- מה כוללת ---------- */
@@ -315,7 +317,7 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
 .ct-pg-tab .pd-back{font-size:max(12px,3.6cqw);color:#5b5b5b;text-decoration:underline;text-underline-offset:.25em;padding:6px 0}
 /* מיקומים */
 /* אייפד הפתיחה: צילום אמיתי, ועליו המסך החי (480x360) בזווית — ראו program-demo.js */
-.ct-pg-ipad{position:absolute;z-index:1;left:1.5cqw;top:5svh;width:min(52cqw,calc((100svh - var(--head-h) - 7cqw) * 1.36))}
+.ct-pg-ipad{position:absolute;z-index:3;left:4cqw;bottom:13.5cqw;width:min(43cqw,calc((100svh - var(--head-h) - 15cqw) * 1.36))}
 .ct-pg-ipad > img{display:block;width:100%;height:auto}
 .ct-pg-tab--hero{position:absolute;left:0;top:0;width:480px;height:360px;aspect-ratio:auto;background:none;box-shadow:none;border:0;border-radius:0;transform-origin:0 0;visibility:hidden}
 .ct-pg-tab--hero::before{display:none}
@@ -342,11 +344,11 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
   .ct-pg-head{padding:5px 20px}
   .ct-pg-img,.ct-pg-price__img{min-height:0}
   html body .ct-page .ct-pg-hero{margin:var(--head-h) 0 0;height:auto;min-height:calc(100svh - var(--head-h));display:flex;flex-direction:column;padding:34px 0 0}
-  .ct-pg-hero__shade{background:linear-gradient(to bottom,rgba(38,41,36,.74) 0%,rgba(38,41,36,.5) 55%,rgba(38,41,36,.42) 100%)}
+  .ct-pg-hero__shade{background:linear-gradient(to bottom,rgba(30,33,29,.78) 0%,rgba(30,33,29,.6) 55%,rgba(30,33,29,.5) 100%)}
   .ct-pg-hero__text{position:relative;right:auto;top:auto;width:auto;padding:0 clamp(20px,5vw,48px)}
   html body .ct-page .ct-pg-hero__title{font-size:clamp(34px,9.2cqw,60px)}
   .ct-pg-hero__text{bottom:auto}
-  .ct-pg-ipad{position:relative;left:auto;top:auto;width:148cqw;max-width:820px;margin:30px 0 0 -3cqw;align-self:flex-end;flex:none}
+  .ct-pg-ipad{position:relative;left:auto;bottom:auto;width:128cqw;max-width:760px;margin:30px 0 -9cqw 2cqw;align-self:flex-end;flex:none}
   .ct-pg-sol__tab{order:-1;margin:-110px 8% 0 0;max-width:440px}
   .ct-page .ct-pg-hero__word{position:relative;margin-top:auto;padding-top:24px;bottom:auto;margin-bottom:-.2em}
   .ct-pg-story__row,.ct-pg-stat,.ct-pg-sol__row,.ct-pg-big,.ct-pg-price,.ct-pg-after,.ct-pg-faq,.ct-pg-peek{grid-template-columns:1fr;gap:34px}

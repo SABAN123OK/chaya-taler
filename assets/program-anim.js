@@ -66,7 +66,7 @@
   if (price) watch(price, function () { countUp(price, parseInt(price.textContent, 10), ''); });
 
   /* ---------- משפטים גדולים: נדלקים מילה-מילה ---------- */
-  var scrubs = $$('[data-scrub]').map(function (el) { split(el, 0, 0); el.classList.add('pg-scrub'); return { el: el, w: $$('.pg-w > span', el) }; });
+  var scrubs = $$('[data-scrub]').map(function (el) { split(el, 0, 0); el.classList.add('pg-scrub'); var key = el.querySelector('.ct-pg-key'); return { el: el, w: $$('.pg-w > span', el), key: key, keyEnd: key && $$('.pg-w > span', key).pop() }; });
 
   /* ---------- מצגת התמונות הגדולה: מתחלפת רק כשהיא על המסך ---------- */
   var show = $('.ct-pg-show');
@@ -140,6 +140,7 @@
       var q = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (r.height + vh * 0.28)));
       var lit = Math.round(q * s.w.length);
       for (var k = 0; k < s.w.length; k++) s.w[k].classList.toggle('is-lit', k < lit);
+      if (s.key) s.key.classList.toggle('is-drawn', s.keyEnd.classList.contains('is-lit'));
     });
   };
   var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
