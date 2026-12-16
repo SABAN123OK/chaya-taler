@@ -741,7 +741,7 @@ function buildLegal(title, desc) {
 const OPT = (() => { try { return require('./opt-images.json'); } catch { return {}; } })();
 const SIZES = [
   [/ct-post__thumb|ct-cta__float|ct-pg-ben__pic/, [32, 15]], [/ct-tcard__img/, [70, 28]], [/ct-tm-card__img/, [50, 85]], [/pd-opt/, [40, 26]],
-  [/ct-pg-ipad/, [105, 52]], [/ct-pg-top__img/, [65, 60]], [/ct-pg-price__img|ct-pg-show__s/, [85, 85]], [/ct-pg-img/, [40, 28]],
+  [/ct-pg-ipad/, [105, 52]], [/ct-pg-deal__img/, [64, 22]], [/ct-pg-top__img/, [65, 60]], [/ct-pg-price__img|ct-pg-show__s/, [85, 85]], [/ct-pg-img/, [40, 28]],
   [/ct-row__img/, [65, 73]], [/ct-sum__cover/, [65, 48]], [/ct-article/, [65, 43]], [/ct-xp__bg/, [70, 55]],
   [/ct-slide|ct-cta2__bg|ct-pg-close__bg/, [130, 100]], [/./, [75, 95]]
 ];

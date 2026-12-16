@@ -39,24 +39,6 @@
 .pg-anim .ct-pg-pin__text .pg-w > span{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s ease,transform 1s var(--ease-out);transition-delay:0s}
 .pg-anim .ct-pg-pin__text .pg-w > span.is-lit{opacity:1;transform:none}
 
-/* ---------- הסיוט: V נכתב ביד על כל פריט, ואז שוב, ושוב. הסימונים הקודמים נשארים חיוורים מתחת,
-   ובסוף הכול נמחק והסבב מתחיל מחדש ---------- */
-.pg-anim .ct-pg-pain__list[data-a]{opacity:1;transform:none}
-.pg-anim .ct-pg-pain__list li{--d:0s}
-.pg-anim .ct-pg-pain__list li:nth-child(2){--d:.45s}
-.pg-anim .ct-pg-pain__list li:nth-child(3){--d:.9s}
-.pg-anim .ct-pg-pain__list li:nth-child(4){--d:1.35s}
-.pg-anim .ct-pg-pain__list li > span{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s ease var(--d),transform 1s var(--ease-out) var(--d)}
-.pg-anim .ct-pg-pain__list.is-in li > span{opacity:1;transform:none}
-.pg-anim .ct-pg-vv path{opacity:0;stroke-dashoffset:1}
-.pg-anim .ct-pg-pain__list.is-in .ct-pg-vv path:nth-child(1){animation:pg-v1 10.5s cubic-bezier(.45,.05,.35,1) calc(.35s + var(--d)) infinite both}
-.pg-anim .ct-pg-pain__list.is-in .ct-pg-vv path:nth-child(2){animation:pg-v2 10.5s cubic-bezier(.45,.05,.35,1) calc(.35s + var(--d)) infinite both}
-.pg-anim .ct-pg-pain__list.is-in .ct-pg-vv path:nth-child(3){animation:pg-v3 10.5s cubic-bezier(.45,.05,.35,1) calc(.35s + var(--d)) infinite both}
-.pg-anim .ct-pg-pain__list.is-in .ct-pg-vv path:nth-child(4){animation:pg-v4 10.5s cubic-bezier(.45,.05,.35,1) calc(.35s + var(--d)) infinite both}
-@keyframes pg-v1{0%{opacity:0;stroke-dashoffset:1}0.3%{opacity:1;stroke-dashoffset:1}6%{opacity:1;stroke-dashoffset:0}21%{opacity:1}25%,93%{opacity:.2}98%,100%{opacity:0;stroke-dashoffset:0}}
-@keyframes pg-v2{0%,21%{opacity:0;stroke-dashoffset:1}21.3%{opacity:1;stroke-dashoffset:1}27%{opacity:1;stroke-dashoffset:0}42%{opacity:1}46%,93%{opacity:.2}98%,100%{opacity:0;stroke-dashoffset:0}}
-@keyframes pg-v3{0%,42%{opacity:0;stroke-dashoffset:1}42.3%{opacity:1;stroke-dashoffset:1}48%{opacity:1;stroke-dashoffset:0}63%{opacity:1}67%,93%{opacity:.2}98%,100%{opacity:0;stroke-dashoffset:0}}
-@keyframes pg-v4{0%,63%{opacity:0;stroke-dashoffset:1}63.3%{opacity:1;stroke-dashoffset:1}69%{opacity:1;stroke-dashoffset:0}93%{opacity:1}98%,100%{opacity:0;stroke-dashoffset:0}}
 
 /* ---------- תמונות: וילון מלמטה + פרלקסה (ה-JS מזיז את התמונה).
    הווילון על ה-img ולא על המסגרת: אלמנט שחתוך לגמרי לא מדווח כ"נראה" ולא היה נחשף ---------- */
@@ -90,3 +72,18 @@ html.pg-anim body .ct-page.ct-pg .ct-btn:hover .ct-btn__arrow{transform:translat
 /* הקו מתחת למילים המודגשות נמתח מימין לשמאל כשהמילה האחרונה נדלקת */
 .pg-anim .pg-scrub .ct-pg-key{background-size:0 .065em;transition:background-size 1.1s var(--ease-io2)}
 .pg-anim .pg-scrub .ct-pg-key.is-drawn{background-size:100% .065em}
+
+/* ---------- חלוקת הקלפים: האזור נצמד, קלף אחרי קלף נוחת על הערימה, ובסוף היא נפתחת למניפה ---------- */
+.pg-anim .ct-pg-deal{height:520svh;margin-inline:calc(50% - 50vw)}
+.pg-anim .ct-pg-deal__view{--cw:min(23vw,calc((100svh - 190px) * .56));position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.pg-anim .ct-pg-deal__view .ct-pg-pain__t{position:absolute;z-index:1;top:clamp(28px,6svh,72px);left:5vw;right:5vw}
+.pg-anim .ct-pg-deal__word{position:absolute;z-index:-1;inset:0;display:grid;place-items:center;margin:0;font-family:var(--ax);font-size:min(47vw,92svh);line-height:1;white-space:nowrap;color:#e6e7e2;will-change:transform,opacity}
+.pg-anim .ct-pg-deal__list{display:block;position:absolute;z-index:2;left:50%;top:56%;width:0;height:0;margin:0}
+.pg-anim .ct-pg-deal__list li{position:absolute;left:calc(var(--cw) / -2);top:calc(var(--cw) * -.71);width:var(--cw);transform:translate3d(0,120vh,0);will-change:transform}
+.pg-anim .ct-pg-deal__card{box-shadow:0 14px 34px rgba(38,41,36,.13);transition:transform .5s var(--ease-out)}
+@media(hover:hover){.pg-anim .ct-pg-deal.is-open li:hover .ct-pg-deal__card{transform:translate3d(0,-7%,0) scale(1.05)}}
+@media(max-width:1099px){
+  .pg-anim .ct-pg-deal{height:480svh}
+  .pg-anim .ct-pg-deal__view{--cw:min(68vw,calc((100svh - 270px) * .6))}
+  .pg-anim .ct-pg-deal__list{top:54%}
+}

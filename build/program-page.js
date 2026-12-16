@@ -17,8 +17,6 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
   const num = (i) => String(i + 1).padStart(2, '0');
   // data-img: נחשפת בווילון וזזה בפרלקסה. data-a: עולה ומופיעה.
   const pic = (src, alt, cls, eager) => `<figure class="ct-pg-img ${cls}" data-img><img src="${src}" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async"></figure>`;
-  // ארבע כתיבות של אותו V, כל אחת קצת אחרת — סבבי התיקונים
-  const VV = ['M18 48C26 54 34 66 41 76C56 48 76 26 104 10', 'M12 39C23 49 32 61 38 71C49 46 71 29 96 20', 'M24 55C31 61 38 71 46 82C60 57 84 36 114 23', 'M16 45C27 54 35 67 42 79C53 44 79 21 109 5'];
   const ghost = (lines, cls = '') => `<p class="ct-pg-ghost ${cls}" aria-hidden="true">${lines.map((l) => `<span>${l}</span>`).join('')}</p>`;
 
   // מוקאפ טאבלט עם הפרוגרמה הקטנה (assets/program-demo.js). start = הפרק שבו היא נפתחת.
@@ -109,8 +107,14 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
   <!-- הסיוט הרשמי: ממורכז לכל הרוחב, ארבעה פריטים זה לצד זה, ומעל כל אחד V בכתב יד שנכתב שוב ושוב, סבב אחרי סבב -->
   <section class="ct-pg-sec ct-pg-pain">
     <p class="ct-body ct-pg-pain__lead" data-a>${P.pain.lead}</p>
-    <h2 class="ct-pg-pain__t" data-a>${P.pain.title.replace('? ', '?<br>')}</h2>
-    <ul class="ct-pg-pain__list" data-a>${P.pain.list.map((t) => `<li><svg class="ct-pg-vv" viewBox="0 0 124 92" aria-hidden="true">${VV.map((d) => `<path pathLength="1" d="${d}"/>`).join('')}</svg><span>${t}</span></li>`).join('')}</ul>
+    <!-- חלוקת קלפים (assets/program-anim.js): האזור נצמד, הקלפים נוחתים על ערימה ונפתחים למניפה מימין לשמאל. בלי תנועה זו רשת רגילה -->
+    <div class="ct-pg-deal">
+      <div class="ct-pg-deal__view">
+        <p class="ct-pg-deal__word" aria-hidden="true">${P.pain.word}</p>
+        <h2 class="ct-pg-pain__t" data-a>${P.pain.title}</h2>
+        <ul class="ct-pg-deal__list">${P.pain.list.map(([t, src], i) => `<li><div class="ct-pg-deal__card"><span class="ct-pg-deal__no" aria-hidden="true">${num(i)}</span><h3>${t}</h3><img class="ct-pg-deal__img" src="${src}" alt="" loading="lazy" decoding="async"></div></li>`).join('')}</ul>
+      </div>
+    </div>
     <p class="ct-pg-pain__client" data-a><span>${P.pain.clientLead}</span>"${P.pain.client}"</p>
     ${ghost(P.ghosts.pain)}
   </section>

@@ -88,6 +88,34 @@
     half(); window.addEventListener('resize', half); if (document.fonts) document.fonts.ready.then(half);
   }
 
+  /* ---------- חלוקת הקלפים: הכול נגזר ממיקום הגלילה, כך שגלילה לאחור אוספת אותם בחזרה ---------- */
+  var deal = $('.ct-pg-deal'), dealLis = $$('.ct-pg-deal__list li'), dealWord = $('.ct-pg-deal__word');
+  // איך כל קלף נוחת על הערימה: [סיבוב, הזזה לצד, הזזה לגובה] — קצת עקום, כמו ביד
+  var LAND = [[-5, -1.2, .6], [4, 1.5, -.8], [-2.5, .5, 1.1], [6.5, -1, -.4], [-4, 1.1, .5], [2, -.3, -.6]];
+  var clamp01 = function (v) { return Math.max(0, Math.min(1, v)); };
+  var dealFrame = function (vh, vw) {
+    var r = deal.getBoundingClientRect();
+    if (r.top > vh || r.bottom < 0) return;
+    var t = -r.top / (r.height - vh), n = dealLis.length, cw = dealLis[0].offsetWidth, wide = vw >= 1100;
+    var f = clamp01((t - 0.76) / 0.16); f = f * f * (3 - 2 * f);
+    dealLis.forEach(function (li, i) {
+      var p = clamp01((t + 0.06 - i * 0.122) / 0.13), e = 1 - Math.pow(1 - p, 3), L = LAND[i % LAND.length], side = i % 2 ? 1 : -1;
+      var x = (1 - e) * side * vw * 0.16 + L[1] / 100 * cw, y = (1 - e) * vh * 1.15 + L[2] / 100 * cw, a = L[0] + (1 - e) * side * 26;
+      // המקום במניפה: הקלף הראשון בצד ימין, שם מתחילים לקרוא
+      var k, fx, fy, fa, fs;
+      if (wide) { k = (n - 1) / 2 - i; fx = k * vw * 0.142; fy = k * k * vw * 0.0052 - vw * 0.012; fa = k * 3.6; fs = vw * 0.16 / cw; }
+      else { // בנייד מניפה של שישה לא קריאה, ולכן שתי מניפות של שלושה
+        k = 1 - i % 3; fs = Math.min(vw * 0.335, vh * 0.2) / cw; fx = k * cw * fs * 0.84; fa = k * 5;
+        fy = (i < 3 ? -1 : 1) * cw * fs * 0.79 + k * k * cw * fs * 0.06;
+      }
+      li.style.transform = 'translate3d(' + (x + (fx - x) * f).toFixed(1) + 'px,' + (y + (fy - y) * f).toFixed(1) + 'px,0) rotate(' + (a + (fa - a) * f).toFixed(2) + 'deg) scale(' + (1 + (fs - 1) * f).toFixed(4) + ')';
+    });
+    deal.classList.toggle('is-open', f > 0.98);
+    var w = clamp01((t - 0.06) / 0.62);
+    dealWord.style.opacity = (1 - w).toFixed(3);
+    dealWord.style.transform = 'scale(' + (1 + w * 0.12).toFixed(4) + ')';
+  };
+
   /* ---------- סגירה: המילים עולות ---------- */
   $$('.ct-pg-close__q, .ct-pg-close__punch').forEach(function (el, i) { split(el, 0.1 + i * 0.28, 0.04); });
 
@@ -135,6 +163,7 @@
       var n = Math.round(Math.max(0, Math.min(1, (t - 0.42) / 0.42)) * pinWords.length);
       for (var w = 0; w < pinWords.length; w++) pinWords[w].classList.toggle('is-lit', w < n);
     }
+    if (deal) dealFrame(vh, vw);
     scrubs.forEach(function (s) {
       var r = s.el.getBoundingClientRect();
       var q = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (r.height + vh * 0.28)));
