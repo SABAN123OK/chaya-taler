@@ -28,19 +28,20 @@
 .vs-player__time{min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
 
 /* ---------- פתיחה ---------- */
-.ct-page .vs-hero__kicker{margin:0 0 1em;font-family:var(--kn);font-size:var(--fs-4);line-height:1.2;text-align:right;color:#fff}
-html body .ct-page.vs .vs-hero .ct-pg-hero__title{text-wrap:balance;font-size:clamp(34px,min(3.7cqw,6.6svh),70px)}
-.vs-hero .ct-pg-hero__bg{object-position:50% 40%}
-.vs .ct-pg-hero__text{width:min(41cqw,760px)}
-.vs-hero .ct-pg-hero__word{padding-inline:3cqw}
-.vs-stage{left:4cqw;bottom:11.5cqw;width:min(46cqw,calc((100svh - var(--head-h) - 19cqw) * 1.5))}
+.ct-page .vs-hero__kicker{margin:0 0 1em;font-family:var(--kn);font-size:var(--fs-4);line-height:1.2;text-align:right;color:var(--dark)}
+/* פתיחה לבנה בלי צילום: הכול מיושר לשולי הגריד של הדף, והמילה הענקית עולה מתוך קיר המסכים שמתחתיה */
+html body .ct-page.vs .vs-hero{--edge:calc(157 * var(--u) - 2.5cqw);background:#fff;color:var(--dark)}
+html body .ct-page.vs .vs-hero .ct-pg-hero__title{color:var(--dark);text-wrap:balance;font-size:clamp(34px,min(3.7cqw,6.6svh),70px)}
+.vs .ct-pg-hero__text{right:var(--edge);width:min(41cqw,760px)}
+.ct-page .vs-hero .ct-pg-hero__word{padding-inline:var(--edge);color:var(--green);opacity:1}
+.vs-stage{left:var(--edge);bottom:11.5cqw;width:min(46cqw,calc((100svh - var(--head-h) - 19cqw) * 1.5))}
 .vs-stage .vs-player{margin-left:9%}
 /* הטלפון מכסה את הצד השמאלי של הנגן, לכן הכפתור מתחיל אחריו */
 .vs-stage .vs-player__bar{padding-left:20%}
 .vs-phone--hero{position:absolute;left:0;bottom:-13%;width:26%;aspect-ratio:9/17.4}
 
 /* ---------- "עצרו": קיר המסכים ---------- */
-.vs-stop{margin:var(--sec) calc(50% - (100vw - var(--sbw,0px)) / 2) 0}
+.vs-stop{margin:0 calc(50% - (100vw - var(--sbw,0px)) / 2) 0}
 .vs-stop__view{position:relative;height:100svh;overflow:hidden;background:var(--ink);color:#fff;display:grid;place-items:center;isolation:isolate}
 .vs-stop__wall{position:absolute;z-index:-1;inset:-1px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:3px}
 .vs-tile{position:relative;overflow:hidden;min-height:0;background:#333;transition:transform 1.1s cubic-bezier(.2,.9,.2,1)}
@@ -195,6 +196,8 @@ html body .ct-page .vs-close .ct-pg-close__punch{font-family:var(--ax);font-synt
   .ct-page .vs-hero__kicker{margin-bottom:.7em}
   .vs-hero .ct-pg-hero__btns .ct-btn{width:100%}
   html body .ct-page.vs .ct-btn{padding:16px 22px;gap:16px}
+  html body .ct-page.vs .vs-hero{--edge:clamp(14px,3.6vw,40px)}
+  .vs .ct-pg-hero__text{right:auto}
   .vs-stage{width:auto;max-width:640px;margin:34px clamp(20px,5vw,48px) 0;align-self:stretch;left:0;bottom:auto}
   .vs-stage .vs-player{margin-left:13%}
   .vs-stage .vs-player__bar{padding:4px 12px 4px 18%;gap:8px}

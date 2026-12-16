@@ -41,12 +41,10 @@ module.exports = function buildSeries({ head, S, ARROW, ASSET_V }) {
   return top + `<main class="ct-page ct-pg vs" id="ct-page">
   <!-- פתיחה: סלון על כל הכרטיס, נגן רחב וטלפון לפניו, ומילה ענקית שנחתכת בתחתית -->
   <section class="ct-pg-hero vs-hero" id="top">
-    <img class="ct-pg-hero__bg" fetchpriority="high" src="${P.photos.hero}" alt="סלון ירוק בעיצוב חיה טאלר">
-    <div class="ct-pg-hero__shade" aria-hidden="true"></div>
     <div class="ct-pg-hero__text">
       <p class="vs-hero__kicker" lang="en" dir="ltr">${P.kicker}</p>
       <h1 class="ct-pg-hero__title">${P.title}</h1>
-      <div class="ct-pg-hero__btns">${go(P.cta, 'ct-btn--light')}</div>
+      <div class="ct-pg-hero__btns">${go(P.cta)}</div>
     </div>
     <div class="ct-pg-ipad vs-stage">
       <div class="vs-player">
