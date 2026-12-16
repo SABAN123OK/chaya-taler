@@ -5,7 +5,7 @@
 var hero=document.querySelector('.th'); if(!hero) return;
 var cv=hero.querySelector('canvas'), word=hero.querySelector('.th__word');
 var gl=cv.getContext('webgl2',{alpha:false,antialias:false}); if(!gl||!window.TALER_FIELD) return;   // בלי WebGL נשארת הגרסה הסטטית מתחת
-var PULL=.42, PUFF=-.1, GLUE='.8';   // כמה האותיות נמשכות עם התנועה, כמה הן נשאבות אל הבועה, וכמה חזק הג׳לי מתחבר (ביחס לרדיוס הבועה)
+var PULL=.42, PUFF=-.1, GLUE='.9';   // כמה האותיות נמשכות עם התנועה, כמה הן נשאבות אל הבועה, וכמה חזק הג׳לי מתחבר (ביחס לרדיוס הבועה)
 var N=12, touch=!matchMedia('(hover:hover) and (pointer:fine)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FS=`#version 300 es
 precision highp float;
@@ -118,7 +118,7 @@ function spring(dt){
 function size(){
   rect=hero.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,touch?2:1.5); W=rect.width; H=rect.height;
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height);
-  var w=word.getBoundingClientRect(); u=w.width/2091.34; wy=w.top-rect.top+w.height*.62; R=Math.max(62,Math.min(W*.1,185));
+  var w=word.getBoundingClientRect(); u=w.width/2091.34; wy=w.top-rect.top+w.height*.62; R=Math.max(42,Math.min(W*.058,110));
   gl.uniform2f(U.res,cv.width,cv.height); gl.uniform2f(U.wpos,(w.left-rect.left)*dpr,(w.top-rect.top)*dpr); gl.uniform1f(U.u,u*dpr);
   gl.uniform2f(U.psize,img.width,img.height); gl.uniform1f(U.ps,Math.max(W/img.width,H/img.height)*dpr); gl.uniform1f(U.R,R*dpr); gl.drawArrays(gl.TRIANGLES,0,3); kick(); }
 function frame(t){
