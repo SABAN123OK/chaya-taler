@@ -19,13 +19,22 @@
 <meta name="robots" content="noindex">
 <style>
 html body .ct-page .ct-hero .ct-grain{display:none}
-html body .ct-page .ct-hero .ct-hero__glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html body .ct-page .ct-hero .ct-slides--blur{display:block;z-index:0;filter:none;transform:none}
-html body .ct-page .ct-hero .ct-slides--blur .ct-slide{transform:none;transition:opacity 1.8s ease}
-html body .ct-page .ct-hero .ct-kicker{color:#4f6a64}
-html body .ct-page .ct-hero .ct-title,html body .ct-page .ct-hero .ct-hero__lead,html body .ct-page .ct-hero .ct-hero__lead p,html body .ct-page .ct-hero .ct-hero__btn,html body .ct-page .ct-hero .ct-hero__btn *{color:#2c2c2a}
-html body .ct-page .ct-hero .ct-hero__btn{border-color:#2c2c2a;background:transparent}
-html body .ct-page .ct-hero .ct-credit{text-shadow:none}
+/* התמונה לא זזה: הזכוכית והחלק החד חייבים להמשיך זה את זה ברצף (הסקיל מגדיל את התמונה ב-8%) */
+html body .ct-page .ct-hero :is(.ct-slides--blur,.ct-slides--sharp) .ct-slide{transform:scale(1.08)!important;transition:opacity 1.8s ease}
+html body .ct-page .ct-hero .ct-slides--blur > .ribbed{opacity:0;transition:opacity 1.8s ease}
+html body .ct-page .ct-hero .ct-slides--blur > .ribbed.is-active{opacity:1}
+html body .ct-page .ct-hero .ct-slides--blur .ribbed .ct-slide{opacity:1;transition:none}
+/* הילה בהירה רק מאחורי הטקסט; שאר הזכוכית נשארת צבעונית */
+html body .ct-page .ct-hero .ct-hero__glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--gp-veil)!important}
+html{--gp-veil:radial-gradient(ellipse 27% 62% at 28.5% 53%,rgba(250,248,244,.78) 35%,rgba(250,248,244,.55) 64%,rgba(250,248,244,0))}
+html.g-clear{--gp-veil:rgba(255,254,251,.42)}
+html.g-clear .ct-hero .ct-slides--blur .ct-slide{filter:blur(9px) contrast(.55) brightness(1.25)}
+@media (max-width:1099.98px){html:not(.g-clear){--gp-veil:linear-gradient(rgba(250,248,244,.72),rgba(250,248,244,.72) 52%,rgba(250,248,244,.1) 72%)}}
+@media (min-width:1100px){html body .ct-page .ct-hero .ct-credit{color:#262924;text-shadow:0 0 6px #faf8f4,0 0 12px #faf8f4,0 0 20px #faf8f4}}
+html body .ct-page .ct-hero .ct-kicker{color:#3f5a54}
+html body .ct-page .ct-hero .ct-title,html body .ct-page .ct-hero .ct-hero__lead,html body .ct-page .ct-hero .ct-hero__lead p,html body .ct-page .ct-hero .ct-hero__btn,html body .ct-page .ct-hero .ct-hero__btn *{color:#262924}
+html body .ct-page .ct-hero .ct-hero__btn{border-color:#262924;background:transparent}
 @media (min-width:1100px){html body .ct-page .ct-hero .ct-slides--sharp{z-index:1;clip-path:inset(calc(50% - 463.5 * var(--u)) calc(50% - 818 * var(--u)) calc(50% - 409.5 * var(--u)) calc(50% + 64 * var(--u)))}}
 .gp{position:fixed;z-index:9999;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px;background:#262924;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:"Plinko FS",sans-serif;direction:rtl;max-width:calc(100vw - 24px)}
 .gp button{font:inherit;font-size:18px;line-height:1.2;color:#fff;background:none;border:0;padding:11px 18px;cursor:pointer}
@@ -62,21 +71,21 @@ html body .ct-page .ct-hero .ct-credit{text-shadow:none}
   <section class="ct-hero" id="top" aria-label="פתיחה">
     <!-- שכבה מטושטשת (מתחת לזכוכית) -->
     <div class="ct-slides ct-slides--blur" aria-hidden="true">
-      <img class="ct-slide" src="images/hero/glass/clear-1.webp" data-n="1" alt="" style="object-position:50% 55%">
-      <img class="ct-slide" src="images/hero/glass/clear-2.webp" data-n="2" alt="" style="object-position:50% 50%">
-      <img class="ct-slide" src="images/hero/glass/clear-3.webp" data-n="3" alt="" style="object-position:50% 50%">
-      <img class="ct-slide" src="images/hero/glass/clear-4.webp" data-n="4" alt="" style="object-position:50% 50%">
-      <img class="ct-slide" src="images/hero/glass/clear-5.webp" data-n="5" alt="" style="object-position:50% 50%">
+      <img class="ct-slide" src="images/hero/hero-1.webp" alt="" style="object-position:50% 55%">
+      <img class="ct-slide" src="images/hero/hero-2.jpg" alt="" style="object-position:50% 50%">
+      <img class="ct-slide" src="images/hero/hero-3.webp" alt="" style="object-position:50% 50%">
+      <img class="ct-slide" src="images/hero/hero-5.webp" alt="" style="object-position:50% 50%">
+      <img class="ct-slide" src="images/hero/hero-6.jpg" alt="" style="object-position:50% 50%">
     </div>
     <div class="ct-hero__glass" aria-hidden="true"></div>
     <div class="ct-grain" aria-hidden="true"></div>
     <!-- שכבה חדה, נחתכת לגבולות המסגרת (דסקטופ) -->
     <div class="ct-slides ct-slides--sharp" aria-hidden="true">
-      <img class="ct-slide" src="images/opt/b08337089b-960.webp" srcset="images/opt/b08337089b-480.webp 480w, images/opt/b08337089b-960.webp 960w, images/opt/b08337089b-1400.webp 1400w" sizes="(max-width:1099px) 130vw, 100vw" alt="עיצוב פנים של חיה טאלר" style="object-position:50% 55%">
-      <img class="ct-slide" src="images/opt/e9b98a2a78-960.webp" srcset="images/opt/e9b98a2a78-480.webp 480w, images/opt/e9b98a2a78-960.webp 960w, images/opt/e9b98a2a78-1200.webp 1200w" sizes="(max-width:1099px) 130vw, 100vw" alt="" style="object-position:50% 50%" loading="lazy">
-      <img class="ct-slide" src="images/opt/7bde2a4c81-960.webp" srcset="images/opt/7bde2a4c81-480.webp 480w, images/opt/7bde2a4c81-960.webp 960w, images/opt/7bde2a4c81-1400.webp 1400w" sizes="(max-width:1099px) 130vw, 100vw" alt="" style="object-position:50% 50%" loading="lazy">
-      <img class="ct-slide" src="images/opt/256100e56b-960.webp" srcset="images/opt/256100e56b-480.webp 480w, images/opt/256100e56b-960.webp 960w, images/opt/256100e56b-1400.webp 1400w" sizes="(max-width:1099px) 130vw, 100vw" alt="" style="object-position:50% 50%" loading="lazy">
-      <img class="ct-slide" src="images/opt/d0c000559c-960.webp" srcset="images/opt/d0c000559c-480.webp 480w, images/opt/d0c000559c-960.webp 960w, images/opt/d0c000559c-1413.webp 1413w" sizes="(max-width:1099px) 130vw, 100vw" alt="" style="object-position:50% 50%" loading="lazy">
+      <img class="ct-slide" src="images/hero/hero-1.webp" alt="עיצוב פנים של חיה טאלר" style="object-position:50% 55%">
+      <img class="ct-slide" src="images/hero/hero-2.jpg" alt="" style="object-position:50% 50%">
+      <img class="ct-slide" src="images/hero/hero-3.webp" alt="" style="object-position:50% 50%">
+      <img class="ct-slide" src="images/hero/hero-5.webp" alt="" style="object-position:50% 50%">
+      <img class="ct-slide" src="images/hero/hero-6.jpg" alt="" style="object-position:50% 50%">
     </div>
 
     <div class="ct-hero__stage">
@@ -574,10 +583,20 @@ html body .ct-page .ct-hero .ct-credit{text-shadow:none}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/nav.js?v=mxq4av37"></script>
 <script src="assets/site.js?v=mxq4av37"></script>
-<div class="gp" role="group" aria-label="בחירת זכוכית"><button data-g="clear">שקופה</button><button data-g="thin">מחורצת עדינה</button><button data-g="wide">מחורצת רחבה</button></div>
-<script>(function(){var B=[].slice.call(document.querySelectorAll('.gp button')),I=[].slice.call(document.querySelectorAll('.ct-slides--blur img'));
-function set(g){I.forEach(function(i){i.src='images/hero/glass/'+g+'-'+i.dataset.n+'.webp'});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g)});try{history.replaceState(null,'','#'+g)}catch(e){}}
-B.forEach(function(b){b.onclick=function(){set(b.dataset.g)}});var g=location.hash.slice(1);set(/^(clear|thin|wide)$/.test(g)?g:'thin');
-addEventListener('load',function(){['clear','thin','wide'].forEach(function(g){I.forEach(function(i){new Image().src='images/hero/glass/'+g+'-'+i.dataset.n+'.webp'})})})})()</script>
+<div class="gp" role="group" aria-label="בחירת זכוכית"><button data-g="wide">חריצים רחבים</button><button data-g="thin">חריצים צרים</button><button data-g="clear">שקופה</button></div>
+<script src="assets/ribbed-glass.js"></script>
+<script>(function(){
+var B=[].slice.call(document.querySelectorAll('.gp button')),I=[].slice.call(document.querySelectorAll('.ct-slides--blur img'));
+/* rib = רוחב חריץ בפיקסלים [מחשב, טלפון] */
+var G={wide:{rib:[46,26],strength:1.25,frost:.06},thin:{rib:[28,17],strength:1.25,frost:.06}},on=false,now;
+function set(g){now=g;var act=on?I.map(function(i){return i.closest('.ribbed').classList.contains('is-active')}):I.map(function(i){return i.classList.contains('is-active')});
+ if(on)I.forEach(function(i){RibbedGlass.remove(i)});on=false;
+ document.documentElement.classList.toggle('g-clear',g==='clear');
+ I.forEach(function(i,k){if(g!=='clear'){var W=i.parentElement.clientWidth,o=G[g],b=RibbedGlass.apply(i,{cover:100,hover:'none',ribs:Math.round(W/o.rib[W<1000?1:0]),strength:o.strength,frost:o.frost});b.classList.toggle('is-active',act[k])}i.classList.toggle('is-active',act[k])});
+ on=g!=='clear';
+ B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g)});try{history.replaceState(null,'','#'+g)}catch(e){}}
+B.forEach(function(b){b.onclick=function(){set(b.dataset.g)}});var h=location.hash.slice(1);set(/^(wide|thin|clear)$/.test(h)?h:'wide');
+var w=innerWidth,t;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(function(){set(now)},250)});
+})()</script>
 </body>
 </html>
