@@ -47,6 +47,8 @@ const img = (src, alt = '', extra = '') => `<img src="${esc(src)}" alt="${esc(al
 const SHOW_VIZ = false;
 
 // ---------- shared chrome ----------
+// קישורים שמופיעים רק בחלונית שנפתחת מכפתור התפריט (ובפוטר), לא בשורת התפריט הגלויה במחשב
+const DRAWER_ONLY = new Set(['program.html']);
 const NAV = [['index.html', 'ראשי'], ['about.html', 'אודות'], ['projects.html', 'פרויקטים'], ['testimonials.html', 'לקוחות מספרים'], ...(SHOW_VIZ ? [['visualizations.html', 'הדמיות']] : []), ['blog.html', 'בלוג'], ['series.html', 'סדרת סרטונים'], ['program.html', 'פרוגרמה למעצבות'], ['contact.html', 'יצירת קשר']];
 const MOTION = design.match(/<script>\s*\/\*[\s\S]*?<\/script>/)[0]; // מפעיל אנימציות רק כש-JS רץ
 
@@ -76,7 +78,7 @@ function header(current) {
   return `<header class="ct-head${current === 'index.html' ? '' : ' ct-head--solid'}" data-head>
   <button class="ct-head__toggle" type="button" aria-controls="ct-nav" aria-expanded="false" aria-label="תפריט"><span></span><span></span><span></span></button>
   <nav class="ct-head__nav" id="ct-nav" aria-label="ניווט ראשי">
-    ${NAV.map(([h, t]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('\n    ')}
+    ${NAV.map(([h, t]) => `<a href="${h}"${DRAWER_ONLY.has(h) ? ' class="ct-head__more"' : ''}${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('\n    ')}
   </nav>
   <a class="ct-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לדף הבית"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
 </header>`;

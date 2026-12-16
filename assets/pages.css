@@ -608,6 +608,8 @@ html body .ct-head .ct-head__toggle{order:0;margin:0;border:0;background:none;pa
 html body .ct-head .ct-head__nav{order:1;margin:0}
 html body .ct-head .ct-head__logo{order:2;margin-inline-start:auto}
 html body .ct-head .ct-head__nav a{font-weight:400;transition:color .3s ease}
+/* קישור שמופיע רק בחלונית של כפתור התפריט */
+@media (min-width:1100px){html body .ct-head:not(.is-compact) .ct-head__nav .ct-head__more{display:none}}
 html body .ct-head .ct-head__nav a::after{display:none}
 html body .ct-head .ct-head__nav a[aria-current="page"],html body .ct-head .ct-head__nav a:hover{color:#79938d}
 html body .ct-head .ct-head__toggle span{width:26px;height:2px;margin:6px auto;border-radius:0;transform:translateZ(0)}
