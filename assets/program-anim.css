@@ -61,6 +61,8 @@
 /* ---------- תמונות: וילון מלמטה + פרלקסה (ה-JS מזיז את התמונה).
    הווילון על ה-img ולא על המסגרת: אלמנט שחתוך לגמרי לא מדווח כ"נראה" ולא היה נחשף ---------- */
 .pg-anim [data-img]{background:transparent}
+/* תמונה שעוד לא הגיעה: משטח אפור עדין במקום חלל ריק */
+.pg-anim [data-img].is-in{background-color:#eeeeea;transition:background-color .5s ease 1.4s}
 .pg-anim [data-img] img{clip-path:inset(100% 0 0 0);transform:scale(1.14);will-change:transform;transition:clip-path 1.5s var(--ease-io2) var(--sd,0s)}
 .pg-anim [data-img].is-in img{clip-path:inset(0)}
 /* המצגת: הווילון על המסגרת, והתמונות מתחלפות בהמסה עם התקרבות איטית */

@@ -164,3 +164,12 @@
     }, { threshold: 0.35 }).observe(deck);
   }
 })();
+
+/* אחרי שהפתיחה נטענה מתחילים להוריד ברקע את שאר תמונות הדף (כ-600KB), כדי שיהיו מוכנות כשמגיעים אליהן בגלילה */
+(function () {
+  var go = function () {
+    if (navigator.connection && navigator.connection.saveData) return;
+    [].forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (i) { i.loading = 'eager'; });
+  };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
