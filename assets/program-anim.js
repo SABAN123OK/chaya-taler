@@ -87,7 +87,7 @@
   }
 
   /* ---------- האזור הנצמד: המשפט במרכז, עולה ונצמד למעלה, ואז הטקסט נחשף לאט ---------- */
-  var pin = $('.ct-pg-pin'), pinBig = $('.ct-pg-pin__big'), pinWords = [];
+  var pin = $('.ct-pg-pin'), pinBig = $('.ct-pg-pin__big'), pinHit = $('.ct-pg-pin__hit'), pinWords = [];
   if (pin) { split($('.ct-pg-pin__text'), 0, 0); pinWords = $$('.ct-pg-pin__text .pg-w > span');
     var pinText = $('.ct-pg-pin__text');
     var half = function () { pinBig.style.setProperty('--half', (pinText.offsetHeight + parseFloat(getComputedStyle(pinText).marginTop)) / 2 + 'px'); };
@@ -166,6 +166,7 @@
       var t = Math.max(0, Math.min(1, -pr.top / (pr.height - vh))); // 0..1 לאורך ההצמדה
       var up = Math.max(0, Math.min(1, (t - 0.16) / 0.24)); // המתנה במרכז, ואז עלייה
       pinBig.style.setProperty('--pl', (up * up * (3 - 2 * up)).toFixed(4));
+      if (pinHit) pinHit.classList.toggle('is-drawn', t > 0.03); // הקו הזהוב נמתח כשהמשפט במרכז המסך
       var n = Math.round(Math.max(0, Math.min(1, (t - 0.42) / 0.42)) * pinWords.length);
       for (var w = 0; w < pinWords.length; w++) pinWords[w].classList.toggle('is-lit', w < n);
     }

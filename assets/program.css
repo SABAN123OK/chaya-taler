@@ -87,6 +87,9 @@ html body .ct-page .ct-pg-hero__title{font-family:var(--ax);font-synthesis:none;
 .ct-pg-pin{padding-top:var(--sec);text-align:center}
 .ct-page .ct-pg-pin__pre{margin:0 0 .5em;font-size:clamp(20px,1.7vw,32px);line-height:1.3;color:var(--gray)}
 html body .ct-page .ct-pg-pin__t{margin:0;font-family:var(--ax);font-synthesis:none;font-weight:400;font-size:6.5vw;line-height:1.05;color:var(--dark);white-space:nowrap}
+/* שתי המילים הראשונות בירוק, עם קו זהב מתחת שנמתח מימין לשמאל */
+.ct-pg-pin__hit{display:inline-block;position:relative;white-space:nowrap;color:var(--green)}
+.ct-pg-pin__hit::after{content:"";position:absolute;inset-inline:.04em .02em;bottom:-.06em;height:.055em;background:var(--gold);transform-origin:100% 50%}
 .ct-pg-pin__text{max-width:min(90vw,40em);margin:clamp(14px,1.5vw,28px) auto 0;font-size:clamp(20px,1.7vw,32px)}
 .ct-page .ct-pg-pin__text p{margin:0;line-height:1.36;color:var(--dark);text-wrap:balance}
 
@@ -355,7 +358,7 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
   .ct-pg-after__end{grid-column:1}
   .ct-pg-after__end{margin-top:-8px}
   .ct-pg-stat__pics .ct-pg-img{aspect-ratio:3/5}
-  html body .ct-page .ct-pg-pin__t{font-size:11vw;white-space:normal;text-wrap:balance;padding-inline:4vw}
+  html body .ct-page .ct-pg-pin__t{font-size:11vw;line-height:1.32;white-space:normal;text-wrap:balance;padding-inline:4vw}
   .ct-page .ct-pg-ghost{font-size:14.6vw}
   .ct-pg-deal__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .ct-pg-sol__img{aspect-ratio:4/3.4;margin-inline:calc(-1 * clamp(20px,5vw,48px))}
