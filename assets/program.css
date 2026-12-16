@@ -224,7 +224,7 @@ html body .ct-page.ct-pg .ct-pg-rev__card blockquote p:last-child{margin-bottom:
 .ct-pg-faq__peek{display:block;font-size:var(--fs-5);line-height:1.3;color:var(--gray);max-width:20em;min-height:2.6em}
 .ct-pg-faq .ct-pg-faq__back{font-size:var(--fs-5);color:var(--gray);text-decoration:underline;text-underline-offset:.25em;padding:6px 0}
 .ct-pg-faq__deck{list-style:none;margin:0;padding:0;display:grid;gap:20px}
-.ct-pg-faq__card{position:relative;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid var(--dark);padding:clamp(54px,4.4vw,84px) clamp(24px,3.6vw,70px) clamp(28px,3.2vw,60px);box-sizing:border-box}
+.ct-pg-faq__card{position:relative;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid var(--rule);padding:clamp(54px,4.4vw,84px) clamp(24px,3.6vw,70px) clamp(28px,3.2vw,60px);box-sizing:border-box}
 .ct-pg-faq__no{position:absolute;top:clamp(20px,1.8vw,34px);left:clamp(24px,3.6vw,70px);direction:ltr;font-family:var(--kn);font-size:var(--fs-5);letter-spacing:.04em;color:#8f6d27}
 html body .ct-page .ct-pg-faq__card h3{margin:0 0 .55em;font-size:clamp(25px,2.5vw,46px);line-height:1.18;text-wrap:balance}
 html body .ct-page.ct-pg .ct-pg-faq__card .ct-body{max-width:none}
