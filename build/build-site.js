@@ -771,6 +771,8 @@ out('testimonials.html', buildTestimonials());
 out('questionnaire.html', buildQuestionnaire());
 // דף נחיתה למעצבות (לא מקושר מהאתר) — build/program-page.js
 out('program.html', require('./program-page.js')({ head, S, ARROW, ASSET_V }));
+// דף נחיתה למשפצים: סדרת הסרטונים (לא מקושר מהאתר) — build/series-page.js
+out('series.html', require('./series-page.js')({ head, S, ARROW, ASSET_V }));
 out('privacy.html', buildLegal('הצהרת פרטיות', 'הצהרת הפרטיות של אתר חיה טאלר — אדריכלות ועיצוב פנים.'));
 out('accessibility.html', buildLegal('הצהרת נגישות', 'הצהרת הנגישות של אתר חיה טאלר — אדריכלות ועיצוב פנים.'));
 console.log('built', 7 + S.projects.length + S.posts.length, 'pages');

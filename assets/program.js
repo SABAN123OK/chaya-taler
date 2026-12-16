@@ -60,7 +60,7 @@
   /* ---------- פס רכישה בנייד: מופיע אחרי הפתיחה, נעלם ליד אזור המחיר ובסגירה ---------- */
   var bar = document.querySelector('.ct-pg-bar');
   var hero = document.querySelector('.ct-pg-hero');
-  var hideNear = [document.querySelector('.ct-pg-price'), document.querySelector('.ct-pg-close')].filter(Boolean);
+  var hideNear = [document.querySelector('.ct-pg-price'), document.querySelector('.ct-pg-close')].concat([].slice.call(document.querySelectorAll('[data-bar-hide]'))).filter(Boolean);
   if (bar && hero) {
     var onScroll = function () {
       var past = hero.getBoundingClientRect().bottom < 0;
