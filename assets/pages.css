@@ -177,8 +177,9 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 /* פריטי העמודות: 18px ורווח קטן ביניהם */
 .ct-page .ct-foot__col{gap:2px}
 .ct-page .ct-foot__col a{font-size:22px;line-height:1.3}
-/* ששת הפרויקטים האחרונים: ריבועי תמונה קטנים, 2 עמודות × 3 שורות */
-.ct-foot__pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:max(190px,calc(236 * var(--u,1px)))}
+/* ששת הפרויקטים האחרונים: ריבועי תמונה קטנים, 3 עמודות × 2 שורות. בנייד הטור יורד לשורה משלו, אחרי יצירת קשר */
+.ct-foot__pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+@media (max-width:1099.98px){.ct-page .ct-foot__col--pics{grid-column:1 / -1;order:3}.ct-foot__pics{max-width:420px}}
 .ct-page .ct-foot__pic{display:block;aspect-ratio:1/1;overflow:hidden;background:#eee}
 .ct-page .ct-foot__pic::after{display:none}
 .ct-foot__pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -804,18 +805,18 @@ html body .ct-page .ct-cta--cta .ct-cta__btn:hover .ct-btn__arrow,html body .ct-
 html body .ct-page .ct-cta2__title{line-height:.95}
 
 /* רווח אחיד בין כל אזורי דף הבית — כמו אחרי שורת המיצוב (THE TALER STANDARD): 250u + 100px במחשב (≈286 ב-1440), clamp(70px,12vw,120px) + 140px בנייד (≈210 ב-390).
-   חלק מהאזורים מקבלים תיקון קטן כי התוכן שלהם לא צמוד לקצה (ההמלצות, המספרים, הבלוג) */
+   חלק מהאזורים מקבלים תיקון קטן כי התוכן שלהם לא צמוד לקצה (ההמלצות, המספרים). אחרי הבלוג הרווח קטן יותר בכוונה: 160u במחשב, 80–120px בנייד */
 @media (min-width:1100px){
   html body .ct-page .ct-bottom,html body .ct-page .ct-projs,html body .ct-page .ct-cta,html body .ct-page .ct-steps,html body .ct-page .ct-xp{padding-bottom:calc(250 * var(--u) + 100px)}
   html body .ct-page .ct-tm{padding-bottom:calc(181 * var(--u) + 100px)}
   html body .ct-page .ct-nums{padding-bottom:calc(110 * var(--u) + 100px)}
-  html body .ct-page .ct-blog{padding-bottom:calc(270 * var(--u) + 100px)}
+  html body .ct-page .ct-blog{padding-bottom:calc(160 * var(--u))}
 }
 @media (max-width:1099.98px){
   html body .ct-page .ct-bottom,html body .ct-page .ct-projs,html body .ct-page .ct-cta,html body .ct-page .ct-steps,html body .ct-page .ct-xp{padding-bottom:calc(clamp(70px,12vw,120px) + 140px)}
   html body .ct-page .ct-tm{padding-bottom:calc(clamp(70px,12vw,120px) + 140px - 48px)}
   html body .ct-page .ct-nums{padding-bottom:calc(clamp(70px,12vw,120px) + 140px - 86px)}
-  html body .ct-page .ct-blog{padding-bottom:calc(clamp(70px,12vw,120px) + 140px + 15px)}
+  html body .ct-page .ct-blog{padding-bottom:clamp(80px,12vw,120px)}
 }
 
 /* כל הכותרות הענקיות באנגלית: Kanit Regular (400), קטנות מעט, שורות ואותיות צפופות (נקבע על THE PERFECT BALANCE והוחל על כולן) */
