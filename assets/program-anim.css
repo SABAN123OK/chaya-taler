@@ -87,3 +87,23 @@ html.pg-anim body .ct-page.ct-pg .ct-btn:hover .ct-btn__arrow{transform:translat
   .pg-anim .ct-pg-deal__view{--cw:min(68vw,calc((100svh - 270px) * .6))}
   .pg-anim .ct-pg-deal__list{top:54%}
 }
+
+/* ---------- הציטוטים: כל אחד נזרק פנימה, נוחת עקום, נשאר כך רגע ואז מתיישר למקומו. הקו המפריד נמתח אחריו ---------- */
+.pg-anim .ct-pg-quote p,.pg-anim .ct-pg-quote__tag,.pg-anim .ct-pg-quote__or{opacity:0}
+.pg-anim .ct-pg-quote{--d:.1s;--a:-15deg;transform-origin:100% 50%}
+.pg-anim .ct-pg-quote:nth-of-type(2){--d:.7s;--a:13deg}
+.pg-anim .ct-pg-quote:nth-of-type(3){--d:1.3s;--a:-12deg}
+.pg-anim .is-in .ct-pg-quote{animation:pg-quote 2s var(--d) both}
+.pg-anim .is-in .ct-pg-quote p,.pg-anim .is-in .ct-pg-quote__tag{opacity:1}
+.pg-anim .ct-pg-quote__or::after{transform:scaleX(0);transform-origin:100% 50%}
+.pg-anim .is-in .ct-pg-quote__or{opacity:1;transition:opacity .5s ease var(--o,.75s)}
+.pg-anim .is-in .ct-pg-quote__or::after{transform:none;transition:transform .9s var(--ease-io2) var(--o,.75s)}
+.pg-anim .ct-pg-quote:nth-of-type(2) ~ .ct-pg-quote__or{--o:1.4s}
+@keyframes pg-quote{
+  0%{opacity:0;transform:translate3d(-36vw,10vh,0) rotate(calc(var(--a) * 1.5));animation-timing-function:cubic-bezier(.16,.8,.3,1)}
+  14%{opacity:1}
+  38%{transform:translate3d(0,0,0) rotate(calc(var(--a) * .5));animation-timing-function:linear}
+  50%{transform:translate3d(0,0,0) rotate(calc(var(--a) * .44));animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  76%{transform:translate3d(0,0,0) rotate(calc(var(--a) * -.12));animation-timing-function:cubic-bezier(.4,0,.4,1)}
+  100%{opacity:1;transform:none}
+}

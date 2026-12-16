@@ -41,6 +41,12 @@
   $$('.ct-pg-stat__pics [data-img]').forEach(function (el, i) { el.style.setProperty('--sd', i * 0.14 + 's'); });
   $$('.ct-pg-rev__card').forEach(function (el, i) { el.style.setProperty('--sd', (i % 3) * 0.1 + 's'); });
   $$('[data-a],[data-img]').forEach(function (el) { watch(el); });
+  // הציטוטים מתחילים רק כשהאזור שלהם כבר באמצע המסך, אחרת מפספסים את הכניסה
+  var quotes = $('.ct-pg-story__quotes');
+  if (quotes) {
+    if (io) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { reveal(quotes); o.disconnect(); } }, { rootMargin: '0px 0px -38% 0px' }).observe(quotes);
+    else reveal(quotes);
+  }
 
   /* ---------- פתיחה ---------- */
   var hero = $('.ct-pg-hero');

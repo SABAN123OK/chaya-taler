@@ -45,7 +45,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     .replace(/<header class="ct-head[\s\S]*?<\/header>/, miniHead)
     .replace('</head>', `<link rel="stylesheet" href="assets/program.css?v=${ASSET_V}">\n<link rel="stylesheet" href="assets/program-anim.css?v=${ASSET_V}">\n</head>`);
 
-  const quotes = P.quotes.map((q, i) => `${i ? '<span class="ct-pg-quote__or" aria-hidden="true">או</span>' : ''}<blockquote class="ct-pg-quote${q.tag ? ' ct-pg-quote--fav' : ''}" data-a>${q.tag ? `<span class="ct-pg-quote__tag">${q.tag}:</span>` : ''}<p>"${q.t}"</p></blockquote>`).join('\n        ');
+  const quotes = P.quotes.map((q, i) => `${i ? '<span class="ct-pg-quote__or" aria-hidden="true">או</span>' : ''}<blockquote class="ct-pg-quote${q.tag ? ' ct-pg-quote--fav' : ''}">${q.tag ? `<span class="ct-pg-quote__tag">${q.tag}:</span>` : ''}<p>"${q.t}"</p></blockquote>`).join('\n        ');
   const benefits = P.benefits.map(([t, d], i) => `<li class="ct-pg-ben__row" data-a><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p><img class="ct-pg-ben__pic" src="${P.photos.benefits[i]}" alt="" loading="lazy" decoding="async"></li>`).join('\n      ');
   const topics = P.topics.map(([t, d, img], i) => `<li class="ct-pg-top__item" style="--i:${i}"><article class="ct-pg-top__card ct-pg-top__card--${i + 1}">${pic(img, t, 'ct-pg-top__img')}<div class="ct-pg-top__txt"><span class="ct-pg__no">${num(i)}</span><h3>${t}</h3><p class="ct-body">${d}</p></div></article></li>`).join('\n      ');
   // כרטיסי המלצה בסגנון עמוד ההמלצות, בלי תמונה: שני טורים מדורגים (בנייד טור אחד, בסדר המקורי לפי --o)
