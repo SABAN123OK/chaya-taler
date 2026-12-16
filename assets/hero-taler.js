@@ -34,6 +34,10 @@ float blob(vec2 p){
   float k=R*.5,s=1e5;
   for(int i=0;i<${N};i++){ if(pt[i].z<1.) continue; float d=length(w-pt[i].xy)-pt[i].z; float h=max(k-abs(s-d),0.)/k; s=min(s,d)-h*h*k*.25; }
   return -s; }
+/* הגדלה: לכל נקודה מרכז עדשה חלק (ממוצע הטיפות הקרובות), כך שהתמונה גדלה בלי להשתקף פעמיים. z = עובי מקומי */
+vec3 core(vec2 p){ vec3 s=vec3(0); float w=1e-5;
+  for(int i=0;i<${N};i++){ if(pt[i].z<1.) continue; vec2 v=p-pt[i].xy; float a=exp(-dot(v,v)/(pt[i].z*pt[i].z*.9)); s+=pt[i]*a; w+=a; }
+  return s/w; }
 void main(){
   vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
   float d=blob(p); vec3 c;
@@ -44,8 +48,8 @@ void main(){
     base*=1.-.13*exp(-max(-d,0.)/(9.*u+2.))*(.6-.4*n.y);
     c=base;
     if(a>0.){
-      float lens=.34*R*pow(clamp(1.-d/(R*1.1),0.,1.),1.), edge=R*.46*pow(clamp(1.-d/(R*.36),0.,1.),2.);
-      vec2 f=n*(lens+edge), q=n*edge*.2;
+      vec3 m=core(p); float rr=min(m.z,R*.86), edge=rr*.5*pow(clamp(1.-d/(rr*.42),0.,1.),2.);
+      vec2 f=(m.xy-p)*.3+n*edge, q=n*edge*.2;
       c=vec3(scene(p+f+q,1.).r,scene(p+f,1.).g,scene(p+f-q,1.).b);
       float L=dot(n,vec2(.707,.707));                       /* אור מ-45- כמו בפיגמה */
       float rim=1.-smoothstep(0.,3.5*u+1.5,d), band=1.-smoothstep(0.,R*.22,d);
