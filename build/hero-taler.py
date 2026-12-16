@@ -10,17 +10,17 @@ css = '''<meta name="robots" content="noindex">
 .th__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.1}
 .th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .th.is-gl canvas{opacity:1}
-.th svg,.th__word{position:absolute;display:block;pointer-events:none}
+.th svg,.th__word,.th__title{position:absolute;display:block;pointer-events:none}
 .th__word{left:calc(48*var(--s));top:calc(408*var(--s));width:calc(2091.34*var(--s));height:calc(479*var(--s));background:url(images/hero/taler/kitchen.webp) 50% 50%/cover;opacity:.7;-webkit-mask:url(images/hero/taler/taler.svg) 0 0/100% 100%;mask:url(images/hero/taler/taler.svg) 0 0/100% 100%}
 .th.is-gl .th__word{opacity:0;transition:opacity .01s .8s}
 .th__kicker{left:calc(675.2*var(--s));top:calc(203.4*var(--s));width:calc(840*var(--s))}
-.th__title{left:calc(751.7*var(--s));top:calc(281.5*var(--s));width:calc(711*var(--s))}
+.th__title{left:calc(1096*var(--s));top:calc(318*var(--s));transform:translate(-50%,-50%);font:400 calc(103*var(--s))/1 Axioma,sans-serif;white-space:nowrap;color:#535353}
 .th__lead{left:calc(778.2*var(--s));top:calc(1000*var(--s));width:calc(656*var(--s))}
 .th__p{display:none}
 @media (max-width:1099.98px){
  .th__in{inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
  .th .th__in > *{position:relative;left:auto;top:auto}
- .th__kicker{width:78cqw}.th__title{width:84cqw;margin-top:5cqw}
+ .th__kicker{width:78cqw}.th__title{transform:none;font-size:11.2cqw;margin-top:3cqw}
  .th__word{width:95.6cqw;height:21.9cqw;margin:11cqw 0}
  .th .th__lead{display:none}.th__p{display:block;width:88cqw;text-align:center;font-size:20px;line-height:1.3;color:#252923;pointer-events:none}
 }
@@ -31,7 +31,7 @@ sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photo="image
     <canvas aria-hidden="true"></canvas>
     <div class="th__in">
       {t['kicker']}
-      {t['title']}
+      <div class="th__title" aria-hidden="true">בבית עוצר נשימה</div>
       <div class="th__word" aria-hidden="true"></div>
       {t['lead']}
       <p class="th__p" aria-hidden="true">הגעתם הביתה מעוד יום עבודה?<br>מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
