@@ -110,7 +110,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     <!-- חלוקת קלפים (assets/program-anim.js): האזור נצמד, הקלפים נוחתים על ערימה ונפתחים למניפה מימין לשמאל. בלי תנועה זו רשת רגילה -->
     <div class="ct-pg-deal">
       <div class="ct-pg-deal__view">
-        <p class="ct-pg-deal__word" aria-hidden="true">${P.pain.word}</p>
+        <p class="ct-pg-deal__word" aria-hidden="true"><span>${P.pain.word.slice(0, 2)}</span><span>${P.pain.word.slice(2)}</span></p>
         <h2 class="ct-pg-pain__t" data-a>${P.pain.title}</h2>
         <ul class="ct-pg-deal__list">${P.pain.list.map(([t, src], i) => `<li><div class="ct-pg-deal__card"><span class="ct-pg-deal__no" aria-hidden="true">${num(i)}</span><h3>${t}</h3><img class="ct-pg-deal__img" src="${src}" alt="" loading="lazy" decoding="async"></div></li>`).join('')}</ul>
       </div>

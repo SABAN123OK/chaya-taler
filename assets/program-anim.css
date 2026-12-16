@@ -79,7 +79,10 @@ html.pg-anim body .ct-page.ct-pg .ct-btn:hover .ct-btn__arrow{transform:translat
 .pg-anim .ct-pg-deal{height:520svh;margin-inline:calc(50% - 50vw)}
 .pg-anim .ct-pg-deal__view{--cw:min(23vw,calc((100svh - 190px) * .56));position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .pg-anim .ct-pg-deal__view .ct-pg-pain__t{position:absolute;z-index:1;top:clamp(28px,6svh,72px);left:5vw;right:5vw}
-.pg-anim .ct-pg-deal__word{position:absolute;z-index:-1;inset:0;display:grid;place-items:center;margin:0;font-family:var(--ax);font-size:min(47vw,92svh);line-height:1;white-space:nowrap;color:#e6e7e2;will-change:transform,opacity}
+.pg-anim .ct-pg-deal__word{position:absolute;z-index:-1;inset:0;display:grid;place-items:center;margin:0;font-family:var(--ax);font-size:var(--fs-7);line-height:1;white-space:nowrap;color:#e6e7e2;will-change:transform,opacity}
+/* במחשב המילה מתחלקת לשני צידי ערימת הקלפים, כדי שלא תוסתר */
+.ct-pg-deal__word span{display:inline-block}
+@media(min-width:1100px){.pg-anim .ct-pg-deal__word{display:flex;align-items:center;justify-content:center;gap:calc(var(--cw) * 1.35)}}
 .pg-anim .ct-pg-deal__list{display:block;position:absolute;z-index:2;left:50%;top:56%;width:0;height:0;margin:0}
 .pg-anim .ct-pg-deal__list li{position:absolute;left:calc(var(--cw) / -2);top:calc(var(--cw) * -.71);width:var(--cw);transform:translate3d(0,120vh,0);will-change:transform}
 .pg-anim .ct-pg-deal__card{box-shadow:0 14px 34px rgba(38,41,36,.13);transition:transform .5s var(--ease-out)}
