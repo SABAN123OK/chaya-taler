@@ -83,7 +83,8 @@ function header(current) {
   <a class="ct-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לדף הבית"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
 </header>`;
 }
-const pageOpen = () => `<main class="ct-page" id="ct-page">
+// cls: 'ct-six' = העמוד על 6 הגדלים האחידים (סוף assets/pages.css)
+const pageOpen = (cls = '') => `<main class="ct-page${cls && ' ' + cls}" id="ct-page">
   <div class="ct-progressbar" aria-hidden="true"></div>
   <div class="ct-cursor" aria-hidden="true"></div>
   <div class="ct-cursor-ring" aria-hidden="true"></div>
@@ -308,7 +309,7 @@ function buildHome() {
   b = b.replace(b.slice(b.indexOf('<!-- ===== FOOTER ===== -->')), '');
   b = b.replace('<main class="ct-page" id="ct-page">', '');
   return head('חיה טאלר | אדריכלות ועיצוב פנים', 'חיה טאלר — תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח. ' + S.subline, 'index.html')
-    + '<main class="ct-page ct-home" id="ct-page">' + b + pageClose();
+    + '<main class="ct-page ct-six" id="ct-page">' + b + pageClose();
 }
 
 // =========================================================
@@ -396,7 +397,7 @@ function buildProject(p, i) {
 // 4. BLOG + posts
 // =========================================================
 function buildBlog() {
-  return head('בלוג | חיה טאלר', 'מאמרים וטיפים על תכנון ועיצוב הבית, מטבחים, תאורה והדמיות — מאת חיה טאלר.', 'blog.html') + pageOpen()
+  return head('בלוג | חיה טאלר', 'מאמרים וטיפים על תכנון ועיצוב הבית, מטבחים, תאורה והדמיות — מאת חיה טאלר.', 'blog.html') + pageOpen('ct-six')
     + ph({ kicker: 'ידע ששווה <span class="ct-blog__gold">זהב</span>', big: 'THE<br><span>JOURNAL</span>', lead: '<p>טיפים, תובנות וסיפורים מהשטח — כדי שהשיפוץ או הבנייה שלכם יתוכננו נכון מההתחלה.</p>' })
     + `  <section class="ct-blog ct-blog--page">
     <ol class="ct-blog__list" data-reveal="fade">
@@ -461,7 +462,7 @@ ${related.map(postRow).join('\n')}
 // 5. ABOUT
 // =========================================================
 function buildAbout() {
-  return head('אודות | חיה טאלר', 'חיה טאלר — הנדסאית אדריכלות ומעצבת פנים. תכנון עומק, עיצוב אומנותי וליווי מקיף.', 'about.html') + pageOpen()
+  return head('אודות | חיה טאלר', 'חיה טאלר — הנדסאית אדריכלות ומעצבת פנים. תכנון עומק, עיצוב אומנותי וליווי מקיף.', 'about.html') + pageOpen('ct-six')
     + `  <section class="ct-ab" id="top">
     <div class="ct-ab__grid">
       <h1 class="ct-ab__title ct-ph__big ct-split" data-reveal="split">CHAYA<br><span>TALER</span></h1>
