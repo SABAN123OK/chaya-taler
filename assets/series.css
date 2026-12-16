@@ -33,7 +33,7 @@
 html body .ct-page.vs .vs-hero{--edge:calc(157 * var(--u) - 2.5cqw);background:#fff;color:var(--dark)}
 html body .ct-page.vs .vs-hero .ct-pg-hero__title{color:var(--dark);text-wrap:balance;font-size:clamp(34px,min(3.7cqw,6.6svh),70px)}
 .vs .ct-pg-hero__text{right:var(--edge);width:min(41cqw,760px)}
-.ct-page .vs-hero .ct-pg-hero__word{padding-inline:var(--edge);color:var(--green);opacity:1}
+.ct-page .vs-hero .ct-pg-hero__word{padding-inline:var(--edge);color:var(--green);opacity:.34}
 .vs-stage{left:var(--edge);bottom:11.5cqw;width:min(46cqw,calc((100svh - var(--head-h) - 19cqw) * 1.5))}
 .vs-stage .vs-player{margin-left:9%}
 /* הטלפון מכסה את הצד השמאלי של הנגן, לכן הכפתור מתחיל אחריו */
