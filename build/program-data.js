@@ -83,7 +83,7 @@ module.exports = {
     close: U + '2024/07/חדר-רחצה_1-1536x1024.webp',
   },
   // משפטי האנגלית הענקיים והשקופים (קישוט בלבד)
-  ghosts: { pain: ['EVERY DETAIL', 'MATTERS'], topics: ['ASK BEFORE', 'YOU BUILD'], reviews: ['LOVED BY', 'DESIGNERS'] },
+  ghosts: { pain: ['EVERY DETAIL', 'MATTERS'] },
   // הפרוגרמה הקטנה שבתוך הטאבלט: טעימה — שאלה אחת מכל פרק, בניסוח ובתמונות של השאלון המקורי (תוויות מקוצרות).
   // לא להכניס לכאן את כל השאלון: הדף פתוח לכולם. one = בחירה אחת, אחרת אפשר לבחור כמה. pre = מסומן מראש.
   demo: {

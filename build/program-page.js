@@ -151,7 +151,6 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     <ol class="ct-pg-top__list">
       ${topics}
     </ol>
-    ${ghost(P.ghosts.topics)}
   </section>
 
   <!-- משפט גדול -->
@@ -184,7 +183,6 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
 
   <!-- המלצות -->
   <section class="ct-pg-sec ct-pg-rev">
-    ${ghost(P.ghosts.reviews, 'ct-pg-ghost--top')}
     <h2 class="ct-pg__h2" data-a>${P.reviewsTitle}</h2>
     <div class="ct-pg-rev__grid">
       ${reviewCols}
