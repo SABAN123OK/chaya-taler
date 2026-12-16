@@ -47,7 +47,7 @@ const img = (src, alt = '', extra = '') => `<img src="${esc(src)}" alt="${esc(al
 const SHOW_VIZ = false;
 
 // ---------- shared chrome ----------
-const NAV = [['index.html', 'ראשי'], ['about.html', 'אודות'], ['projects.html', 'פרויקטים'], ['testimonials.html', 'לקוחות מספרים'], ...(SHOW_VIZ ? [['visualizations.html', 'הדמיות']] : []), ['blog.html', 'בלוג'], ['contact.html', 'יצירת קשר']];
+const NAV = [['index.html', 'ראשי'], ['about.html', 'אודות'], ['projects.html', 'פרויקטים'], ['testimonials.html', 'לקוחות מספרים'], ...(SHOW_VIZ ? [['visualizations.html', 'הדמיות']] : []), ['blog.html', 'בלוג'], ['series.html', 'סדרת סרטונים'], ['program.html', 'פרוגרמה למעצבות'], ['contact.html', 'יצירת קשר']];
 const MOTION = design.match(/<script>\s*\/\*[\s\S]*?<\/script>/)[0]; // מפעיל אנימציות רק כש-JS רץ
 
 function head(title, desc, current) {
