@@ -4,12 +4,13 @@
 'use strict';
 var hero=document.querySelector('.th'); if(!hero) return;
 var cv=hero.querySelector('canvas'), word=hero.querySelector('.th__word');
-var gl=cv.getContext('webgl2',{alpha:false,antialias:false}); if(!gl) return;   // בלי WebGL נשארת הגרסה הסטטית מתחת
-var PULL=.42, PUFF=.2;   // כמה האותיות נמשכות עם התנועה, וכמה הן מתנפחות סביב הבועה (ביחס לרדיוס הבועה)
+var gl=cv.getContext('webgl2',{alpha:false,antialias:false}); if(!gl||!window.TALER_FIELD) return;   // בלי WebGL נשארת הגרסה הסטטית מתחת
+var PULL=.42, PUFF=-.1, GLUE='.8';   // כמה האותיות נמשכות עם התנועה, כמה הן נשאבות אל הבועה, וכמה חזק הג׳לי מתחבר (ביחס לרדיוס הבועה)
 var N=12, touch=!matchMedia('(hover:hover) and (pointer:fine)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FS=`#version 300 es
 precision highp float;
-uniform sampler2D photo,map,warp; uniform vec2 res,wpos,psize; uniform float u,ps,time,R; uniform vec3 pt[${N}];
+const float PAD=160.,STEP=6.;
+uniform sampler2D photo,map,warp,field; uniform vec2 res,wpos,psize; uniform float u,ps,time,R; uniform vec3 pt[${N}];
 out vec4 o;
 /* p = פיקסלים של המסך, ראשית למעלה משמאל */
 vec3 pic(vec2 p,float b){ return texture(photo,(p-res*.5)/(psize*ps)+.5,b).rgb; }
@@ -22,52 +23,64 @@ vec2 bend(vec2 p){ vec2 g=vec2(textureSize(warp,0)), q=p/res*g-.5, f=fract(q); q
   vec2 f2=f*f,f3=f2*f, w0=(1.-f)*(1.-f)*(1.-f)/6., w1=(4.-6.*f2+3.*f3)/6., w3=f3/6., w2=1.-w0-w1-w3, a=w0+w1, b=w2+w3;
   vec2 u0=(q-.5+w1/a)/g, u1=(q+1.5+w3/b)/g;
   return mix(mix(texture(warp,u1).xy,texture(warp,vec2(u0.x,u1.y)).xy,a.x),mix(texture(warp,vec2(u1.x,u0.y)).xy,texture(warp,u0).xy,a.x),a.y); }
-/* הסצנה: תמונה ב-10%, ובתוך האותיות תמונה מלאה מאחורי זכוכית. k = כמה לחשוף (בתוך הזכוכית הנמרחת) */
-vec3 scene(vec2 p,float k){
-  vec3 bg=mix(vec3(1),k>0.?soft(p,u):pic(p,0.),mix(.1,.95,k));
-  if(k>0.) return bg;
-  vec2 w=bend(p); p-=w; vec3 l=lett(p); float a=smoothstep(-.5,.5,l.z*u);
+/* האותיות לבדן, רחוק מהבועה: בדיוק לפי פיגמה. תמונה ב-10%, ובתוך האותיות תמונה מלאה מאחורי זכוכית */
+vec3 scene(vec2 p,vec2 w,vec3 l){
+  vec3 bg=mix(vec3(1),pic(p,0.),.1); float a=smoothstep(-.5,.5,l.z*u); p-=w;
   if(a>0.){ vec2 d=l.xy*u; float r=2.4*u;
     vec3 c=vec3(soft(p+d*1.12,r).r,soft(p+d*1.02,r).g,soft(p+d*.92,r).b);
-    c=mix(c,vec3(1),.3*(1.-k*.75));
+    c=mix(c,vec3(1),.3);
     vec2 n=-normalize(l.xy+1e-4); float rim=(1.-smoothstep(0.,2.2,l.z))*step(.5,length(l.xy));
     c+=rim*.28*abs(dot(n,vec2(-.707,-.707)));
     bg=mix(bg,c,a); }
   return bg; }
+/* מרחק מקו האותיות (חיובי = בפנים), גם רחוק מהן: זה מה שמאפשר לאותיות ולבועה להימשך זו לזו */
+float word(vec2 p){ vec2 g=vec2(textureSize(field,0)), q=((p-wpos)/u+PAD)/STEP, c=clamp(q,vec2(0),g-1.);
+  return (texture(field,(c+.5)/g).r-length(q-c)*STEP)*u; }
 /* שדה הזכוכית: טיפות שמתחברות זו לזו; חיובי = בפנים */
 float blob(vec2 p){
-  vec2 w=p+R*.11*vec2(sin(p.y/R*2.3+time*.8)+.6*sin(p.y/R*4.1-time*.55),cos(p.x/R*2.1-time*.7)+.6*cos(p.x/R*3.7+time*.5));
+  vec2 w=p+R*.09*vec2(sin(p.y/R*2.3+time*.8)+.6*sin(p.y/R*4.1-time*.55),cos(p.x/R*2.1-time*.7)+.6*cos(p.x/R*3.7+time*.5));
   float k=R*.5,s=1e5;
   for(int i=0;i<${N};i++){ if(pt[i].z<1.) continue; float d=length(w-pt[i].xy)-pt[i].z; float h=max(k-abs(s-d),0.)/k; s=min(s,d)-h*h*k*.25; }
   return -s; }
 /* הגדלה: לכל נקודה מרכז עדשה חלק (ממוצע הטיפות הקרובות), כך שהתמונה גדלה בלי להשתקף פעמיים. z = עובי מקומי */
-vec3 core(vec2 p){ vec3 s=vec3(0); float w=1e-5;
-  for(int i=0;i<${N};i++){ if(pt[i].z<1.) continue; vec2 v=p-pt[i].xy; float a=exp(-dot(v,v)/(pt[i].z*pt[i].z*.9)); s+=pt[i]*a; w+=a; }
-  return s/w; }
+vec3 core(vec2 p){ vec3 s=vec3(0); float w=0.;
+  for(int i=0;i<${N};i++){ if(pt[i].z<1.) continue; vec2 v=p-pt[i].xy; float a=exp(-min(dot(v,v)/(pt[i].z*pt[i].z*.9+R*R*.05),40.)); s+=pt[i]*a; w+=a; }
+  return s/max(w,1e-20); }
 void main(){
-  vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
-  float d=blob(p); vec3 c;
-  if(d<-30.*u-2.) c=scene(p,0.);
+  vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y), w=bend(p), q=p-w;
+  float K=R*${GLUE}, db=blob(p), dw=word(q); vec3 l=lett(q), c;
+  float dl=mix(l.z*u,dw,smoothstep(8.,14.,abs(l.z)));
+  /* t: כמה הנקודה שייכת לבועה (1) או לאות (0). d: הגוף המאוחד, חיבור רך בלי קו גבול ביניהם */
+  float t=clamp(.5+.5*(db-dl)/K,0.,1.);
+  if(t<=0.) c=scene(p,w,l);
   else {
-    vec2 e=vec2(1.5,0); vec2 g=vec2(blob(p+e.xy)-blob(p-e.xy),blob(p+e.yx)-blob(p-e.yx)); vec2 n=g/(length(g)+1e-4);
-    float a=smoothstep(-.8,.8,d); vec3 base=scene(p,0.);
-    base*=1.-.13*exp(-max(-d,0.)/(9.*u+2.))*(.6-.4*n.y);
-    c=base;
-    if(a>0.){
-      vec3 m=core(p); float rr=min(m.z,R*.86), edge=rr*.5*pow(clamp(1.-d/(rr*.42),0.,1.),2.);
-      vec2 f=(m.xy-p)*.3+n*edge, q=n*edge*.2;
-      c=vec3(scene(p+f+q,1.).r,scene(p+f,1.).g,scene(p+f-q,1.).b);
-      float L=dot(n,vec2(.707,.707));                       /* אור מ-45- כמו בפיגמה */
-      float rim=1.-smoothstep(0.,3.5*u+1.5,d), band=1.-smoothstep(0.,R*.22,d);
-      c+=rim*(.12+.6*max(L,0.)+.28*max(-L,0.))+band*band*(.16*max(L,0.)-.10*max(-L,0.));
-      c=mix(base,c,a); } }
+    float d=mix(dl,db,t)+K*t*(1.-t);
+    vec3 base=mix(vec3(1),pic(p,0.),.1);
+    if(d<-30.*u-2.) c=base;
+    else {
+      vec2 e=vec2(1.5,0), E=vec2(5.*u,0);
+      vec2 gb=vec2(blob(p+e.xy)-blob(p-e.xy),blob(p+e.yx)-blob(p-e.yx))/3., gw=vec2(word(q+E.xy)-word(q-E.xy),word(q+E.yx)-word(q-E.yx))/(10.*u);
+      vec2 g=mix(gw,gb,t), n=g/max(length(g),.6);
+      float a=smoothstep(-.7,.7,d);
+      base*=1.-.13*t*exp(-max(-d,0.)/(9.*u+2.))*(.6-.4*n.y);
+      c=base;
+      if(a>0.){
+        vec3 m=core(p); float rr=min(m.z,R*.86), A=mix(57.*u,rr*.5,t), D=mix(38.*u,rr*.42,t);
+        vec2 ed=n*A*pow(clamp(1.-d/D,0.,1.),2.); ed=mix(l.xy*u*step(-2.,l.z),ed,smoothstep(0.,.18,t));
+        vec2 f=p-w*(1.-t)+(m.xy-p)*.3*t*t*(3.-2.*t)+ed; float r=mix(2.4,1.,t)*u;
+        c=vec3(soft(f+ed*mix(.12,.2,t),r).r,soft(f+ed*.02*(1.-t),r).g,soft(f-ed*mix(.08,.2,t),r).b);
+        c=mix(c,vec3(1),mix(.3,.05,smoothstep(0.,1.,t)));
+        float L=dot(n,vec2(.707,.707));                     /* אור מ-45- כמו בפיגמה */
+        float rim=1.-smoothstep(0.,mix(2.2*u,3.5*u+1.5,t),d), band=1.-smoothstep(0.,R*.22,d);
+        c+=rim*mix(.28*abs(L),.12+.6*max(L,0.)+.28*max(-L,0.),t)+t*band*band*(.16*max(L,0.)-.10*max(-L,0.));
+        c=mix(base,c,a); } } }
   o=vec4(c,1); }`;
 function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
 var pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}'));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
-var U={}; ['photo','map','warp','res','wpos','psize','u','ps','time','R','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
-gl.uniform1i(U.photo,0); gl.uniform1i(U.map,1); gl.uniform1i(U.warp,2);
+var U={}; ['photo','map','warp','field','res','wpos','psize','u','ps','time','R','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+gl.uniform1i(U.photo,0); gl.uniform1i(U.map,1); gl.uniform1i(U.warp,2); gl.uniform1i(U.field,3);
 function tex(unit,src,mip){return new Promise(function(ok,no){var i=new Image();i.onload=function(){
   gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
@@ -78,11 +91,18 @@ function tex(unit,src,mip){return new Promise(function(ok,no){var i=new Image();
   ok(i)};i.onerror=no;i.src=src})}
 var dpr,W,H,u,R,rect,img,pts=[],pos={x:0,y:0},grow=0,want=0,seen=true,last=0,run=false,auto=touch&&!calm,placed=false,shown=false,wy=0;
 for(var i=0;i<N;i++) pts.push({x:0,y:0});
-/* רשת קפיצים: האותיות נמשכות אחרי הבועה, מתנפחות סביבה, וחוזרות למקום ברכות עם רטט קטן */
+/* רשת קפיצים: האותיות נמשכות אחרי הבועה, נשאבות אליה, וחוזרות למקום ברכות עם רטט קטן */
 var GX=56,GY=32,G=GX*GY,dx=new Float32Array(G),dy=new Float32Array(G),vx=new Float32Array(G),vy=new Float32Array(G),wb=new Float32Array(G*4),energy=0,mx=0,my=0,ox=0,oy=0;
 var warpTex=gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,warpTex);
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,GX,GY,0,gl.RGBA,gl.FLOAT,wb);
 [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1])});
+(function(){ var F=window.TALER_FIELD, b=atob(F.d), u8=new Uint8Array(b.length), f=new Float32Array(F.w*F.h);
+  for(var i=0;i<b.length;i++) u8[i]=b.charCodeAt(i);
+  var d=new Int16Array(u8.buffer); for(var y=0,k=0;y<F.h;y++) for(var x=0,v=0;x<F.w;x++,k++){ v+=d[k]; f[k]=v/32; }
+  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,F.w,F.h,0,gl.RED,gl.FLOAT,f);
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1])});
+})();
 function spring(dt){
   if(calm) return;
   var c=pts[1], k=Math.min(1,.35*dt); mx+=((c.x-ox)/dt-mx)*k; my+=((c.y-oy)/dt-my)*k; ox=c.x; oy=c.y;

@@ -41,5 +41,5 @@ sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photo="image
   </section>'''
 h = h.replace('</head>', css, 1)
 h, n = re.subn(r'<section class="ct-hero"[\s\S]*?</section>', lambda m: sec, h, count=1); assert n == 1
-h = h.replace('</body>', f'<script src="assets/hero-taler.js?v={v}"></script>\n</body>', 1)
+h = h.replace('</body>', f'<script src="assets/hero-taler-field.js?v={v}"></script>\n<script src="assets/hero-taler.js?v={v}"></script>\n</body>', 1)
 open('hero-taler.html', 'w', encoding='utf-8', newline='').write(h)
