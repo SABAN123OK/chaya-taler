@@ -308,7 +308,7 @@ function buildHome() {
   b = b.replace(b.slice(b.indexOf('<!-- ===== FOOTER ===== -->')), '');
   b = b.replace('<main class="ct-page" id="ct-page">', '');
   return head('חיה טאלר | אדריכלות ועיצוב פנים', 'חיה טאלר — תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח. ' + S.subline, 'index.html')
-    + '<main class="ct-page" id="ct-page">' + b + pageClose();
+    + '<main class="ct-page ct-home" id="ct-page">' + b + pageClose();
 }
 
 // =========================================================

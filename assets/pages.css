@@ -1224,3 +1224,27 @@ html body .ct-page .ct-cform__title,html body .ct-page .ct-cform__title *{font-f
 
 /* יצירת קשר: שדה ההודעה בגובה 2 שורות */
 html body .ct-page .ct-cform .ct-field textarea{min-height:0;height:calc(2 * 1.35em + 36px);line-height:1.35}
+
+/* =========================================================
+   דף הבית: בדיוק 6 גדלים (main.ct-home)
+   ספרות 01–05 · ענק (--fs-big: "בבית עוצר נשימה", הכותרות באנגלית, המירכאות) · דרגה 2 · דרגה 3 · 20 · 18
+   ========================================================= */
+html body .ct-page.ct-home{--fs-big:calc(var(--fs-1) * 1.02)}
+@media (min-width:1100px){
+  /* אותה נוסחה כמו "בבית עוצר נשימה", שמתחשבת גם בגובה המסך, כדי ששתיהן יהיו זהות בכל מסך */
+  html body .ct-page.ct-home{--fs-big:calc(153 * min(calc(95vw / 1920), calc((100svh - var(--head-h) - 2.5vw) / 1119)))}
+}
+html body .ct-page.ct-home :is(.ct-big,.ct-tm__big,.ct-steps__big,.ct-nums__big,.ct-xp__big,.ct-tm-card__mark),
+html body .ct-page.ct-home .ct-hero .ct-title{font-size:var(--fs-big)}
+/* דרגה 2 אחידה (בקשת הלקוחה): "מוכנים להפוך", כותרות השלבים, TALER IN NUMBERS, TALER STANDARD, כותרות המאמרים, "הבית שלכם ראוי" */
+html body .ct-page.ct-home :is(.ct-cta__title,.ct-step__title,.ct-stat__num,.ct-man__text,.ct-post__title,.ct-cta2__title){font-size:var(--fs-2)}
+html body .ct-page.ct-home .ct-hero .ct-kicker{font-size:var(--fs-3)}
+html body .ct-page.ct-home :is(.ct-stat__pre,.ct-stat__suf,.ct-post__go){font-size:var(--fs-4)}
+html body .ct-page.ct-home .ct-badge__ring text{font-size:var(--fs-5)}
+/* כותרות המאמרים גדלו: טור רחב יותר לכותרת על חשבון הטורים הריקים, ושורות צפופות יותר */
+html body .ct-page.ct-home .ct-post__title{line-height:1.1;text-wrap:balance}
+@media (min-width:1100px){html body .ct-page.ct-home .ct-post__link{grid-template-columns:calc(60 * var(--u)) calc(230 * var(--u)) minmax(0,1fr) max(180px,calc(230 * var(--u))) calc(76 * var(--u))}}
+/* נייד: התמונה והתאריך בשורה אחת, והכותרת מתחתיהם לכל הרוחב */
+@media (max-width:1099.98px){
+  html body .ct-page.ct-home .ct-post__link{grid-template-areas:"thumb cat" "title title";align-items:center;row-gap:14px}
+}
