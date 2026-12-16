@@ -28,7 +28,7 @@ html body .ct-page.ct-pg .ct-btn--light:hover .ct-btn__arrow,html body .ct-page.
 .ct-pg-img{margin:0;overflow:hidden;background:#ebe7e1}
 .ct-pg-img img{display:block;width:100%;height:100%;object-fit:cover}
 /* משפטי אנגלית ענקיים ושקופים */
-.ct-page .ct-pg-ghost{position:relative;z-index:-1;margin:0;direction:ltr;text-align:center;font-family:var(--kn);font-weight:400;font-size:13.4vw;line-height:.86;letter-spacing:-.03em;
+.ct-page .ct-pg-ghost{position:relative;z-index:-1;margin:0;direction:ltr;text-align:center;font-family:var(--ax);font-synthesis:none;font-weight:400;font-size:11.4vw;line-height:.94;letter-spacing:-.02em;
   color:rgba(121,147,141,.15);pointer-events:none;user-select:none}
 .ct-pg-ghost span{display:block;white-space:nowrap;margin-inline:-20vw}
 .ct-pg-pain,.ct-pg-top,.ct-pg-rev{isolation:isolate}
@@ -359,7 +359,7 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
   .ct-pg-after__end{margin-top:-8px}
   .ct-pg-stat__pics .ct-pg-img{aspect-ratio:3/5}
   html body .ct-page .ct-pg-pin__t{font-size:11vw;white-space:normal;text-wrap:balance;padding-inline:4vw}
-  .ct-page .ct-pg-ghost{font-size:17.5vw}
+  .ct-page .ct-pg-ghost{font-size:14.6vw}
   .ct-pg-deal__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .ct-pg-sol__img{aspect-ratio:4/3.4;margin-inline:calc(-1 * clamp(20px,5vw,48px))}
   .ct-pg .ct-pg-sol{margin-top:-4vw}
