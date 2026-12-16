@@ -317,7 +317,7 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
 .ct-pg-tab .pd-back{font-size:max(12px,3.6cqw);color:#5b5b5b;text-decoration:underline;text-underline-offset:.25em;padding:6px 0}
 /* מיקומים */
 /* אייפד הפתיחה: צילום אמיתי, ועליו המסך החי (480x360) בזווית — ראו program-demo.js */
-.ct-pg-ipad{position:absolute;z-index:3;left:4cqw;bottom:13.5cqw;width:min(43cqw,calc((100svh - var(--head-h) - 15cqw) * 1.36))}
+.ct-pg-ipad{position:absolute;z-index:3;left:4cqw;bottom:10.4cqw;width:min(43cqw,calc((100svh - var(--head-h) - 15cqw) * 1.36))}
 .ct-pg-ipad > img{display:block;width:100%;height:auto}
 .ct-pg-tab--hero{position:absolute;left:0;top:0;width:480px;height:360px;aspect-ratio:auto;background:none;box-shadow:none;border:0;border-radius:0;transform-origin:0 0;visibility:hidden}
 .ct-pg-tab--hero::before{display:none}
@@ -348,7 +348,7 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
   .ct-pg-hero__text{position:relative;right:auto;top:auto;width:auto;padding:0 clamp(20px,5vw,48px)}
   html body .ct-page .ct-pg-hero__title{font-size:clamp(34px,9.2cqw,60px)}
   .ct-pg-hero__text{bottom:auto}
-  .ct-pg-ipad{position:relative;left:auto;bottom:auto;width:128cqw;max-width:760px;margin:30px 0 -9cqw 2cqw;align-self:flex-end;flex:none}
+  .ct-pg-ipad{position:relative;left:auto;bottom:auto;width:128cqw;max-width:760px;margin:30px 0 -18cqw 2cqw;align-self:flex-end;flex:none}
   .ct-pg-sol__tab{order:-1;margin:-110px 8% 0 0;max-width:440px}
   .ct-page .ct-pg-hero__word{position:relative;margin-top:auto;padding-top:24px;bottom:auto;margin-bottom:-.2em}
   .ct-pg-story__row,.ct-pg-stat,.ct-pg-sol__row,.ct-pg-big,.ct-pg-price,.ct-pg-after,.ct-pg-faq,.ct-pg-peek{grid-template-columns:1fr;gap:34px}
