@@ -2,7 +2,7 @@
    יושב מעל program.css: אותו גריד, כותרות, כפתורים וצבעים. כאן רק מה שמיוחד לדף הזה:
    נגן, טלפון, קיר המסכים שנעצר, טורי הסרטונים, תיבת הדואר, הפיד של שלושת הפרקים ועינית המצלמה. */
 .vs{--dk:#4f6a64;--gold2:#c9a352;--ink:#1c1f1b}
-/* גדלי הטקסט: בדיוק הסולם של עמוד הבית (pages.css), 6 דרגות + דרגה 7 לאלמנטים הענקיים.
+/* גדלי הטקסט: 6 גדלים בלבד בכל הדף, מתוך הסולם של עמוד הבית (pages.css): 7 (ענק), 1, 2, 3, 4, 5. דרגה 6 (14px) לא בשימוש כאן.
    מחושב לפי רוחב החלון ולא ביחידת המכל, כדי שאותה דרגה תהיה זהה גם בתוך הפתיחה ובתוך הטלפון. */
 html body .ct-page.vs{--w:calc(100vw - var(--sbw,0px));--fs-1:calc(var(--w) * 150 / 1920);--fs-2:max(36px,calc(var(--w) * 64.7 / 1920));--fs-3:max(26px,calc(var(--w) * 40.4 / 1920));--fs-7:calc(var(--w) * 340 / 1920)}
 @media (max-width:1099.98px){html body .ct-page.vs{--fs-1:clamp(48px,15vw,110px);--fs-2:32px;--fs-3:24px;--fs-7:23.6vw}}
@@ -97,7 +97,7 @@ html body .ct-page .vs-gift__card .ct-pg__h2{color:#fff;max-width:13em}
 .vs-form__f input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
 .vs-form.is-error input{border-bottom-color:#ffcf8a;box-shadow:0 1px 0 #ffcf8a}
 html body .ct-page.ct-pg .vs-form .ct-btn{flex:none;min-height:60px;cursor:pointer;font-size:var(--fs-4)}
-.ct-page .vs-form__err{margin:12px 0 0;font-size:var(--fs-6);color:#ffdca8}
+.ct-page .vs-form__err{margin:12px 0 0;font-size:var(--fs-5);color:#ffdca8}
 .ct-page .vs-form__note{margin:16px 0 0;font-size:var(--fs-5);line-height:1.4;color:rgba(255,255,255,.88)}
 .vs-gift .vs-form__row{flex-direction:column;align-items:flex-start;gap:26px}
 .vs-gift .vs-form__f{flex:none;width:100%;max-width:560px}
