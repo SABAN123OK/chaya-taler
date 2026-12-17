@@ -150,7 +150,7 @@ function kick(){ if(!run&&seen){run=true;last=0;requestAnimationFrame(frame)} }
 function place(){ pts.forEach(function(p){p.x=pos.x;p.y=pos.y}); ox=pos.x; oy=pos.y; mx=my=0; placed=true; }
 function move(e){ rect=hero.getBoundingClientRect(); pos.x=e.clientX-rect.left; pos.y=e.clientY-rect.top; auto=false; moved=performance.now(); if(grow<.03) place(); want=1; kick(); }
 var list=(innerWidth<800?hero.dataset.photosM:hero.dataset.photos).split(' '), btn=hero.querySelector('.th__pause');
-if(btn) btn.addEventListener('click',function(){ paused=!paused; hold=0; btn.setAttribute('aria-label',paused?'הפעלת התמונות המתחלפות':'עצירת התמונות המתחלפות'); btn.classList.toggle('is-off',paused); });
+if(btn) btn.addEventListener('click',function(){ paused=!paused; hold=0; btn.setAttribute('aria-label',paused?'הפעלת התמונות המתחלפות':'עצירת התמונות המתחלפות'); btn.classList.toggle('is-off',paused); btn.parentNode.classList.toggle('is-off',paused); });
 Promise.all([tex(5,list[0],true),tex(1,'images/hero/taler/letters.png')]).then(function(a){
   pics.push(a[0]); size();
   hero.addEventListener('pointermove',move); hero.addEventListener('pointerdown',move);

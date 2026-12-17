@@ -17,15 +17,27 @@ css = '''<meta name="robots" content="noindex">
 .th__title{left:calc(1096*var(--s));top:calc(318*var(--s));transform:translate(-50%,-50%);font:400 calc(103*var(--s))/1 Axioma,sans-serif;white-space:nowrap;color:#535353}
 .th__lead{left:calc(778.2*var(--s));top:calc(1000*var(--s));width:calc(656*var(--s))}
 .th__p{display:none}
-.th__pause{position:absolute;left:2.5cqw;bottom:24px;width:44px;height:44px;border:1px solid rgba(62,62,62,.35);border-radius:50%;background:rgba(255,255,255,.55);color:#3e3e3e;cursor:pointer;padding:9px;z-index:2}
+.th__seal{--d:clamp(112px,21cqh,178px);position:absolute;left:2.5cqw;bottom:clamp(12px,2.4cqh,24px);width:var(--d);height:var(--d);color:#3e3e3e;pointer-events:none;z-index:2}
+.th .th__seal .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:th-turn 48s linear infinite}
+.th__seal text{font:500 14px var(--font);fill:currentColor}
+.th__seal circle{fill:#b8913f}
+.th__seal.is-off .ring{animation-play-state:paused}
+@keyframes th-turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.th .th__seal .ring{animation:none}}
+.th__pause{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;padding:8px;pointer-events:auto;transition:background .3s}
+.th__home{position:absolute;right:2.5cqw;top:clamp(16px,3.4cqh,34px);padding:14px 16px 0 0;direction:ltr;text-align:right;font:500 17px/1.4 var(--font);letter-spacing:.34em;color:#3e3e3e;pointer-events:none;z-index:2}
+.th__home span{display:block;margin-right:-.34em}
+.th__home::before,.th__home::after{content:"";position:absolute;right:0;top:0;background:currentColor;opacity:.55}
+.th__home::before{width:100%;height:1px}.th__home::after{width:1px;height:100%}
 .th__pause[hidden]{display:none}
 .th .th__pause svg{position:static;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .th__pause .b,.th__pause.is-off .a{display:none}.th__pause.is-off .b{display:block}
-.th__pause:hover{background:#fff}.th__pause:focus-visible{outline:2px solid #4f6a64;outline-offset:3px}
+.th__pause:hover{background:rgba(255,255,255,.8)}.th__pause:focus-visible{outline:2px solid #4f6a64;outline-offset:3px}
 .ct-wide .ct-wide__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ct-wide.is-gl .ct-wide__glass,.ct-wide.is-gl .ct-wide__img{visibility:hidden}
 .ct-wide{touch-action:pan-y}
 @media (max-width:1099.98px){
+ .th__home{font-size:13px;padding:10px 11px 0 0}
  .th__in{inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
  .th .th__in > *{position:relative;left:auto;top:auto}
  .th__kicker{width:78cqw}.th__title{transform:none;font-size:11.2cqw;margin-top:3cqw}
@@ -45,7 +57,14 @@ sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photos="{ph(
       {t['lead']}
       <p class="th__p" aria-hidden="true">הגעתם הביתה מעוד יום עבודה?<br>מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
     </div>
+    <div class="th__home" lang="en"><span>WELCOME</span><span>HOME</span></div>
+    <div class="th__seal" lang="en">
+      <svg class="ring" viewBox="0 0 160 160" role="img" aria-label="Architecture and Design by Chaya Taler"><path id="th-ring" d="M80 80m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" fill="none"/>
+        <text direction="ltr" textLength="219" lengthAdjust="spacing"><textPath href="#th-ring" startOffset="10" textLength="219" lengthAdjust="spacing">ARCHITECTURE AND DESIGN</textPath></text>
+        <text direction="ltr" textLength="145" lengthAdjust="spacing"><textPath href="#th-ring" startOffset="255" textLength="145" lengthAdjust="spacing">BY CHAYA TALER</textPath></text>
+        <circle cx="141.0" cy="115.3" r="2.6"/><circle cx="9.5" cy="82.5" r="2.6"/></svg>
     <button class="th__pause" type="button" hidden aria-label="עצירת התמונות המתחלפות"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 7v10M15 7v10"/><path class="b" d="M9 6.5v11l8.5-5.5z"/></svg></button>
+    </div>
     <h1 class="ct-vh">להתפנק כל יום מחדש בבית עוצר נשימה. TALER</h1>
     <p class="ct-vh">הגעתם הביתה מעוד יום עבודה? מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
   </section>'''
