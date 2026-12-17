@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- גרסת תצוגה מקדימה: להסיר בעלייה לאוויר -->
+<title>חיה טאלר | אדריכלות ועיצוב פנים</title>
+<meta name="description" content="חיה טאלר — תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח. תכנון עומק | עיצוב אומנותי | ליווי מקיף">
+<script>
+/* מפעיל אנימציות רק אם JS רץ ואין העדפת "הפחתת תנועה". ‎?static בכתובת = בלי אנימציות (לייבוא לפיגמה). אם משהו נכשל — אחרי 5 שניות הכל מוצג */
+(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)){d.classList.add('ct-motion');setTimeout(function(){if(!window.__ctOk)d.classList.remove('ct-motion')},5000)}})(document.documentElement);
+</script>
+<link rel="preload" href="fonts/Plinko_Fs-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400&display=swap"><!-- Kanit Regular: כל הכותרות הענקיות באנגלית -->
+<link rel="preload" href="fonts/Plinko_Fs-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=mxq4av37">
+<link rel="stylesheet" href="assets/pages.css?v=mxq4av37">
+<meta name="robots" content="noindex">
+<style>
+.ct-loader{display:none!important}
+.ct-head{--on-photo:#fff;--drawer-bg:rgba(246,248,247,.84)}
+html:has(.ct-head.is-open){--sbw:0px!important}
+/* הדר שקוף מעל התמונה בראש העמוד; מתמלא בלבן בגלילה (is-solid מ-nav.js) או כשהתפריט פתוח. שאר העמודים: ct-head--solid, תמיד לבן */
+html body .ct-head:not(.is-solid):not(.is-open){background:transparent;box-shadow:none}
+html body .ct-head.is-solid{background:#fff}
+@media (min-width:1100px){html body .ct-head:not(.is-solid) .ct-head__nav a{color:var(--on-photo)}
+html body .ct-head:not(.is-solid) .ct-head__nav a[aria-current="page"],html body .ct-head:not(.is-solid) .ct-head__nav a:hover{color:var(--on-photo);text-decoration:underline;text-decoration-color:#e2c27f;text-decoration-thickness:2px;text-underline-offset:8px}}
+html body .ct-head:not(.is-solid):not(.is-open) .ct-head__toggle{color:var(--on-photo)}
+html body .ct-head:not(.is-solid):not(.is-open) .ct-head__logo img{filter:brightness(0) invert(1)}
+.th::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--head-h)*1.9);background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.22) 45%,transparent);pointer-events:none}
+.th{position:relative;margin-top:0;margin-inline:calc(50% - (100vw - var(--sbw,0px))/2);height:100svh;overflow:hidden;background:#24241f;color:#fff;container-type:size;touch-action:pan-y;isolation:isolate}
+.th__in{--s:min(calc(100cqw/2188),calc((100cqh - var(--head-h))/1060));position:absolute;left:50%;top:calc(50% + var(--head-h)/2);width:calc(2188*var(--s));height:calc(1263*var(--s));transform:translate(-50%,-50.5%)}
+.th__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.36) contrast(1.15)}
+/* מצב חלק: רקע ירוק כהה, התמונה רק באותיות ובבועה. לחזרה לתמונה ברקע: להסיר data-bg="green" (או לפתוח עם ?bg=photo) */
+.th[data-bg="green"]{background:#4f6a64}.th[data-bg="green"] .th__bg{display:none}.th[data-bg="green"]::after{display:none}
+.th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+.th.is-gl canvas{opacity:1}
+.th svg,.th__word,.th__title{position:absolute;display:block;pointer-events:none}
+.th__word{left:calc(48*var(--s));top:calc(408*var(--s));width:calc(2091.34*var(--s));height:calc(479*var(--s));background:url(images/hero/taler/stairs.webp) 50% 50%/cover;filter:brightness(1.25);-webkit-mask:url(images/hero/taler/taler.svg) 0 0/100% 100%;mask:url(images/hero/taler/taler.svg) 0 0/100% 100%}
+.th.is-gl .th__word{opacity:0;transition:opacity .01s .8s}
+.th__kicker{left:calc(675.2*var(--s));top:calc(203.4*var(--s));width:calc(840*var(--s))}
+.th__title{left:calc(1096*var(--s));top:calc(318*var(--s));transform:translate(-50%,-50%);font:400 calc(103*var(--s))/1 Axioma,sans-serif;white-space:nowrap;color:#fff}
+.th__lead{left:calc(778.2*var(--s));top:calc(1000*var(--s));width:calc(656*var(--s))}
+.th__p{display:none}
+.th__seal{--d:clamp(112px,21cqh,178px);position:absolute;left:2.5cqw;bottom:clamp(12px,2.4cqh,24px);width:var(--d);height:var(--d);color:#fff;pointer-events:none;z-index:2}
+.th .th__seal .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:th-turn 48s linear infinite}
+.th__seal text{font:500 14px var(--font);fill:currentColor}
+.th__seal circle{fill:#e2c27f}
+.th .th__in svg path{fill:#fff}
+.th__seal.is-off .ring{animation-play-state:paused}
+@keyframes th-turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.th .th__seal .ring{animation:none}}
+.th__pause{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;padding:8px;pointer-events:auto;transition:background .3s}
+.th__home{position:absolute;right:2.5cqw;bottom:calc(clamp(12px,2.4cqh,24px) + clamp(112px,21cqh,178px)/2);transform:translateY(50%);direction:ltr;white-space:nowrap;font:500 20px/1 var(--font);letter-spacing:.34em;margin-right:-.34em;color:#fff;pointer-events:none;z-index:2}
+.th__pause[hidden]{display:none}
+.th .th__pause svg{position:static;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.th__pause .b,.th__pause.is-off .a{display:none}.th__pause.is-off .b{display:block}
+.th__pause:hover{background:rgba(255,255,255,.2)}.th__pause:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ct-wide .ct-wide__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ct-wide.is-gl .ct-wide__glass,.ct-wide.is-gl .ct-wide__img{visibility:hidden}
+.ct-wide{touch-action:pan-y}
+html body .ct-page:has(:is(.ct-projs .ct-proj__img,.ct-cta2__block):hover) :is(.ct-cursor-ring,.ct-cursor){opacity:0}
+.ct-cta2__block > .ct-bubble{z-index:1}
+.ct-bubble{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+@media (hover:hover){html body .ct-page .ct-projs .ct-proj:hover .ct-proj__img::before{background:none}}
+@media (max-width:1099.98px){
+ .th__home{font-size:14px;right:6cqw}
+ .th__in{inset:var(--head-h) 0 0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+ .th .th__in > *{position:relative;left:auto;top:auto}
+ .th__kicker{width:78cqw}.th__title{transform:none;font-size:11.2cqw;margin-top:3cqw}
+ .th__word{width:95.6cqw;height:21.9cqw;margin:11cqw 0}
+ .th .th__lead{display:none}.th__p{display:block;width:88cqw;text-align:center;font-size:20px;line-height:1.3;color:#fff;pointer-events:none}
+}
+</style>
+<style>
+@media (min-width:1921px){html body{overflow-x:clip}html body .ct-page{overflow:visible}}
+.th{background:#4f6a64;color:#fff;--fs:min(9.11cqw,25cqh);--mid:49cqh}
+.th::after{display:none}
+.th .th__in{inset:0;width:auto;height:auto;transform:none;display:block;pointer-events:none}
+.th canvas{transition:none}
+.th.is-gl .th__in{opacity:0}
+.th .th__in > *{position:absolute;left:50%;top:auto;margin:0}
+.th .th__title{top:var(--mid);transform:translate(-50%,-50%);font:400 var(--fs)/1 Axioma,sans-serif;font-synthesis:none;color:#fff;text-align:center}
+.th .th__kicker{width:calc(var(--fs)*4.3);top:calc(var(--mid) - var(--fs)*1.03);transform:translateX(-50%)}
+html body .ct-page .th .th__p{display:block;top:81cqh;transform:translate(-50%,-50%);width:max-content;max-width:88cqw;font:400 var(--fs-4)/1.35 var(--font);text-align:center;color:#fff}
+.th .th__pause{left:2.5cqw;top:auto;bottom:20px;margin:0;color:#fff;z-index:2}
+@media (max-width:1099.98px) and (orientation:portrait){
+ .th{--fs:min(18.4cqw,15cqh);--mid:45cqh}
+ .th .th__title span{display:block}
+ .th .th__title{line-height:.98}
+ .th .th__kicker{width:78cqw;top:calc(var(--mid) - var(--fs)*1.02 - 10cqw)}
+ html body .ct-page .th .th__p{top:76cqh}
+ .th__p .d{display:none}
+}
+</style>
+</head>
+<body style="margin:0">
+<header class="ct-head" data-head>
+  <button class="ct-head__toggle" type="button" aria-controls="ct-nav" aria-expanded="false" aria-label="תפריט"><span></span><span></span><span></span></button>
+  <nav class="ct-head__nav" id="ct-nav" aria-label="ניווט ראשי">
+    <a href="index.html" aria-current="page">ראשי</a>
+    <a href="about.html">אודות</a>
+    <a href="projects.html">פרויקטים</a>
+    <a href="testimonials.html">לקוחות מספרים</a>
+    <a href="blog.html">בלוג</a>
+    <a href="series.html">סדרת סרטונים</a>
+    <a href="program.html" class="ct-head__more">פרוגרמה למעצבות</a>
+    <a href="contact.html">יצירת קשר</a>
+  </nav>
+  <a class="ct-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לדף הבית"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
+</header>
+<main class="ct-page ct-six" id="ct-page">
+
+  <div class="ct-loader" aria-hidden="true">
+    <div class="ct-logoanim"><span class="ct-logoanim__word" style="height:70.130%"><img src="images/logo-taler.png" alt=""></span><span class="ct-logoanim__tag" style="top:70.130%"><img src="images/logo-taler.png" alt="" style="margin-top:-30.595%"></span><span class="ct-logoanim__shine"></span></div>
+  </div>
+  <div class="ct-progressbar" aria-hidden="true"></div>
+  <div class="ct-cursor" aria-hidden="true"></div>
+  <div class="ct-cursor-ring" aria-hidden="true"></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="th" id="top" aria-label="פתיחה" data-photo="images/hero/taler/house.webp?v=6b23d77f" data-photo-m="images/hero/taler/house-m.webp?v=6b23d77f">
+    <canvas aria-hidden="true"></canvas>
+    <div class="th__in">
+      <svg class="th__kicker" viewBox="0 0 840 39" aria-hidden="true"><path d="M12.7499 21.7498V4.6498H17.5499V20.8998L12.7499 21.7498ZM15.0999 31.0498C10.3999 31.0498 6.71657 29.7498 4.0499 27.1498C1.3499 24.5498 -9.75132e-05 20.8831 -9.75132e-05 16.1498V4.6498H4.9499V17.4498C4.9499 20.2165 5.86657 22.4498 7.6999 24.1498C9.5999 25.9165 12.1499 26.7998 15.3499 26.7998C18.5166 26.7998 20.9166 26.0498 22.5499 24.5498C24.3166 22.9831 25.2332 20.6165 25.2999 17.4498V4.6498H30.2499V16.1498C30.2499 20.8498 28.9166 24.5165 26.2499 27.1498C23.5832 29.7498 19.8666 31.0498 15.0999 31.0498ZM78.4374 30.5498H73.5374V8.8998H59.5874V4.6498H83.3874V8.8998H78.4374V30.5498ZM137.244 30.5498H132.294V15.8498C132.294 11.2165 130.311 8.8998 126.344 8.8998H118.194V30.5498H113.244V4.6498H125.994C129.427 4.6498 132.127 5.51647 134.094 7.24981C136.194 9.1498 137.244 11.9498 137.244 15.6498V30.5498ZM183.965 30.6998C182.132 30.6998 180.315 30.4831 178.515 30.0498L179.465 25.9498C179.598 25.9831 179.715 26.0165 179.815 26.0498C181.248 26.3498 182.598 26.4998 183.865 26.4998C185.898 26.4998 187.415 25.9165 188.415 24.7498C189.615 23.3498 190.215 20.9831 190.215 17.6498C190.215 14.5498 189.598 12.2498 188.365 10.7498C187.198 9.38314 185.515 8.69981 183.315 8.69981C181.948 8.69981 180.715 9.03314 179.615 9.6998C178.582 10.3665 177.682 11.3498 176.915 12.6498C176.182 13.8831 175.582 15.4331 175.115 17.2998L171.865 30.5498H166.815L170.215 17.9998C170.248 17.9331 170.282 17.8498 170.315 17.7498C170.848 15.9831 171.298 14.6498 171.665 13.7498L166.765 4.9498V4.5998H172.165L175.015 9.6498C176.048 7.98314 177.265 6.71647 178.665 5.8498C180.165 4.9498 181.848 4.4998 183.715 4.4998C187.282 4.4998 190.115 5.76647 192.215 8.2998C194.182 10.6998 195.165 13.7498 195.165 17.4498C195.165 21.7165 194.232 24.9831 192.365 27.2498C190.432 29.5498 187.632 30.6998 183.965 30.6998ZM279.754 26.3998V15.4998C279.754 11.0331 277.737 8.7998 273.704 8.7998H265.704V26.3998H279.754ZM284.704 30.5498H260.754V4.6498L275.304 4.6998C278.537 4.73314 280.97 5.7998 282.604 7.8998C284.004 9.6998 284.704 12.0665 284.704 14.9998V30.5498ZM321.076 30.5498H316.076V4.6498H321.076V30.5498ZM352.795 19.3498V4.6498H357.745V17.5498L352.795 19.3498ZM435.466 30.5498H430.416L438.566 8.8998H422.966V-0.00019455H427.866V4.6498H444.716V5.5498L435.466 30.5498ZM481.422 30.9998C478.655 30.9998 475.889 30.5498 473.122 29.6498L474.172 25.5498C476.639 26.3498 478.972 26.7498 481.172 26.7498C483.939 26.7498 486.039 26.0831 487.472 24.7498C489.105 23.2498 489.922 20.8331 489.922 17.4998C489.922 14.5998 489.389 12.4498 488.322 11.0498C487.255 9.61647 485.622 8.8998 483.422 8.8998H473.422V4.6498H483.322C487.422 4.6498 490.456 5.96647 492.422 8.5998C494.056 10.7998 494.872 13.7665 494.872 17.4998C494.872 21.6331 493.639 24.9331 491.172 27.3998C488.739 29.7998 485.489 30.9998 481.422 30.9998ZM570.611 25.6998C572.011 25.9331 573.344 25.9331 574.611 25.6998C575.444 25.5331 576.144 25.2831 576.711 24.9498C577.511 24.4165 578.128 23.6165 578.561 22.5498C579.094 21.2498 579.361 19.4998 579.361 17.2998C579.361 14.4998 578.711 12.3831 577.411 10.9498C576.144 9.58314 574.328 8.8998 571.961 8.8998H559.711V4.6498H572.911C576.544 4.7498 579.328 5.81647 581.261 7.8498C583.294 9.98314 584.311 13.0331 584.311 16.9998C584.311 21.3331 583.278 24.6331 581.211 26.8998C579.444 28.7665 577.044 29.8165 574.011 30.0498C572.677 30.1498 571.244 30.0498 569.711 29.7498L570.611 25.6998ZM565.311 38.2998H560.361V16.1998L565.311 15.1998V38.2998ZM617.001 30.6498C614.601 30.6498 612.768 30.3998 611.501 29.8998L612.501 25.8498C613.634 26.1498 614.918 26.2998 616.351 26.2998C617.551 26.2998 618.434 26.0665 619.001 25.5998C619.834 24.9331 620.251 23.6665 620.251 21.7998V8.8998H614.201V4.6498H625.201V22.4998C625.201 25.3331 624.468 27.4331 623.001 28.7998C621.634 30.0331 619.634 30.6498 617.001 30.6498ZM666.205 17.2998L665.205 21.1998C661.771 21.0331 659.155 20.1331 657.355 18.4998C655.755 17.0331 654.955 15.1831 654.955 12.9498C654.955 11.4165 655.355 9.9998 656.155 8.69981C657.021 7.2998 658.288 6.21647 659.955 5.4498C661.788 4.58314 664.021 4.1498 666.655 4.1498C670.955 4.18314 674.305 5.4498 676.705 7.9498C679.038 10.3165 680.205 13.4665 680.205 17.3998C680.205 20.0331 679.671 22.3498 678.605 24.3498C677.471 26.4498 675.838 28.0665 673.705 29.1998C671.405 30.3998 668.621 30.9998 665.355 30.9998C661.688 30.9998 658.605 30.5498 656.105 29.6498L657.155 25.5498C658.488 25.9498 659.771 26.2331 661.005 26.3998C662.305 26.5998 663.671 26.7165 665.105 26.7498C668.438 26.7831 670.971 25.9665 672.705 24.2998C674.405 22.6998 675.255 20.3998 675.255 17.3998C675.255 14.3331 674.405 11.9831 672.705 10.3498C671.205 8.9498 669.188 8.21647 666.655 8.1498C664.421 8.11647 662.721 8.5498 661.555 9.4498C660.488 10.2831 659.938 11.3831 659.905 12.7498C659.871 14.0498 660.321 15.0831 661.255 15.8498C662.355 16.7831 664.005 17.2665 666.205 17.2998ZM718.15 8.8998V23.3498C718.15 25.7165 717.549 27.5331 716.349 28.7998C715.083 30.1331 713.283 30.7998 710.95 30.7998C709.516 30.7998 708.283 30.6498 707.25 30.3498C707.216 30.3165 707.183 30.2998 707.15 30.2998L708 26.1998C708.833 26.3665 709.666 26.4498 710.5 26.4498C711.466 26.4498 712.2 26.1665 712.7 25.5998C713.166 25.0665 713.4 24.2831 713.4 23.2498V8.8998L708.299 8.8498V4.6498H723.75C727.849 4.6498 730.833 5.74981 732.7 7.9498C734.299 9.8498 735.099 12.6498 735.099 16.3498V30.5498H730.15V16.3498C730.15 13.6831 729.7 11.7831 728.799 10.6498C727.866 9.48314 726.216 8.8998 723.849 8.8998H718.15ZM771.267 30.5498H766.317V16.6998L771.267 15.5998V30.5498ZM789.267 30.5498H784.317V16.3498C784.317 13.9831 783.8 12.1665 782.767 10.8998C781.633 9.56647 779.967 8.8998 777.767 8.8998H765.717V4.6498H777.917C781.683 4.6498 784.517 5.63314 786.417 7.5998C788.317 9.53314 789.267 12.3498 789.267 16.0498V30.5498ZM829.998 30.5498H824.948L833.098 8.8998H817.498V-0.00019455H822.398V4.6498H839.248V5.5498L829.998 30.5498Z" fill="#252923"/></svg>
+      <div class="th__title" aria-hidden="true"><span>בבית עוצר</span> <span>נשימה</span></div>
+      <p class="th__p">הגעתם הביתה מעוד יום עבודה?<br>מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים <br class="d">בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
+    </div>
+    <button class="th__pause" type="button" hidden aria-label="עצירת תנועת הבועה"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 7v10M15 7v10"/><path class="b" d="M9 6.5v11l8.5-5.5z"/></svg></button>
+    <h1 class="ct-vh">להתפנק כל יום מחדש בבית עוצר נשימה. TALER</h1>
+  </section>
+
+  <!-- ===== THE PERFECT BALANCE ===== -->
+  <section class="ct-balance" id="about">
+    <div class="ct-col-a">
+      <div class="ct-media ct-img-bedroom" data-reveal="media">
+        <div class="ct-media__inner" data-parallax="1"><img src="images/opt/3cb6d21c0b-960.webp" srcset="images/opt/3cb6d21c0b-480.webp 480w, images/opt/3cb6d21c0b-960.webp 960w, images/opt/3cb6d21c0b-1200.webp 1200w" sizes="(max-width:1099px) 75vw, 95vw" alt="חדר שינה בעיצוב חיה טאלר" loading="lazy"></div>
+      </div>
+      <div class="ct-how ct-txt ct-body" data-reveal="fade">
+        <p><b>איך זה קורה?</b></p>
+        <p>הרבה לפני העיצוב. אתם יושבים איתנו להבנת הצרכים, החלומות, וההרגלים המיוחדים רק לכם. משם ממשיכים לתכנון מדויק ברמת פיקוח בניה, עוד לפני הבניה, כולל: חלוקת השטח בצורה חכמה ואיכותית עם חשיבה קדימה, ראש גדול לטווח הרחוק. מערכות מיזוג, חשמל, שקעים, חימום תת רצפתי, הכל נלקח בחשבון! סטנדרט שהקבלנים בשטח משתמשים בהן כמודל לחיקוי.</p>
+      </div>
+    </div>
+
+    <div class="ct-col-b">
+      <h2 class="ct-big ct-split" data-reveal="split" aria-label="The Perfect Balance">THE<br><span style="color:var(--gray)">PERF<br class="ct-d">ECT</span><br>BALA<br class="ct-d">NCE</h2>
+      <div class="ct-design ct-txt ct-body" data-reveal="fade">
+        <p><b>רק אחר כך מגיע שלב העיצוב והאסתטיקה בו אתם מקבלים:</b></p>
+        <p>שפה עיצובית עשירה ועכשווית שיוצרת בית מלא אופי, אור ואווירה.</p>
+      </div>
+    </div>
+
+    <div class="ct-col-c">
+      <div class="ct-intro ct-txt ct-body" data-reveal="fade">
+        <p><b>לפני שיפוץ או בניה ומבינים בעיצוב?</b></p>
+        <p>יפה. אבל מסתבר שאתם רוצים גם בית עם חומרים טובים, תכנון פרקטי ונוחות מקסימלית רוב המשפצים חושבים שצריך לבחור ביופי או בפרקטיקה. 98% ממשרדי האדריכלות ועיצוב הפנים מתמחים בעיצוב או בתכנון? אנחנו מאמינים שהשילוב השלם ביניהם הוא המנצח.</p>
+      </div>
+      <div class="ct-media ct-img-living" data-reveal="media">
+        <div class="ct-media__inner" data-parallax="1"><img src="images/opt/57517176e0-960.webp" srcset="images/opt/57517176e0-480.webp 480w, images/opt/57517176e0-960.webp 960w, images/opt/57517176e0-1300.webp 1300w" sizes="(max-width:1099px) 75vw, 95vw" alt="סלון בעיצוב חיה טאלר" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WIDE IMAGE + TESTIMONIAL ===== -->
+  <section class="ct-wide" data-reveal="wide" data-hover>
+    <img class="ct-wide__img" src="images/opt/caabf14db1-960.webp" srcset="images/opt/caabf14db1-480.webp 480w, images/opt/caabf14db1-960.webp 960w, images/opt/caabf14db1-1440.webp 1440w, images/opt/caabf14db1-1920.webp 1920w" sizes="(max-width:1099px) 75vw, 95vw" alt="פרויקט בעיצוב חיה טאלר" loading="lazy">
+    <div class="ct-wide__glass" aria-hidden="true"><img src="images/opt/caabf14db1-960.webp" srcset="images/opt/caabf14db1-480.webp 480w, images/opt/caabf14db1-960.webp 960w, images/opt/caabf14db1-1440.webp 1440w, images/opt/caabf14db1-1920.webp 1920w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></div>
+    <blockquote class="ct-wide__quote ct-quote ct-body" data-reveal="fade" style="--base:1.2s">
+      <p>"מלבד העברה של תשלומים לא עשיתי כלום!</p>
+      <p>באת לפקח, לראות, להעיר, להאיר, לשפר, לתקן, לקבל, לעשות - ואני הרגשתי מפונקת לגמרי…"</p>
+      <p><b>בת שבע בורנשטיין</b></p>
+    </blockquote>
+  </section>
+
+  <!-- ===== BOTTOM ROW ===== -->
+  <section class="ct-bottom">
+    <div class="ct-card" data-reveal="media" data-tilt>
+      <img class="ct-card__img" src="images/opt/caabf14db1-960.webp" srcset="images/opt/caabf14db1-480.webp 480w, images/opt/caabf14db1-960.webp 960w, images/opt/caabf14db1-1440.webp 1440w, images/opt/caabf14db1-1920.webp 1920w" sizes="(max-width:1099px) 75vw, 95vw" alt="" aria-hidden="true" loading="lazy">
+      <div class="ct-card__shade" aria-hidden="true"></div>
+      <blockquote class="ct-card__quote ct-quote ct-body" data-reveal="fade" style="--base:.7s">
+        <p>"חוויה עיצובית מכוכב אחר!</p>
+        <p>חיה נכנסה באופן מוחלט לנעליים שלנו,הובילה אותנו בחן, בנתה בכשרון והביאה לתוצאה לא פחות ממדהימה!!!"</p>
+        <p><b>משפחת שורין</b></p>
+      </blockquote>
+    </div>
+
+    <div class="ct-gold" data-reveal="gold" data-tilt aria-hidden="true"><img src="images/opt/2569dfe883-700.webp" srcset="images/opt/2569dfe883-480.webp 480w, images/opt/2569dfe883-700.webp 700w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></div>
+
+    <div class="ct-onsite ct-txt ct-body" data-reveal="fade">
+      <p><b>סיימנו את התוכניות המפורטות והעיצוב המושלם על השרטוט? זה רק ההתחלה:) עוד לא נפרדנו!</b></p>
+      <p>נוכחות מלאה בשטח: מעורבות אישית בכל שלבי הביצוע, שליטה מוחלטת באיכות החומרים והגימור שמונעת טעויות ביצוע יקרות עוגמות נפש ועשרות אלפי שקלים.</p>
+      <p>ולווי מלא מהסקיצה הראשונית, דרך בחירת חומרי הבנייה, הקניות והליווי בשטח ועד לבית המושלם והשלם.</p>
+      <p>גם אם אתם אוהבים יופי, מגיע לכם לא להתפשר על התכנון הטוב ביותר שהוא הבסיס לבית שעובד כל יום בשבילכם.</p>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="ct-projs" id="projects" aria-label="פרויקטים נבחרים">
+    <div class="ct-tm__head ct-projs__head">
+      <h2 class="ct-tm__big ct-split" data-reveal="split" aria-label="Selected projects">SELECTED<br><span style="color:var(--gray)">PROJECTS</span></h2>
+      <p class="ct-tm__kicker" data-reveal="kicker">פרויקטים נבחרים</p>
+    </div>
+    <div class="ct-projs__grid">
+      <div class="ct-projs__col ct-projs__col--a">
+        <a class="ct-proj ct-proj--1" href="project-1984.html" data-type="private" data-view>
+          <div class="ct-media ct-proj__img" data-reveal="media">
+            <div class="ct-media__inner" data-parallax="1"><img src="images/opt/3c1ed355ba-960.webp" srcset="images/opt/3c1ed355ba-480.webp 480w, images/opt/3c1ed355ba-960.webp 960w, images/opt/3c1ed355ba-1440.webp 1440w, images/opt/3c1ed355ba-1706.webp 1706w" sizes="(max-width:1099px) 75vw, 95vw" alt="שלושה עמודים וקורה, ואף אחד לא רואה אותם" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="ct-proj__cap"><span class="ct-proj__no">01</span><span class="ct-proj__name">שלושה עמודים וקורה, ואף אחד לא רואה אותם</span><span class="ct-proj__go" aria-hidden="true">VIEW PROJECT<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
+        </a>
+        <a class="ct-proj ct-proj--3" href="project-1914.html" data-type="private" data-view>
+          <div class="ct-media ct-proj__img" data-reveal="media">
+            <div class="ct-media__inner" data-parallax="1.3"><img src="images/opt/c7b613e723-960.webp" srcset="images/opt/c7b613e723-480.webp 480w, images/opt/c7b613e723-960.webp 960w, images/opt/c7b613e723-1440.webp 1440w, images/opt/c7b613e723-1920.webp 1920w" sizes="(max-width:1099px) 75vw, 95vw" alt="עיצוב לא שגרתי לנופש בלב ירושלים" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="ct-proj__cap"><span class="ct-proj__no">03</span><span class="ct-proj__name">עיצוב לא שגרתי לנופש בלב ירושלים</span><span class="ct-proj__go" aria-hidden="true">VIEW PROJECT<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
+        </a>
+      </div>
+      <div class="ct-projs__col ct-projs__col--b">
+        <a class="ct-proj ct-proj--2" href="project-1938.html" data-type="private" data-view>
+          <div class="ct-media ct-proj__img" data-reveal="media">
+            <div class="ct-media__inner" data-parallax="1.6"><img src="images/opt/ff8c1dd02c-960.webp" srcset="images/opt/ff8c1dd02c-480.webp 480w, images/opt/ff8c1dd02c-960.webp 960w, images/opt/ff8c1dd02c-1440.webp 1440w, images/opt/ff8c1dd02c-1706.webp 1706w" sizes="(max-width:1099px) 75vw, 95vw" alt="בית מודרני וחמים בהר נוף" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="ct-proj__cap"><span class="ct-proj__no">02</span><span class="ct-proj__name">בית מודרני וחמים בהר נוף</span><span class="ct-proj__go" aria-hidden="true">VIEW PROJECT<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
+        </a>
+        <a class="ct-proj ct-proj--4" href="project-1889.html" data-type="business" data-view>
+          <div class="ct-media ct-proj__img" data-reveal="media">
+            <div class="ct-media__inner" data-parallax="1.2"><img src="images/opt/e7b4ff3176-1024.webp" srcset="images/opt/e7b4ff3176-480.webp 480w, images/opt/e7b4ff3176-1024.webp 1024w" sizes="(max-width:1099px) 75vw, 95vw" alt="כשאדריכלית מנוסה פונה לקולגה שתעצב לה את המשרד" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="ct-proj__cap"><span class="ct-proj__no">04</span><span class="ct-proj__name">כשאדריכלית מנוסה פונה לקולגה שתעצב לה את המשרד</span><span class="ct-proj__go" aria-hidden="true">VIEW PROJECT<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+    <div class="ct-ctas ct-projs__ctas"><a class="ct-btn ct-btn--solid" href="projects.html?type=private" data-magnetic><span class="ct-btn__label">לפרויקטים פרטיים</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="ct-btn " href="projects.html?type=business" data-magnetic><span class="ct-btn__label">לפרויקטים עסקיים</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+  </section>
+
+  <!-- ===== CONTACT / CTA ===== -->
+  <section class="ct-cta ct-cta--cta" id="contact" aria-label="שאלון התאמה">
+    <div class="ct-cta__box">
+      <div class="ct-cta__floats" aria-hidden="true">
+        <img class="ct-cta__float ct-cta__float--a" src="images/opt/35f86ee77a-768.webp" srcset="images/opt/35f86ee77a-480.webp 480w, images/opt/35f86ee77a-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:10;--w:185;--h:240;--D:1580;--dur:52.67s;--delay:0.00s">
+        <img class="ct-cta__float ct-cta__float--a" src="images/opt/5c6515dfd9-768.webp" srcset="images/opt/5c6515dfd9-480.webp 480w, images/opt/5c6515dfd9-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:10;--w:185;--h:150;--D:1580;--dur:52.67s;--delay:-17.56s">
+        <img class="ct-cta__float ct-cta__float--a" src="images/opt/54a7d824c6-768.webp" srcset="images/opt/54a7d824c6-480.webp 480w, images/opt/54a7d824c6-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:10;--w:185;--h:120;--D:1580;--dur:52.67s;--delay:-35.11s">
+        <img class="ct-cta__float ct-cta__float--b" src="images/opt/e2782f2035-768.webp" srcset="images/opt/e2782f2035-480.webp 480w, images/opt/e2782f2035-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:210;--w:185;--h:240;--D:1087;--dur:40.26s;--delay:-20.13s">
+        <img class="ct-cta__float ct-cta__float--b" src="images/opt/e9c2904a92-768.webp" srcset="images/opt/e9c2904a92-480.webp 480w, images/opt/e9c2904a92-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:210;--w:185;--h:150;--D:1087;--dur:40.26s;--delay:0.00s">
+        <img class="ct-cta__float ct-cta__float--b" src="images/opt/8853aa1b6e-768.webp" srcset="images/opt/8853aa1b6e-480.webp 480w, images/opt/8853aa1b6e-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:1251;--w:185;--h:240;--D:1087;--dur:33.97s;--delay:-8.49s">
+        <img class="ct-cta__float ct-cta__float--b" src="images/opt/5840a3c4f4-768.webp" srcset="images/opt/5840a3c4f4-480.webp 480w, images/opt/5840a3c4f4-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:1251;--w:185;--h:150;--D:1087;--dur:33.97s;--delay:-25.48s">
+        <img class="ct-cta__float ct-cta__float--a" src="images/opt/a7289b2f7a-768.webp" srcset="images/opt/a7289b2f7a-480.webp 480w, images/opt/a7289b2f7a-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:1451;--w:185;--h:120;--D:1520;--dur:52.41s;--delay:-36.69s">
+        <img class="ct-cta__float ct-cta__float--a" src="images/opt/3f5b409e5b-768.webp" srcset="images/opt/3f5b409e5b-480.webp 480w, images/opt/3f5b409e5b-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:1451;--w:185;--h:150;--D:1520;--dur:52.41s;--delay:-1.75s">
+        <img class="ct-cta__float ct-cta__float--a" src="images/opt/364346541c-768.webp" srcset="images/opt/364346541c-480.webp 480w, images/opt/364346541c-768.webp 768w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" style="--x:1451;--w:185;--h:150;--D:1520;--dur:52.41s;--delay:-19.22s">
+      </div>
+      <div class="ct-cta__content" data-reveal="fade">
+        <h2 class="ct-cta__title">מוכנים להפוך את הבית<br>שלכם ליצירה עוצרת נשימה?</h2>
+        <p class="ct-cta__p">מגיע לכם להנות מתוצאה מושלמת ומגימור ללא פשרות.<br>מלאו שאלון התאמה לקראת הבית עם הגימור הטוב ביותר שראיתם אי פעם!</p>
+        <a class="ct-btn ct-btn--light ct-cta__btn" href="questionnaire.html"><span class="ct-btn__label">לחצו כאן לשאלון ההתאמה</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="ct-tm" id="testimonials" aria-label="המלצות">
+    <div class="ct-tm__head">
+      <h2 class="ct-tm__big ct-split" data-reveal="split" aria-label="Kind Words">KIND<br><span style="color:var(--gray)">WORDS</span></h2>
+      <p class="ct-tm__kicker" data-reveal="kicker">מה אומרים עלינו</p>
+    </div>
+    <div class="ct-tm__block" data-reveal="tm">
+      <img class="ct-tm__bg" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 75vw, 95vw" alt="" aria-hidden="true" loading="lazy">
+      <div class="ct-hero__glass" aria-hidden="true"></div>
+      <div class="ct-tm__track" data-lenis-prevent tabindex="0" aria-label="המלצות — אפשר לגלול לצדדים">
+        <figure class="ct-tm-card" style="--i:0">
+          <img class="ct-tm-card__img" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 50vw, 85vw" alt="" aria-hidden="true" loading="lazy">
+          <div class="ct-tm-card__shade" aria-hidden="true"></div>
+          <svg class="ct-frame-line" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+          <span class="ct-tm-card__num" aria-hidden="true">01 / 07</span>
+          <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote class="ct-quote ct-body"><p>מלבד העברה של תשלומים לא עשיתי כלום!</p><p>באת לפקח, לראות, להעיר, להאיר, לשפר, לתקן, לקבל, לעשות - ואני הרגשתי מפונקת לגמרי…</p></blockquote>
+          <span class="ct-tm-card__sep" aria-hidden="true"></span>
+          <figcaption class="ct-tm-card__name ct-body">בת שבע בורנשטיין</figcaption>
+        </figure>
+        <figure class="ct-tm-card" style="--i:1">
+          <img class="ct-tm-card__img" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 50vw, 85vw" alt="" aria-hidden="true" loading="lazy">
+          <div class="ct-tm-card__shade" aria-hidden="true"></div>
+          <svg class="ct-frame-line" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+          <span class="ct-tm-card__num" aria-hidden="true">02 / 07</span>
+          <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote class="ct-quote ct-body"><p>כולם הרחיבו ושיפצו, וטענו ללא יוצא מן הכלל ששלנו יצא כמה רמות מעל כולם</p><p>לסיכום ציפינו ל100% וקיבלנו <span class="hl">1000%</span></p></blockquote>
+          <span class="ct-tm-card__sep" aria-hidden="true"></span>
+          <figcaption class="ct-tm-card__name ct-body">משפחת קצנלבוגן</figcaption>
+        </figure>
+        <figure class="ct-tm-card" style="--i:2">
+          <img class="ct-tm-card__img" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 50vw, 85vw" alt="" aria-hidden="true" loading="lazy">
+          <div class="ct-tm-card__shade" aria-hidden="true"></div>
+          <svg class="ct-frame-line" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+          <span class="ct-tm-card__num" aria-hidden="true">03 / 07</span>
+          <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote class="ct-quote ct-body"><p>חוויה עיצובית מכוכב אחר!</p><p>חיה נכנסה באופן מוחלט לנעליים שלנו,</p><p>הובילה אותנו בחן, בנתה בכשרון והביאה לתוצאה לא פחות ממדהימה!!!</p></blockquote>
+          <span class="ct-tm-card__sep" aria-hidden="true"></span>
+          <figcaption class="ct-tm-card__name ct-body">משפחת שורין</figcaption>
+        </figure>
+        <figure class="ct-tm-card" style="--i:3">
+          <img class="ct-tm-card__img" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 50vw, 85vw" alt="" aria-hidden="true" loading="lazy">
+          <div class="ct-tm-card__shade" aria-hidden="true"></div>
+          <svg class="ct-frame-line" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+          <span class="ct-tm-card__num" aria-hidden="true">04 / 07</span>
+          <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote class="ct-quote ct-body"><p>היה לך באמת אכפת מההצלחה המושלמת של הפרויקט שלי, עם סבלנות בלי סוף והרגשה טובה.</p></blockquote>
+          <span class="ct-tm-card__sep" aria-hidden="true"></span>
+          
+        </figure>
+        <figure class="ct-tm-card" style="--i:4">
+          <img class="ct-tm-card__img" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 50vw, 85vw" alt="" aria-hidden="true" loading="lazy">
+          <div class="ct-tm-card__shade" aria-hidden="true"></div>
+          <svg class="ct-frame-line" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+          <span class="ct-tm-card__num" aria-hidden="true">05 / 07</span>
+          <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote class="ct-quote ct-body"><p>אני מרגישה שזה נס שפניתי אלייך</p></blockquote>
+          <span class="ct-tm-card__sep" aria-hidden="true"></span>
+          <figcaption class="ct-tm-card__name ct-body">משפ' הסגל, בלבן</figcaption>
+        </figure>
+        <figure class="ct-tm-card" style="--i:5">
+          <img class="ct-tm-card__img" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 50vw, 85vw" alt="" aria-hidden="true" loading="lazy">
+          <div class="ct-tm-card__shade" aria-hidden="true"></div>
+          <svg class="ct-frame-line" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+          <span class="ct-tm-card__num" aria-hidden="true">06 / 07</span>
+          <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote class="ct-quote ct-body"><p>היה לך באמת אכפת מההצלחה המושלמת של הפרויקט שלי... עם חיוך גדול, סבלנות בלי סוף, נתינת הרגשה טובה בנעימות ועדינות</p></blockquote>
+          <span class="ct-tm-card__sep" aria-hidden="true"></span>
+          <figcaption class="ct-tm-card__name ct-body">משפ' פריאנטי, נווה יעקב</figcaption>
+        </figure>
+        <figure class="ct-tm-card" style="--i:6">
+          <img class="ct-tm-card__img" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 50vw, 85vw" alt="" aria-hidden="true" loading="lazy">
+          <div class="ct-tm-card__shade" aria-hidden="true"></div>
+          <svg class="ct-frame-line" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+          <span class="ct-tm-card__num" aria-hidden="true">07 / 07</span>
+          <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote class="ct-quote ct-body"><p>עשתה הרבה מעבר לנדרש, הייתה זמינה, ונתנה טיפים נוספים לייעול הפרויקט</p></blockquote>
+          <span class="ct-tm-card__sep" aria-hidden="true"></span>
+          <figcaption class="ct-tm-card__name ct-body">משפ' זולנזיק</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="ct-tm__ctrl">
+      <button class="ct-tm__arrow" data-dir="prev" aria-label="להמלצה הקודמת"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M0 8h38M31 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <span class="ct-tm__progress" aria-hidden="true"><span class="ct-tm__progress-fill"></span></span>
+      <span class="ct-tm__count" aria-hidden="true"><span class="ct-tm__cur">01</span> / 07</span>
+      <button class="ct-tm__arrow" data-dir="next" aria-label="להמלצה הבאה"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="ct-steps" id="process" aria-label="איך זה עובד">
+    <h2 class="ct-steps__big ct-split" data-reveal="split" aria-label="How it works">HOW IT<br><span style="color:var(--gray)">WORKS</span></h2>
+    <ol class="ct-steps__list">
+      <li class="ct-step" data-reveal="step" style="--i:0">
+        <span class="ct-step__label" aria-hidden="true">STEP</span>
+        <div class="ct-step__numclip" aria-hidden="true"><div class="ct-step__numwrap" data-px aria-hidden="true"><span class="ct-step__num" data-n="01">01</span></div></div>
+        <div class="ct-step__img" aria-hidden="true"><div class="ct-step__imgin"><img src="images/opt/3cb6d21c0b-960.webp" srcset="images/opt/3cb6d21c0b-480.webp 480w, images/opt/3cb6d21c0b-960.webp 960w, images/opt/3cb6d21c0b-1200.webp 1200w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></div></div>
+        <div class="ct-step__text ct-body">
+          <span class="ct-step__sep" aria-hidden="true"></span>
+          <h3 class="ct-step__title"><span class="ct-vh">שלב 1: </span>הקשבה ואפיון</h3>
+          <p>צוללים לאורח החיים, לצרכים ולחלומות שלכם, ובונים קונספט תכנוני ועיצובי בלעדי ומותאם אישית.</p>
+        </div>
+        <span class="ct-step__line" aria-hidden="true"></span>
+      </li>
+      <li class="ct-step" data-reveal="step" style="--i:1">
+        <span class="ct-step__label" aria-hidden="true">STEP</span>
+        <div class="ct-step__numclip" aria-hidden="true"><div class="ct-step__numwrap" data-px aria-hidden="true"><span class="ct-step__num ct-step__num--gray" data-n="02">02</span></div></div>
+        <div class="ct-step__img" aria-hidden="true"><div class="ct-step__imgin"><img src="images/opt/57517176e0-960.webp" srcset="images/opt/57517176e0-480.webp 480w, images/opt/57517176e0-960.webp 960w, images/opt/57517176e0-1300.webp 1300w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></div></div>
+        <div class="ct-step__text ct-body">
+          <span class="ct-step__sep" aria-hidden="true"></span>
+          <h3 class="ct-step__title"><span class="ct-vh">שלב 2: </span>תכנון עומק</h3>
+          <p>מפצחים את התכנון, ומגיעים לתוכנית פרקטית המותאמת במדויק לאורח החיים שלכם.</p>
+        </div>
+        <span class="ct-step__line" aria-hidden="true"></span>
+      </li>
+      <li class="ct-step" data-reveal="step" style="--i:2">
+        <span class="ct-step__label" aria-hidden="true">STEP</span>
+        <div class="ct-step__numclip" aria-hidden="true"><div class="ct-step__numwrap" data-px aria-hidden="true"><span class="ct-step__num" data-n="03">03</span></div></div>
+        <div class="ct-step__img" aria-hidden="true"><div class="ct-step__imgin"><img src="images/opt/caabf14db1-960.webp" srcset="images/opt/caabf14db1-480.webp 480w, images/opt/caabf14db1-960.webp 960w, images/opt/caabf14db1-1440.webp 1440w, images/opt/caabf14db1-1920.webp 1920w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></div></div>
+        <div class="ct-step__text ct-body">
+          <span class="ct-step__sep" aria-hidden="true"></span>
+          <h3 class="ct-step__title"><span class="ct-vh">שלב 3: </span>תוכניות ביצוע והדמיות מוחשיות</h3>
+          <p>מייצרים תוכניות עבודה קפדניות ומדויקות, הכוללות מערכות חשמל, מיזוג, אינסטלציה ועוד, לצד הדמיות ריאליסטיות שמראות לכם בדיוק איך הבית יראה בלי לקחת ריזיקות.</p>
+        </div>
+        <span class="ct-step__line" aria-hidden="true"></span>
+      </li>
+      <li class="ct-step" data-reveal="step" style="--i:3">
+        <span class="ct-step__label" aria-hidden="true">STEP</span>
+        <div class="ct-step__numclip" aria-hidden="true"><div class="ct-step__numwrap" data-px aria-hidden="true"><span class="ct-step__num ct-step__num--gray" data-n="04">04</span></div></div>
+        <div class="ct-step__img" aria-hidden="true"><div class="ct-step__imgin"><img src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></div></div>
+        <div class="ct-step__text ct-body">
+          <span class="ct-step__sep" aria-hidden="true"></span>
+          <h3 class="ct-step__title"><span class="ct-vh">שלב 4: </span>בחירת חומרים וסטיילינג</h3>
+          <p>מבקרים את השטח ובוחרים ביחד קרמיקות, חיפויים, טקסטורות, התאורה והגימורים הקטנים שעושים את כל ההבדל.</p>
+        </div>
+        <span class="ct-step__line" aria-hidden="true"></span>
+      </li>
+      <li class="ct-step" data-reveal="step" style="--i:4">
+        <span class="ct-step__label" aria-hidden="true">STEP</span>
+        <div class="ct-step__numclip" aria-hidden="true"><div class="ct-step__numwrap" data-px aria-hidden="true"><span class="ct-step__num" data-n="05">05</span></div></div>
+        <div class="ct-step__img" aria-hidden="true"><div class="ct-step__imgin"><img src="images/opt/e60fc6947b-960.webp" srcset="images/opt/e60fc6947b-480.webp 480w, images/opt/e60fc6947b-960.webp 960w, images/opt/e60fc6947b-1440.webp 1440w, images/opt/e60fc6947b-1916.webp 1916w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></div></div>
+        <div class="ct-step__text ct-body">
+          <span class="ct-step__sep" aria-hidden="true"></span>
+          <h3 class="ct-step__title"><span class="ct-vh">שלב 5: </span>נוכחות בשטח ופיקוח<br>בהתאמה מלאה לתוכניות</h3>
+          <p>בודקים כל שקע וכל מזגן באחריות, כדי למנוע את הבעיות עוד לפני שהן נוצרו.</p>
+        </div>
+        <span class="ct-step__line" aria-hidden="true"></span>
+      </li>
+    </ol>
+    <div class="ct-ctas" data-reveal="fade">
+      <a class="ct-btn" href="projects.html?type=private" data-magnetic><span class="ct-btn__label">לפרויקטים פרטיים</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="ct-btn" href="projects.html?type=business" data-magnetic><span class="ct-btn__label">לפרויקטים עסקיים</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ===== TALER IN NUMBERS ===== -->
+  <section class="ct-nums" aria-label="טאלר במספרים">
+    <h2 class="ct-nums__big ct-split" data-reveal="split" aria-label="Taler in numbers">TALER<br><span style="color:var(--gray)">IN NUMBERS</span></h2>
+    <div class="ct-nums__grid">
+      <div class="ct-stat" data-reveal="stat" style="--i:0">
+        <span class="ct-stat__line" aria-hidden="true"></span>
+        <p class="ct-stat__num" aria-label="+10"><span class="ct-stat__pre" aria-hidden="true">+</span><span class="ct-stat__val" data-count="10" aria-hidden="true">10</span><span class="ct-stat__suf" aria-hidden="true"></span></p>
+        <span class="ct-stat__sep" aria-hidden="true"></span>
+        <p class="ct-stat__label ct-body">שנות ניסיון<br>והובלת פרויקטים</p>
+      </div>
+      <div class="ct-stat" data-reveal="stat" style="--i:1">
+        <span class="ct-stat__line" aria-hidden="true"></span>
+        <p class="ct-stat__num ct-stat__num--gray" aria-label="100%"><span class="ct-stat__pre" aria-hidden="true"></span><span class="ct-stat__val" data-count="100" aria-hidden="true">100</span><span class="ct-stat__suf" aria-hidden="true">%</span></p>
+        <span class="ct-stat__sep" aria-hidden="true"></span>
+        <p class="ct-stat__label ct-body">דיוק בתוכניות<br>ובחומרי הבנייה</p>
+      </div>
+      <div class="ct-stat" data-reveal="stat" style="--i:2">
+        <span class="ct-stat__line" aria-hidden="true"></span>
+        <p class="ct-stat__num" aria-label="0"><span class="ct-stat__pre" aria-hidden="true"></span><span class="ct-stat__val" data-count="0" aria-hidden="true">0</span><span class="ct-stat__suf" aria-hidden="true"></span></p>
+        <span class="ct-stat__sep" aria-hidden="true"></span>
+        <p class="ct-stat__label ct-body">פשרות על איכות,<br>יושר ושקט נפשי</p>
+      </div>
+      <div class="ct-stat" data-reveal="stat" style="--i:3">
+        <span class="ct-stat__line" aria-hidden="true"></span>
+        <p class="ct-stat__num ct-stat__num--gray" aria-label="200"><span class="ct-stat__pre" aria-hidden="true"></span><span class="ct-stat__val" data-count="200" aria-hidden="true">200</span><span class="ct-stat__suf" aria-hidden="true"></span></p>
+        <span class="ct-stat__sep" aria-hidden="true"></span>
+        <p class="ct-stat__label ct-body">פרויקטים<br>עם אמירה</p>
+      </div>
+      <div class="ct-stat" data-reveal="stat" style="--i:4">
+        <span class="ct-stat__line" aria-hidden="true"></span>
+        <p class="ct-stat__num" aria-label="+100"><span class="ct-stat__pre" aria-hidden="true">+</span><span class="ct-stat__val" data-count="100" aria-hidden="true">100</span><span class="ct-stat__suf" aria-hidden="true"></span></p>
+        <span class="ct-stat__sep" aria-hidden="true"></span>
+        <p class="ct-stat__label ct-body">לקוחות מרוצים<br>וממליצים</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MANIFESTO ===== -->
+  <section class="ct-man" aria-label="הסטנדרט של טאלר">
+    <p class="ct-man__eyebrow" data-reveal="kicker">THE TALER STANDARD</p>
+    <p class="ct-man__text" data-words>כש<span class="ct-key">אדריכלות מתקדמת</span>, <span class="ct-key">ניסיון של עשור</span> ו<span class="ct-key">חוש אסתטי נדיר</span> נפגשים בשטח מתקבלת תוצאה בסטנדרט העליון: <span class="ct-man__result">עיצוב עוצר נשימה, תכנון חכם ורמת ביצוע מושלמת.</span></p>
+    <img class="ct-man__sign" src="images/signature-chaya.png" alt="חתימה: חיה טאלר" width="526" height="176" loading="lazy">
+  </section>
+
+  <!-- ===== CLIENTS EXPERIENCE ===== -->
+  <section class="ct-xp" aria-label="חוויית הלקוחות">
+    <h2 class="ct-xp__big ct-split" data-reveal="split" aria-label="Clients experience">CLIENTS<br><span style="color:var(--gray)">EXPERIENCE</span></h2>
+    <div class="ct-mq" aria-hidden="true"><div class="ct-mq__track"><div class="ct-mq__set"><span class="ct-mq__item">לקחה אחריות</span><span class="ct-mq__dot"></span><span class="ct-mq__item ct-mq__item--fill">תכננת בגאונות כל פרט</span><span class="ct-mq__dot"></span><span class="ct-mq__item">ניצול מקסימלי של השטח</span><span class="ct-mq__dot"></span><span class="ct-mq__item ct-mq__item--fill">ביצוע מושלם עד הפרט הכי קטן</span><span class="ct-mq__dot"></span><span class="ct-mq__item">פתרונות יצירתיים ומחוץ לקופסה</span><span class="ct-mq__dot"></span><span class="ct-mq__item ct-mq__item--fill">הקדשת מחשבה לכל פרט</span><span class="ct-mq__dot"></span><span class="ct-mq__item">ציפינו ל100% וקיבלנו 1000%</span><span class="ct-mq__dot"></span></div><div class="ct-mq__set"><span class="ct-mq__item">לקחה אחריות</span><span class="ct-mq__dot"></span><span class="ct-mq__item ct-mq__item--fill">תכננת בגאונות כל פרט</span><span class="ct-mq__dot"></span><span class="ct-mq__item">ניצול מקסימלי של השטח</span><span class="ct-mq__dot"></span><span class="ct-mq__item ct-mq__item--fill">ביצוע מושלם עד הפרט הכי קטן</span><span class="ct-mq__dot"></span><span class="ct-mq__item">פתרונות יצירתיים ומחוץ לקופסה</span><span class="ct-mq__dot"></span><span class="ct-mq__item ct-mq__item--fill">הקדשת מחשבה לכל פרט</span><span class="ct-mq__dot"></span><span class="ct-mq__item">ציפינו ל100% וקיבלנו 1000%</span><span class="ct-mq__dot"></span></div></div></div>
+    <div class="ct-xp__pane" data-reveal="fade">
+      <ol class="ct-xp__list">
+        <li class="ct-xp__row is-active" data-i="0">
+          <button class="ct-xp__btn" type="button" aria-controls="ct-xp-panel"><span class="ct-xp__no">01</span><span class="ct-xp__name">משפחת שורין</span><span class="ct-xp__bar" aria-hidden="true"></span></button>
+          <blockquote class="ct-xp__q ct-body"><p>חיה <span class="ct-key">לקחה אחריות</span>, המליצה ובררה עבורנו בכל נקודה מאתגרת שעלתה בתהליך, והובילה להצלחה ושביעות רצוננו.</p></blockquote>
+        </li>
+        <li class="ct-xp__row" data-i="1">
+          <button class="ct-xp__btn" type="button" aria-controls="ct-xp-panel"><span class="ct-xp__no">02</span><span class="ct-xp__name">משפחת בורק</span><span class="ct-xp__bar" aria-hidden="true"></span></button>
+          <blockquote class="ct-xp__q ct-body"><p>מצאת פתרונות יצירתיים ומחוץ לקופסה ו<span class="ct-key">תכננת בגאונות כל פרט</span> בדירה שהוכפלה כמעט פי שתיים.</p></blockquote>
+        </li>
+        <li class="ct-xp__row" data-i="2">
+          <button class="ct-xp__btn" type="button" aria-controls="ct-xp-panel"><span class="ct-xp__no">03</span><span class="ct-xp__name">משפחת הנדלר</span><span class="ct-xp__bar" aria-hidden="true"></span></button>
+          <blockquote class="ct-xp__q ct-body"><p>ראינו בית עם שטח לא גדול מידי, ויחד עם זאת הצלחת לעצב אותו <span class="ct-key">בצורה מרווחת ונעימה</span>, עם ניצול מקסימלי של הדירה.</p></blockquote>
+        </li>
+        <li class="ct-xp__row" data-i="3">
+          <button class="ct-xp__btn" type="button" aria-controls="ct-xp-panel"><span class="ct-xp__no">04</span><span class="ct-xp__name">משפחת קצנלבוגן</span><span class="ct-xp__bar" aria-hidden="true"></span></button>
+          <blockquote class="ct-xp__q ct-body"><p>מה שיצא הוא ניצול מקסימלי של השטח תוך <span class="ct-key">שימת לב לפרטים הקטנים ביותר</span> שאפילו לא חשבנו עליהם.</p></blockquote>
+        </li>
+        <li class="ct-xp__row" data-i="4">
+          <button class="ct-xp__btn" type="button" aria-controls="ct-xp-panel"><span class="ct-xp__no">05</span><span class="ct-xp__name">בת שבע בורנשטיין</span><span class="ct-xp__bar" aria-hidden="true"></span></button>
+          <blockquote class="ct-xp__q ct-body"><p>שנים עבדתי בתחום. עיצבתי, תכננתי, בחרתי חומרים, פיקחתי… המשרד שלי הוא <span class="ct-key">סיפור של הצלחה</span> שלך, גם בביצוע מושלם שדאגת לו עד הפרט הכי קטן.</p></blockquote>
+        </li>
+        <li class="ct-xp__row" data-i="5">
+          <button class="ct-xp__btn" type="button" aria-controls="ct-xp-panel"><span class="ct-xp__no">06</span><span class="ct-xp__name">חדוה</span><span class="ct-xp__bar" aria-hidden="true"></span></button>
+          <blockquote class="ct-xp__q ct-body"><p>כולם מתפעלים מאיך שניצלת כל פינה בצורה מקסימלית… ממש רואים <span class="ct-key">שהקדשת מחשבה לכל פרט</span>.</p></blockquote>
+        </li>
+      </ol>
+      <div class="ct-xp__panel" id="ct-xp-panel" aria-live="polite">
+        <div class="ct-xp__bgs" aria-hidden="true"><img class="ct-xp__bg is-active" src="images/opt/e60fc6947b-960.webp" srcset="images/opt/e60fc6947b-480.webp 480w, images/opt/e60fc6947b-960.webp 960w, images/opt/e60fc6947b-1440.webp 1440w, images/opt/e60fc6947b-1916.webp 1916w" sizes="(max-width:1099px) 70vw, 55vw" alt="" loading="lazy" style="object-position:50% 50%"><img class="ct-xp__bg" src="images/opt/57517176e0-960.webp" srcset="images/opt/57517176e0-480.webp 480w, images/opt/57517176e0-960.webp 960w, images/opt/57517176e0-1300.webp 1300w" sizes="(max-width:1099px) 70vw, 55vw" alt="" loading="lazy" style="object-position:60% 50%"><img class="ct-xp__bg" src="images/opt/3cb6d21c0b-960.webp" srcset="images/opt/3cb6d21c0b-480.webp 480w, images/opt/3cb6d21c0b-960.webp 960w, images/opt/3cb6d21c0b-1200.webp 1200w" sizes="(max-width:1099px) 70vw, 55vw" alt="" loading="lazy" style="object-position:50% 50%"><img class="ct-xp__bg" src="images/opt/32a728d9bb-960.webp" srcset="images/opt/32a728d9bb-480.webp 480w, images/opt/32a728d9bb-960.webp 960w, images/opt/32a728d9bb-1400.webp 1400w" sizes="(max-width:1099px) 70vw, 55vw" alt="" loading="lazy" style="object-position:50% 45%"><img class="ct-xp__bg" src="images/opt/caabf14db1-960.webp" srcset="images/opt/caabf14db1-480.webp 480w, images/opt/caabf14db1-960.webp 960w, images/opt/caabf14db1-1440.webp 1440w, images/opt/caabf14db1-1920.webp 1920w" sizes="(max-width:1099px) 70vw, 55vw" alt="" loading="lazy" style="object-position:35% 50%"><img class="ct-xp__bg" src="images/opt/a86372213f-960.webp" srcset="images/opt/a86372213f-480.webp 480w, images/opt/a86372213f-960.webp 960w, images/opt/a86372213f-1440.webp 1440w, images/opt/a86372213f-1920.webp 1920w" sizes="(max-width:1099px) 70vw, 55vw" alt="" loading="lazy" style="object-position:70% 50%"></div>
+        <div class="ct-hero__glass ct-cta__glass" aria-hidden="true"></div>
+        <svg class="ct-frame-line" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+        <div class="ct-xp__content">
+          <span class="ct-xp__label" aria-hidden="true">CLIENT <span class="ct-xp__cnum">01</span> / 06</span>
+          <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote class="ct-xp__quote"><p>חיה <span class="ct-key">לקחה אחריות</span>, המליצה ובררה עבורנו בכל נקודה מאתגרת שעלתה בתהליך, והובילה להצלחה ושביעות רצוננו.</p></blockquote>
+          <span class="ct-tm-card__sep" aria-hidden="true"></span>
+          <p class="ct-xp__who">משפחת שורין</p>
+        </div>
+      </div>
+    </div>
+    <div class="ct-xp__more"><a class="ct-btn" href="testimonials.html" data-magnetic><span class="ct-btn__label">לכל ההמלצות</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+  </section>
+
+  <!-- ===== BLOG ===== -->
+  <section class="ct-blog" id="blog" aria-label="מהבלוג">
+    <div class="ct-tm__head ct-projs__head">
+      <h2 class="ct-tm__big ct-split" data-reveal="split" aria-label="The journal">THE<br><span style="color:var(--gray)">JOURNAL</span></h2>
+      <p class="ct-tm__kicker" data-reveal="kicker">ידע ששווה <span class="ct-blog__gold">זהב</span></p>
+    </div>
+    <ol class="ct-blog__list" data-reveal="fade">
+        <li class="ct-post">
+          <a class="ct-post__link" href="post-1621.html">
+            <span class="ct-post__no">01</span>
+            <span class="ct-post__thumbwrap"><img src="images/opt/a231219175-564.webp" srcset="images/opt/a231219175-480.webp 480w, images/opt/a231219175-564.webp 564w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" class="ct-post__thumb"></span>
+            <span class="ct-post__title">עוד קצת על תאורת אוירה</span>
+            <span class="ct-post__cat">אדריכלות ועיצוב פנים<span class="ct-post__date">25.7.2024</span></span>
+            <span class="ct-post__go"><span class="ct-vh">למאמר המלא</span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          </a>
+        </li>
+        <li class="ct-post">
+          <a class="ct-post__link" href="post-1616.html">
+            <span class="ct-post__no">02</span>
+            <span class="ct-post__thumbwrap"><img src="images/opt/2f741f7615-563.webp" srcset="images/opt/2f741f7615-480.webp 480w, images/opt/2f741f7615-563.webp 563w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" class="ct-post__thumb"></span>
+            <span class="ct-post__title">תדליקו אורות!</span>
+            <span class="ct-post__cat">אדריכלות ועיצוב פנים<span class="ct-post__date">25.7.2024</span></span>
+            <span class="ct-post__go"><span class="ct-vh">למאמר המלא</span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          </a>
+        </li>
+        <li class="ct-post">
+          <a class="ct-post__link" href="post-1613.html">
+            <span class="ct-post__no">03</span>
+            <span class="ct-post__thumbwrap"><img src="images/opt/c4f876005d-960.webp" srcset="images/opt/c4f876005d-480.webp 480w, images/opt/c4f876005d-960.webp 960w, images/opt/c4f876005d-1440.webp 1440w" sizes="(max-width:1099px) 32vw, 15vw" alt="" loading="lazy" decoding="async" class="ct-post__thumb"></span>
+            <span class="ct-post__title">10 נקודות קריטיות בתכנון שקעים ומתגים לדירה (ועוד רעיון שלא חשבתם עליו)</span>
+            <span class="ct-post__cat">אדריכלות ועיצוב פנים<span class="ct-post__date">25.7.2024</span></span>
+            <span class="ct-post__go"><span class="ct-vh">למאמר המלא</span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          </a>
+        </li>
+    </ol>
+    <div class="ct-xp__more ct-projs__more"><a class="ct-btn" href="blog.html" data-magnetic><span class="ct-btn__label">לכל המאמרים</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+  </section>
+
+  <!-- ===== CTA 2 ===== -->
+  <section class="ct-cta2" aria-label="בואו נתחיל">
+    <div class="ct-cta2__block" data-reveal="tm">
+      <img class="ct-tm__bg ct-cta2__bg" src="images/opt/caabf14db1-960.webp" srcset="images/opt/caabf14db1-480.webp 480w, images/opt/caabf14db1-960.webp 960w, images/opt/caabf14db1-1440.webp 1440w, images/opt/caabf14db1-1920.webp 1920w" sizes="(max-width:1099px) 130vw, 100vw" alt="" aria-hidden="true" loading="lazy">
+      <div class="ct-cta2__shade" aria-hidden="true"></div>
+      <svg class="ct-frame-line ct-cta2__frame" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+      <div class="ct-cta2__inner" data-reveal="fade">
+        <p class="ct-cta2__eyebrow" aria-hidden="true">YOUR HOME, BREATHTAKING</p>
+        <h2 class="ct-cta2__title">הבית שלכם ראוי<br>לגימור <span>הטוב ביותר.</span></h2>
+        <p class="ct-body ct-cta2__sub">מחומרי הגלם האיכותיים ביותר ועד לטפט האחרון. בואו נתחיל בפגישת היכרות.</p>
+        <div class="ct-cta2__btns">
+          <a class="ct-btn ct-btn--light" href="questionnaire.html" data-magnetic><span class="ct-btn__label">לחצו כאן לשאלון התאמה</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+      </div>
+      <a class="ct-badge" href="#contact" aria-label="ליצירת קשר" data-magnetic>
+        <svg class="ct-badge__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ct-circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#ct-circ" textLength="486" lengthAdjust="spacing">LET'S TALK • CHAYA TALER • </textPath></text></svg>
+        <svg class="ct-badge__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    </div>
+  </section>
+
+    <footer class="ct-foot" data-reveal="fade">
+    <div class="ct-foot__top">
+      <div class="ct-foot__brand">
+        <a class="ct-foot__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לדף הבית"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154" loading="lazy"></a>
+        <p class="ct-foot__about">תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח<br>מהסקיצה הראשונה ועד הבית המושלם.</p>
+      </div>
+      <nav class="ct-foot__col" aria-label="ניווט באתר">
+        <p class="ct-foot__h">ניווט</p>
+        <a href="index.html">דף הבית</a><a href="about.html">אודות</a><a href="projects.html">פרויקטים</a><a href="testimonials.html">לקוחות מספרים</a><a href="blog.html">בלוג</a><a href="series.html">סדרת סרטונים</a><a href="program.html">פרוגרמה למעצבות</a><a href="contact.html">יצירת קשר</a>
+      </nav>
+      <nav class="ct-foot__col ct-foot__col--pics" aria-label="פרויקטים אחרונים">
+        <p class="ct-foot__h">פרויקטים אחרונים</p>
+        <div class="ct-foot__pics"><a class="ct-foot__pic" href="project-1984.html" title="שלושה עמודים וקורה, ואף אחד לא רואה אותם"><img src="images/opt/3c1ed355ba-960.webp" srcset="images/opt/3c1ed355ba-480.webp 480w, images/opt/3c1ed355ba-960.webp 960w, images/opt/3c1ed355ba-1440.webp 1440w, images/opt/3c1ed355ba-1706.webp 1706w" sizes="(max-width:1099px) 30vw, 6vw" alt="שלושה עמודים וקורה, ואף אחד לא רואה אותם" loading="lazy" decoding="async"></a><a class="ct-foot__pic" href="project-1938.html" title="בית מודרני וחמים בהר נוף"><img src="images/opt/ff8c1dd02c-960.webp" srcset="images/opt/ff8c1dd02c-480.webp 480w, images/opt/ff8c1dd02c-960.webp 960w, images/opt/ff8c1dd02c-1440.webp 1440w, images/opt/ff8c1dd02c-1706.webp 1706w" sizes="(max-width:1099px) 30vw, 6vw" alt="בית מודרני וחמים בהר נוף" loading="lazy" decoding="async"></a><a class="ct-foot__pic" href="project-1914.html" title="עיצוב לא שגרתי לנופש בלב ירושלים"><img src="images/opt/c7b613e723-960.webp" srcset="images/opt/c7b613e723-480.webp 480w, images/opt/c7b613e723-960.webp 960w, images/opt/c7b613e723-1440.webp 1440w, images/opt/c7b613e723-1920.webp 1920w" sizes="(max-width:1099px) 30vw, 6vw" alt="עיצוב לא שגרתי לנופש בלב ירושלים" loading="lazy" decoding="async"></a><a class="ct-foot__pic" href="project-1889.html" title="כשאדריכלית מנוסה פונה לקולגה שתעצב לה את המשרד"><img src="images/opt/e7b4ff3176-1024.webp" srcset="images/opt/e7b4ff3176-480.webp 480w, images/opt/e7b4ff3176-1024.webp 1024w" sizes="(max-width:1099px) 30vw, 6vw" alt="כשאדריכלית מנוסה פונה לקולגה שתעצב לה את המשרד" loading="lazy" decoding="async"></a><a class="ct-foot__pic" href="project-1664.html" title="עיצוב על זמני"><img src="images/opt/c11782c2f8-960.webp" srcset="images/opt/c11782c2f8-480.webp 480w, images/opt/c11782c2f8-960.webp 960w, images/opt/c11782c2f8-1440.webp 1440w, images/opt/c11782c2f8-1920.webp 1920w" sizes="(max-width:1099px) 30vw, 6vw" alt="עיצוב על זמני" loading="lazy" decoding="async"></a><a class="ct-foot__pic" href="project-1575.html" title="למה? תמ&quot;א!"><img src="images/opt/e05a2a87e7-960.webp" srcset="images/opt/e05a2a87e7-480.webp 480w, images/opt/e05a2a87e7-960.webp 960w, images/opt/e05a2a87e7-1440.webp 1440w" sizes="(max-width:1099px) 30vw, 6vw" alt="למה? תמ&quot;א!" loading="lazy" decoding="async"></a></div>
+      </nav>
+      <div class="ct-foot__col">
+        <p class="ct-foot__h">יצירת קשר</p>
+        <a href="tel:+972527632772" class="ct-foot__ph">052-763-2772</a>
+        <a href="mailto:chaya2772@gmail.com">chaya2772@gmail.com</a>
+        <a href="https://wa.me/972527632772" target="_blank" rel="noopener">וואטסאפ</a>
+      </div>
+    </div>
+    <div class="ct-foot__bar">
+      <p>© 2026 חיה טאלר — אדריכלות ועיצוב פנים. כל הזכויות שמורות.</p>
+      <p class="ct-foot__links"><a href="privacy.html">הצהרת פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></p>
+      <p class="ct-foot__credit">Made by Studio Saban</p>
+      <button class="ct-foot__up" type="button" aria-label="חזרה לראש העמוד"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 40V2M1 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+  </footer>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/nav.js?v=mxq4av37"></script>
+<script src="assets/site.js?v=mxq4av37"></script>
+<script src="assets/hero-words.js?v=6b23d77f"></script>
+<script src="assets/glass-panel.js?v=6b23ce55"></script>
+<script src="assets/glass-bubble.js?v=6b23ce55"></script>
+</body>
+</html>
