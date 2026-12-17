@@ -1,4 +1,4 @@
-# עמוד ניסיון רביעי: hero-words.html. רקע ירוק חלק, "בבית עוצר נשימה" בענק (70% מרוחב המסך) ובועת זכוכית שפועלת כל הזמן.
+# עמוד ניסיון רביעי: hero-words.html. רקע לבן, "בבית עוצר נשימה" בענק (70% מרוחב המסך) ובועת זכוכית שפועלת כל הזמן.
 # נבנה מתוך hero-taler.html. הרצה: python build/hero-taler.py ואז python build/hero-words.py
 import re, json, time
 h = open('hero-taler.html', encoding='utf-8').read(); t = json.load(open('build/hero-taler-text.json')); v = format(int(time.time()), 'x')
@@ -7,9 +7,8 @@ css = '''<style>
 .ct-head{--on-photo:#3e3e3e}
 html body .ct-head:not(.is-solid):not(.is-open) .ct-head__logo img{filter:none}
 html body .ct-head:not(.is-solid) .ct-head__nav a[aria-current="page"],html body .ct-head:not(.is-solid) .ct-head__nav a:hover{text-decoration-color:#b8913f}
-/* רקע בגוון בהיר של ירוק המותג, טקסטים באפור כהה, ו"להתפנק" בירוק המותג. (?bg=white: אותו דבר על לבן) */
-.th{background:#cdd9d4;color:#3e3e3e;--fs:min(9.11cqw,25cqh)}
-.th.is-white{background:#fff}
+/* רקע לבן, טקסטים באפור כהה, ו"להתפנק" בירוק המותג */
+.th{background:#fff;color:#3e3e3e;--fs:min(9.11cqw,25cqh)}
 .th::after{display:none}
 /* שלושת הכיתובים כקבוצה אחת, במרכז גובה המסך */
 .th .th__in{inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
@@ -32,7 +31,6 @@ html body .ct-page .th .th__p{display:block;width:max-content;max-width:88cqw;ma
 </style>
 </head>'''
 sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photo="images/hero/taler/house.webp?v={v}" data-photo-m="images/hero/taler/house-m.webp?v={v}">
-    <script>if(/bg=white/.test(location.search))document.querySelector('.th').classList.add('is-white')</script>
     <canvas aria-hidden="true"></canvas>
     <div class="th__in">
       {t['kicker']}
