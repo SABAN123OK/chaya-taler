@@ -7,7 +7,7 @@ css = '''<meta name="robots" content="noindex">
 .ct-loader{display:none!important}
 .th{position:relative;margin-top:var(--head-h);margin-inline:calc(50% - (100vw - var(--sbw,0px))/2);height:calc(100svh - var(--head-h));overflow:hidden;background:#fff;container-type:size;touch-action:pan-y;isolation:isolate}
 .th__in{--s:min(calc(100cqw/2188),calc(100cqh/1060));position:absolute;left:50%;top:50%;width:calc(2188*var(--s));height:calc(1263*var(--s));transform:translate(-50%,-50.5%)}
-.th__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.1}
+.th__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25}
 .th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .th.is-gl canvas{opacity:1}
 .th svg,.th__word,.th__title{position:absolute;display:block;pointer-events:none}

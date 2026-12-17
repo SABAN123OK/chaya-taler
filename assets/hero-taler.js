@@ -9,7 +9,7 @@ var PULL=.42, PUFF=-.1, GLUE='.9';   // כמה האותיות נמשכות עם 
 var N=12, touch=!matchMedia('(hover:hover) and (pointer:fine)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FS=`#version 300 es
 precision highp float;
-const float PAD=160.,STEP=6.;
+const float PAD=160.,STEP=6., BACK=.25;   // BACK = כמה רואים את התמונה ברקע (בפיגמה 10%)
 uniform sampler2D photo,next,map,warp,field; uniform vec2 res,wpos,szA,szB; uniform float u,time,R,tr; uniform vec3 pt[${N}];
 out vec4 o;
 /* p = פיקסלים של המסך, ראשית למעלה משמאל */
@@ -29,9 +29,9 @@ vec2 bend(vec2 p){ vec2 g=vec2(textureSize(warp,0)), q=p/res*g-.5, f=fract(q); q
   vec2 f2=f*f,f3=f2*f, w0=(1.-f)*(1.-f)*(1.-f)/6., w1=(4.-6.*f2+3.*f3)/6., w3=f3/6., w2=1.-w0-w1-w3, a=w0+w1, b=w2+w3;
   vec2 u0=(q-.5+w1/a)/g, u1=(q+1.5+w3/b)/g;
   return mix(mix(texture(warp,u1).xy,texture(warp,vec2(u0.x,u1.y)).xy,a.x),mix(texture(warp,vec2(u1.x,u0.y)).xy,texture(warp,u0).xy,a.x),a.y); }
-/* האותיות לבדן, רחוק מהבועה: בדיוק לפי פיגמה. תמונה ב-10%, ובתוך האותיות תמונה מלאה מאחורי זכוכית */
+/* האותיות לבדן, רחוק מהבועה: בדיוק לפי פיגמה. תמונה חיוורת (BACK), ובתוך האותיות תמונה מלאה מאחורי זכוכית */
 vec3 scene(vec2 p,vec2 w,vec3 l){
-  vec3 bg=mix(vec3(1),pic(p,0.),.1); float a=smoothstep(-.5,.5,l.z*u); p-=w;
+  vec3 bg=mix(vec3(1),pic(p,0.),BACK); float a=smoothstep(-.5,.5,l.z*u); p-=w;
   if(a>0.){ vec2 d=l.xy*u; float r=2.4*u;
     vec3 c=vec3(soft(p+d*1.12,r).r,soft(p+d*1.02,r).g,soft(p+d*.92,r).b);
     c=mix(c,vec3(1),.3);
@@ -61,7 +61,7 @@ void main(){
   if(t<=0.) c=scene(p,w,l);
   else {
     float d=mix(dl,db,t)+K*t*(1.-t);
-    vec3 base=mix(vec3(1),pic(p,0.),.1);
+    vec3 base=mix(vec3(1),pic(p,0.),BACK);
     if(d<-30.*u-2.) c=base;
     else {
       vec2 e=vec2(1.5,0), E=vec2(5.*u,0);
