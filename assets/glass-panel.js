@@ -67,7 +67,7 @@ function start(){
   function size(){
     var r=sec.getBoundingClientRect(), wide=innerWidth>=1100; W=r.width; H=r.height; dpr=Math.min(devicePixelRatio||1,touch?2:1.5);
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height);
-    u=wide?W/1630:.62; R=Math.max(40,Math.min(W*.058,H*.2,110)); var g=14*u, b=rel(box,r); G=[b[0]+g,b[1]+g,b[2]-(wide?0:g),b[3]-g];
+    u=wide?W/1630:.62; R=Math.max(40,Math.min(W*.058,H*.2,110)); var g=90*u, b=rel(box,r), left=b[0]<W*.1; G=[b[0]-(left?g:0),b[1]-g,b[2]+(left?0:g),b[3]+g];   // הלוח גולש מעבר לגבולות, כך שהזכוכית מכסה עד הקצה ורק הקצה הפנימי נראה
     var s=Math.max(W/i.width,H/i.height)*dpr, f=getComputedStyle(im).objectPosition.split(' ').map(parseFloat), q=rel(txt,r), cs=getComputedStyle(txt);
     gl.uniform2f(U.res,cv.width,cv.height); gl.uniform2f(U.sz,i.width*s,i.height*s); gl.uniform2f(U.foc,f[0]/100,f[1]/100);
     gl.uniform4f(U.tx,q[0]*dpr,(q[1]+parseFloat(cs.paddingTop))*dpr,q[2]*dpr,(q[3]-parseFloat(cs.paddingBottom))*dpr);
