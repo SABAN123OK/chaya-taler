@@ -21,18 +21,20 @@ html body .ct-head:not(.is-solid) .ct-head__nav a[aria-current="page"],html body
 .th .th__word{left:calc(50cqw - var(--ww)/2);top:calc(var(--line) - 416*var(--s));width:var(--ww);height:calc(479*var(--s));background:none;-webkit-mask:none;mask:none;filter:none}
 .th .th__in > svg{left:50%;transform:translateX(-50%)}
 .th .th__kicker{top:calc(var(--line) - 670*var(--s));width:calc(845*var(--s))}
-.th .th__title{top:calc(var(--line) - 583*var(--s));width:calc(853*var(--s))}
-.th .th__in svg.th__kicker path{fill:#252923}.th .th__in svg.th__title path{fill:#535353}
-.th .th__lead{top:calc(var(--line) + (100cqh - var(--line))*.51 - 40*var(--s));width:calc(656*var(--s))}
+.th .th__title{left:50%;top:calc(var(--line) - 549*var(--s));transform:translate(-50%,-50%);font:400 calc(110*var(--s))/1 Axioma,sans-serif;font-synthesis:none;color:#535353}
+.th .th__in svg.th__kicker path{fill:#252923}
+/* הטקסט הרץ: אותו פונט וגודל כמו בשאר האתר (--fs-4) */
+html body .ct-page .th .th__p{display:block;position:absolute;left:50%;top:calc(var(--line) + (100cqh - var(--line))*.51);transform:translate(-50%,-50%);width:max-content;max-width:88cqw;margin:0;font:400 var(--fs-4)/1.35 var(--font);text-align:center;color:#fff;pointer-events:none}
 /* הצללה רכה על הרצפה, רק מאחורי הטקסט הלבן */
-.th__shade{position:absolute;left:0;right:0;top:var(--line);bottom:0;background:radial-gradient(ellipse calc(560*var(--s)) 62% at 50% 54%,rgba(38,32,26,.62),rgba(38,32,26,.5) 45%,rgba(38,32,26,.2) 75%,transparent);-webkit-mask:linear-gradient(transparent,#000 36%);mask:linear-gradient(transparent,#000 36%);pointer-events:none}
+.th__shade{position:absolute;left:0;right:0;top:var(--line);bottom:0;background:radial-gradient(ellipse max(calc(560*var(--s)),440px) 62% at 50% 54%,rgba(38,32,26,.62),rgba(38,32,26,.5) 45%,rgba(38,32,26,.2) 75%,transparent);-webkit-mask:linear-gradient(transparent,#000 36%);mask:linear-gradient(transparent,#000 36%);pointer-events:none}
 @media (max-width:1099.98px) and (orientation:portrait){
  .th{--s:calc(95.6cqw/2091.34);--line:max(41cqh,calc(var(--head-h) + 56cqw))}
  .th .th__in > *{position:absolute}
  .th .th__word{margin:0}
  .th .th__kicker{width:78cqw;top:calc(var(--line) - 416*var(--s) - 27cqw)}
- .th .th__title{width:84cqw;margin:0;top:calc(var(--line) - 416*var(--s) - 18cqw)}
- .th .th__p{left:6cqw;top:calc(var(--line) + (100cqh - var(--line))*.52);transform:translateY(-50%);margin:0}
+ .th .th__title{margin:0;font-size:10.9cqw;top:calc(var(--line) - 416*var(--s) - 14.6cqw)}
+ html body .ct-page .th .th__p{top:calc(var(--line) + (100cqh - var(--line))*.52)}
+ .th__p .d{display:none}
  .th__shade{background:linear-gradient(transparent 12%,rgba(38,32,26,.56) 40%,rgba(38,32,26,.56) 66%,rgba(38,32,26,.3))}
 }
 </style>
@@ -43,13 +45,11 @@ sec = f'''<section class="th" id="top" aria-label="פתיחה">
     <div class="th__shade" aria-hidden="true"></div>
     <div class="th__in">
       {t['kicker']}
-      {t['title']}
+      <div class="th__title" aria-hidden="true">בבית עוצר נשימה</div>
       <div class="th__word" aria-hidden="true"></div>
-      {t['lead']}
-      <p class="th__p" aria-hidden="true">הגעתם הביתה מעוד יום עבודה?<br>מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
+      <p class="th__p">הגעתם הביתה מעוד יום עבודה?<br>מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים <br class="d">בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
     </div>
     <h1 class="ct-vh">להתפנק כל יום מחדש בבית עוצר נשימה. TALER</h1>
-    <p class="ct-vh">הגעתם הביתה מעוד יום עבודה? מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
   </section>'''
 h = h.replace('</head>', css, 1)
 h, n = re.subn(r'<section class="th"[\s\S]*?</section>', lambda m: sec, h, count=1); assert n == 1
