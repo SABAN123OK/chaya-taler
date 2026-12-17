@@ -19,11 +19,11 @@ html body .ct-head:not(.is-solid):not(.is-open) .ct-head__logo img{filter:bright
 .th__in{--s:min(calc(100cqw/2188),calc((100cqh - var(--head-h))/1060));position:absolute;left:50%;top:calc(50% + var(--head-h)/2);width:calc(2188*var(--s));height:calc(1263*var(--s));transform:translate(-50%,-50.5%)}
 .th__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.36) contrast(1.15)}
 /* מצב חלק: רקע ירוק כהה, התמונה רק באותיות ובבועה. לחזרה לתמונה ברקע: להסיר data-bg="green" (או לפתוח עם ?bg=photo) */
-.th[data-bg="green"]{background:#4f6a64}.th[data-bg="green"] .th__bg{display:none}.th[data-bg="green"]::after{display:none}
+.th[data-bg="green"]{background:#2f3a37}.th[data-bg="green"] .th__bg{display:none}.th[data-bg="green"]::after{display:none}
 .th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .th.is-gl canvas{opacity:1}
 .th svg,.th__word,.th__title{position:absolute;display:block;pointer-events:none}
-.th__word{left:calc(48*var(--s));top:calc(408*var(--s));width:calc(2091.34*var(--s));height:calc(479*var(--s));background:url(images/hero/taler/stairs.webp) 50% 50%/cover;filter:brightness(1.25);-webkit-mask:url(images/hero/taler/taler.svg) 0 0/100% 100%;mask:url(images/hero/taler/taler.svg) 0 0/100% 100%}
+.th__word{left:calc(48*var(--s));top:calc(408*var(--s));width:calc(2091.34*var(--s));height:calc(479*var(--s));background:url(images/hero/taler/lounge.webp) 50% 50%/cover;-webkit-mask:url(images/hero/taler/taler.svg) 0 0/100% 100%;mask:url(images/hero/taler/taler.svg) 0 0/100% 100%}
 .th.is-gl .th__word{opacity:0;transition:opacity .01s .8s}
 .th__kicker{left:calc(675.2*var(--s));top:calc(203.4*var(--s));width:calc(840*var(--s))}
 .th__title{left:calc(1096*var(--s));top:calc(318*var(--s));transform:translate(-50%,-50%);font:400 calc(103*var(--s))/1 Axioma,sans-serif;white-space:nowrap;color:#fff}
@@ -60,8 +60,8 @@ html body .ct-page:has(:is(.ct-projs .ct-proj__img,.ct-cta2__block):hover) :is(.
 }
 </style>
 </head>'''
-ph = lambda m: ' '.join(f'images/hero/taler/{n}{m}.webp?v={v}' for n in ('stairs', 'salon'))   # סדר התמונות במצגת
-sec = f'''<section class="th" id="top" aria-label="פתיחה" data-bg="green" data-photos="{ph("")}" data-photos-m="{ph("-m")}">
+ph = lambda m: ' '.join(f'images/hero/taler/{n}{m}.webp?v={v}' for n in ('lounge', 'walnut'))   # סדר התמונות במצגת
+sec = f'''<section class="th" id="top" aria-label="פתיחה" data-bg="green" data-focus=".5 .437" data-photos="{ph("")}" data-photos-m="{ph("-m")}">
     <picture><source media="(min-width:800px)" srcset="{ph("").split()[0]}"><img class="th__bg" src="{ph("-m").split()[0]}" alt=""></picture>
     <script>if(/bg=photo/.test(location.search))document.querySelector('.th').removeAttribute('data-bg')</script>
     <canvas aria-hidden="true"></canvas>
