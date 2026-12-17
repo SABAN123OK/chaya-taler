@@ -74,7 +74,9 @@ function tex(unit,i){ gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXT
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,unit===1); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i); gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   var wr=unit===1?gl.CLAMP_TO_EDGE:gl.MIRRORED_REPEAT; gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wr); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wr); }
-function load(src){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ok(i)}; i.onerror=no; i.src=src }) }
+/* רשימת "כתובת@מיקוד" לפי סדר עדיפות. סינון אינטרנט עלול להחזיר במקום תמונה קובץ ריק של 1×2 פיקסלים: מזהים אותו ועוברים לתמונה הבאה */
+function load(list){ list=list.split(' '); return new Promise(function(ok,no){ (function next(){ if(!list.length) return no(); var a=list.shift().split('@'), i=new Image();
+  i.onload=function(){ if(i.naturalWidth<50) return next(); i.focus_=+a[1]; ok(i); }; i.onerror=next; i.src=a[0]; })(); }) }
 var dpr,W,H,R,rect,photo,full,tiles,pts=[],pos={x:0,y:0},grow=0,want=0,seen=true,last=0,run=false,shown=false,off=calm,moved=-1e9,ph=0,intro=hero.classList.contains('is-intro'),t0=0,HOLD=650,SHRINK=1500,pin=hero.closest('.th-pin'),textEl=hero.querySelector('.th__in'),homes=[],goT=0,go=0,still=false;
 for(var i=0;i<N;i++) pts.push({x:0,y:0});
 /* מצייר את הכיתובים בדיוק במקום שבו הם עומדים בעמוד */
@@ -95,12 +97,12 @@ function size(){
   gl.uniform2f(U.res,cv.width,cv.height); gl.uniform3fv(U.bg,getComputedStyle(hero).backgroundColor.match(/\d+/g).slice(0,3).map(function(v){return v/255})); gl.uniform1f(U.R,R*dpr); gl.uniform1f(U.wide,W<800?.8:.2); full=[(cv.width-pw)/2,(cv.height-p2)/2,pw,p2]; layout(); still=false;
   [['small','.th__p'],['kick','.th__kicker']].forEach(function(a){ var b=hero.querySelector(a[1]).getBoundingClientRect(); gl.uniform4f(U[a[0]],(b.left+b.width/2-rect.left)*dpr,(b.top+b.height/2-rect.top)*dpr,b.width/2*dpr,b.height/2*dpr); });
   draw(); kick(); }
-/* הסידור הסופי: במחשב המטבח במרכז ושני בתים מכל צד; בטלפון המטבח באמצע, שניים מעליו ושניים מתחתיו. [x,y,רוחב,גובה] בחלקים מהמסך, ואחריהם נקודת המיקוד בתמונה */
+/* הסידור הסופי: במחשב המטבח במרכז ושני בתים מכל צד; בטלפון המטבח באמצע, שניים מעליו ושניים מתחתיו. [x,y,רוחב,גובה] בחלקים מהמסך */
 function layout(){
-  var t=W>H?[[.28,0,.44,1,.36],[0,0,.28,.54,.5],[0,.54,.28,.46,.5],[.72,0,.28,.46,.5],[.72,.46,.28,.54,.6]]
-           :[[0,.3,1,.4,.45],[0,0,.5,.3,.5],[0,.7,.5,.3,.5],[.5,0,.5,.3,.5],[.5,.7,.5,.3,.6]];
+  var t=W>H?[[.28,0,.44,1],[0,0,.28,.54],[0,.54,.28,.46],[.72,0,.28,.46],[.72,.46,.28,.54]]
+           :[[0,.3,1,.4],[0,0,.5,.3],[0,.7,.5,.3],[.5,0,.5,.3],[.5,.7,.5,.3]];
   tiles=t.map(function(a,i){ var im=i?homes[i-1]:photo, w=a[2]*cv.width+4, h=a[3]*cv.height+4, k=im?Math.max(w/im.width,h/im.height):1;
-    return {x:(a[0]+a[2]/2)*cv.width,y:(a[1]+a[3]/2)*cv.height,w:w/2,h:h/2,fx:a[4],pw:im?im.width*k:w,ph:im?im.height*k:h,k:k}; }); }
+    return {x:(a[0]+a[2]/2)*cv.width,y:(a[1]+a[3]/2)*cv.height,w:w/2,h:h/2,fx:im&&im.focus_||.5,pw:im?im.width*k:w,ph:im?im.height*k:h,k:k}; }); }
 function seg(v,a,b){ v=Math.min(1,Math.max(0,(v-a)/(b-a))); return v*v*(3-2*v); }
 function mix(a,b,t){ return a+(b-a)*t; }
 /* מצב כל הבועות לפי הגלילה: go=0 מסך הפתיחה, go=1 כל האריחים צמודים */

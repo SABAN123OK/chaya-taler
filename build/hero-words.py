@@ -2,6 +2,20 @@
 # נבנה מתוך hero-taler.html. הרצה: python build/hero-taler.py ואז python build/hero-words.py
 import re, json, time
 h = open('hero-taler.html', encoding='utf-8').read(); t = json.load(open('build/hero-taler-text.json')); v = format(int(time.time()), 'x')
+# כתובת התמונות קבועה ולא משתנה בכל בנייה: סינון אינטרנט (אתרוג) סורק כל כתובת חדשה מההתחלה. לשנות רק כשמחליפים תמונה
+iv = '6b23e15e'
+# לכל תמונה: הקובץ הראשי, ואחריו אותה תמונה ממקומות ותיקים באתר (כתובת@נקודת מיקוד), למקרה שהסינון מחזיר תמונה ריקה
+T, O = 'images/hero/taler/', 'images/opt/'
+pics = {
+  'photo':   f'{T}house.webp?v={iv}@.36 {O}c11782c2f8-1920.webp@.36 {O}c11782c2f8-1440.webp@.36',
+  'photo-m': f'{T}house-m.webp?v={iv}@.45 {O}c11782c2f8-1440.webp@.45 {O}c11782c2f8-960.webp@.45',
+  'home1': f'{T}home-1.webp?v={iv}@.5 {O}ea268e2a75-1440.webp@.72 {O}b60d8e9e73-1440.webp@.72 {O}ea268e2a75-960.webp@.72',
+  'home2': f'{T}home-2.webp?v={iv}@.5 {O}9eccce2485-1440.webp@.5 {O}9eccce2485-960.webp@.5',
+  'home3': f'{T}home-3.webp?v={iv}@.5 {O}c7b613e723-1440.webp@.72 {O}caabf14db1-1440.webp@.72 {O}c7b613e723-960.webp@.72',
+  'home4': f'{T}home-4.webp?v={iv}@.6 {O}24f45c17a1-1440.webp@.76 {O}44376dfb91-1440.webp@.76 {O}24f45c17a1-960.webp@.76',
+}
+import os
+assert all(os.path.exists(x.split('@')[0].split('?')[0]) for l in pics.values() for x in l.split())
 css = '''<style>
 /* מסך הפתיחה ננעץ בזמן שהבועות נפתחות, ואז העמוד ממשיך */
 html body .ct-page{overflow:clip}
@@ -45,7 +59,7 @@ html body .ct-page .th .th__p{display:block;width:max-content;max-width:88cqw;ma
 </style>
 </head>'''
 sec = f'''<div class="th-pin">
-  <section class="th" id="top" aria-label="פתיחה" data-photo="images/hero/taler/house.webp?v={v}" data-photo-m="images/hero/taler/house-m.webp?v={v}" {' '.join(f'data-home{i}="images/hero/taler/home-{i}.webp?v={v}"' for i in range(1,5))}>
+  <section class="th" id="top" aria-label="פתיחה" {' '.join(f'data-{k}="{x}"' for k, x in pics.items())}>
     <script>(function(){{var h=document.querySelector('.th'),n=performance.getEntriesByType('navigation')[0]||{{}},r=document.referrer;
       if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.WebGL2RenderingContext)return; h.parentNode.classList.add('is-live');
       if(scrollY>40||location.hash||n.type==='back_forward'||(n.type!=='reload'&&r&&r.indexOf(location.origin)===0))return;
@@ -60,7 +74,7 @@ sec = f'''<div class="th-pin">
     <h1 class="ct-vh">להתפנק כל יום מחדש בבית עוצר נשימה. TALER</h1>
   </section>
   </div>'''
-pre = ''.join(f'<link rel="preload" as="image" fetchpriority="high" href="images/hero/taler/house{x}.webp?v={v}" media="({m})">\n' for x, m in (('', 'min-width:800px'), ('-m', 'max-width:799.98px')))
+pre = ''.join(f'<link rel="preload" as="image" fetchpriority="high" href="images/hero/taler/house{x}.webp?v={iv}" media="({m})">\n' for x, m in (('', 'min-width:800px'), ('-m', 'max-width:799.98px')))
 h = h.replace('</head>', pre + css, 1)
 h, n = re.subn(r'<section class="th"[\s\S]*?</section>', lambda m: sec, h, count=1); assert n == 1
 h, n = re.subn(r'<script src="assets/hero-taler-field\.js\?v=\w+"></script>\n', '', h); assert n == 1
