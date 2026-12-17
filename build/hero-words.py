@@ -13,7 +13,6 @@ html body .ct-head:not(.is-solid) .ct-head__nav a[aria-current="page"],html body
 /* שלושת הכיתובים כקבוצה אחת, במרכז גובה המסך */
 .th .th__in{inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 .th canvas{transition:none}
-.th.is-gl .th__in{opacity:0}
 .th .th__in > *{position:static;transform:none}
 .th .th__kicker{width:calc(var(--fs)*4.3);height:auto;color:#4f6a64}
 .th .th__in svg path{fill:currentColor}
