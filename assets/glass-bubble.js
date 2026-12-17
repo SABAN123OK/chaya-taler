@@ -2,7 +2,7 @@
    התמונה עצמה לא משתנה: הקנבס שקוף, ורק הבועה מצוירת עליו. קנבס אחד משותף עובר בין התמונות. */
 (function(){
 'use strict';
-var boxes=document.querySelectorAll('.ct-projs .ct-proj__img, .ct-cta2__block');
+var boxes=document.querySelectorAll('.ct-projs .ct-proj__img, .ct-cta2__block, .th__full');
 if(!boxes.length||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
 var N=12, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FS=`#version 300 es
@@ -28,9 +28,10 @@ void main(){
   if(a>0.){
     vec3 m=core(p); float rr=min(m.z,R*.86);
     vec2 ed=n*rr*.5*pow(clamp(1.-d/(rr*.42+1.),0.,1.),2.), f=p+(m.xy-p)*.3+ed;
-    c=vec3(pic(f+ed*.2,0.).r,pic(f,0.).g,pic(f-ed*.2,0.).b);
+    float sp=dark<0.?.1:.2; c=vec3(pic(f+ed*sp,0.).r,pic(f,0.).g,pic(f-ed*sp,0.).b);
     /* אזור עם הכהיה (CTA): אותו גרדיאנט כמו ברקע, מעט בהיר יותר בתוך הבועה, וכמעט מלא מאחורי הטקסט שמימין */
     if(dark>0.){ float x=p.x/res.x, q=x<.55?mix(.35,.7,x/.55):mix(.7,.86,(x-.55)/.45); c*=1.-.847*q*mix(.6,.9,smoothstep(.15,.5,x)); }
+    if(dark<0.) c=mix(c,vec3(1),.5*(1.-smoothstep(.26,.4,p.y/res.y)));   /* מסך פתיחה: נשאר בהיר מאחורי הכותרות */
     float L=dot(n,vec2(.707,.707)), rim=1.-smoothstep(0.,R*.05+1.,d), band=1.-smoothstep(0.,R*.22,d);
     c+=.03+rim*(.12+.6*max(L,0.)+.28*max(-L,0.))+band*band*(.16*max(L,0.)-.10*max(-L,0.));
     c=clamp(c,0.,1.); }
@@ -58,7 +59,7 @@ function enter(b,e){
   if(dead) return; if(!cv) init(); if(dead) return;
   var im=b.querySelector('img'); if(!im||!im.complete||!im.naturalWidth) return;
   if(box!==b){ box=b; img=im; load(); b.appendChild(cv); grow=0; }
-  W=b.clientWidth; H=b.clientHeight; dpr=Math.min(devicePixelRatio||1,1.5); R=Math.max(42,Math.min(innerWidth*.052,100));
+  W=b.clientWidth; H=b.clientHeight; dpr=Math.min(devicePixelRatio||1,1.5); R=Math.max(42,Math.min(innerWidth*.052,100)); if(b.classList.contains('th__full')) R=Math.min(W*.098,190);
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height);
   move(b,e); if(grow<.03) pts.forEach(function(p){p.x=pos.x;p.y=pos.y}); want=1; if(!run){run=true;last=0;requestAnimationFrame(frame)}
 }
@@ -70,12 +71,13 @@ function frame(t){
   pts.forEach(function(p,j){ var o=j?pts[j-1]:pos, e=1-Math.pow(1-(calm?1:(j?.25-.008*j:.28)),dt); p.x+=(o.x-p.x)*e; p.y+=(o.y-p.y)*e; b.set([p.x*dpr,p.y*dpr,R*dpr*grow*(.2+.66*(1-j/N))],j*3) });
   /* מקום התמונה נמדד בכל פריים, כך שהבועה נשארת צמודה אליה גם בפרלקס ובזום */
   gl.uniform4f(U.im,(q.left-r.left+(q.width-w)*f[0]/100)*dpr,(q.top-r.top+(q.height-h)*f[1]/100)*dpr,w*dpr,h*dpr);
-  gl.uniform2f(U.res,cv.width,cv.height); gl.uniform1f(U.R,R*dpr); gl.uniform1f(U.dark,box.classList.contains('ct-cta2__block')?1:0); gl.uniform1f(U.time,calm?0:t/1000); gl.uniform3fv(U.pt,b);
+  gl.uniform2f(U.res,cv.width,cv.height); gl.uniform1f(U.R,R*dpr); gl.uniform1f(U.dark,box.classList.contains('ct-cta2__block')?1:box.classList.contains('th__full')?-1:0); gl.uniform1f(U.time,calm?0:t/1000); gl.uniform3fv(U.pt,b);
   gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES,0,3);
   if(want||grow>.004) requestAnimationFrame(frame); else { run=false; cv.remove(); box=null; } }
 [].forEach.call(boxes,function(b){
-  b.addEventListener('pointerenter',function(e){ if(e.pointerType!=='touch') enter(b,e) });
-  b.addEventListener('pointermove',function(e){ if(e.pointerType==='touch') return; if(box===b&&want) move(b,e); else enter(b,e) });
-  b.addEventListener('pointerleave',function(){ if(box===b) want=0 });
+  var on=b.closest('.th')||b;   // במסך הפתיחה הכיתובים נמצאים מעל התמונה, ולכן מאזינים לכל האזור
+  on.addEventListener('pointerenter',function(e){ if(e.pointerType!=='touch') enter(b,e) });
+  on.addEventListener('pointermove',function(e){ if(e.pointerType==='touch') return; if(box===b&&want) move(b,e); else enter(b,e) });
+  on.addEventListener('pointerleave',function(){ if(box===b) want=0 });
 });
 })();
