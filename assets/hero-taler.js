@@ -10,10 +10,16 @@ var N=12, touch=!matchMedia('(hover:hover) and (pointer:fine)').matches, calm=ma
 var FS=`#version 300 es
 precision highp float;
 const float PAD=160.,STEP=6.;
-uniform sampler2D photo,map,warp,field; uniform vec2 res,wpos,psize; uniform float u,ps,time,R; uniform vec3 pt[${N}];
+uniform sampler2D photo,next,map,warp,field; uniform vec2 res,wpos,szA,szB; uniform float u,time,R,tr; uniform vec3 pt[${N}];
 out vec4 o;
 /* p = פיקסלים של המסך, ראשית למעלה משמאל */
-vec3 pic(vec2 p,float b){ return texture(photo,(p-res*.5)/(psize*ps)+.5,b).rgb; }
+/* החלפת תמונה: רכס ג׳לי אנכי שחולף מימין לשמאל, מעוות את מה שמתחתיו ומשאיר אחריו את התמונה הבאה */
+vec3 pic(vec2 p,float b){
+  if(tr<=0.) return texture(photo,(p-res*.5)/szA+.5,b).rgb;
+  float w=res.y*.17, x=(p.x+res.y*(.05*sin(p.y/res.y*5.+time*1.3)+.025*sin(p.y/res.y*11.-time))-mix(res.x+w*2.4,-w*2.4,tr))/w, e=exp(-x*x);
+  vec2 q=p-vec2(x*e*w*.95,0)-res*.5;
+  vec3 c=mix(texture(photo,q/szA+.5,b).rgb,texture(next,q/szB+.5,b).rgb,smoothstep(-.32,.32,x));
+  return c+e*(.10*exp(-pow((x+.75)*3.2,2.))-.07*exp(-pow((x-.8)*3.,2.))); }
 vec3 soft(vec2 p,float r){ return (pic(p,.8)*2.+pic(p+vec2(r,0),.8)+pic(p-vec2(r,0),.8)+pic(p+vec2(0,r),.8)+pic(p-vec2(0,r),.8))/6.; }
 vec3 lett(vec2 p){ vec2 q=(p-wpos)/u+12.; vec2 uv=q/vec2(2116.,503.);
   if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return vec3(0,0,-16);
@@ -79,17 +85,17 @@ function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(
 var pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}'));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
-var U={}; ['photo','map','warp','field','res','wpos','psize','u','ps','time','R','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
-gl.uniform1i(U.photo,0); gl.uniform1i(U.map,1); gl.uniform1i(U.warp,2); gl.uniform1i(U.field,3);
+var U={}; ['photo','next','map','warp','field','res','wpos','szA','szB','tr','u','time','R','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+gl.uniform1i(U.photo,0); gl.uniform1i(U.map,1); gl.uniform1i(U.warp,2); gl.uniform1i(U.field,3); gl.uniform1i(U.next,4);
 function tex(unit,src,mip){return new Promise(function(ok,no){var i=new Image();i.onload=function(){
-  gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  var tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);
   if(mip) gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  ok(i)};i.onerror=no;i.src=src})}
-var dpr,W,H,u,R,rect,img,pts=[],pos={x:0,y:0},grow=0,want=0,seen=true,last=0,run=false,auto=touch&&!calm,placed=false,shown=false,wy=0;
+  ok({w:i.width,h:i.height,t:tx})};i.onerror=no;i.src=src})}
+var dpr,W,H,u,R,rect,pics=[],cur=0,tr=0,turn=0,hold=0,moved=-1e9,paused=false,pts=[],pos={x:0,y:0},grow=0,want=0,seen=true,last=0,run=false,auto=touch&&!calm,placed=false,shown=false,wy=0;
 for(var i=0;i<N;i++) pts.push({x:0,y:0});
 /* רשת קפיצים: האותיות נמשכות אחרי הבועה, נשאבות אליה, וחוזרות למקום ברכות עם רטט קטן */
 var GX=56,GY=32,G=GX*GY,dx=new Float32Array(G),dy=new Float32Array(G),vx=new Float32Array(G),vy=new Float32Array(G),wb=new Float32Array(G*4),energy=0,mx=0,my=0,ox=0,oy=0;
@@ -115,30 +121,42 @@ function spring(dt){
   for(i=0;i<G;i++){ dx[i]+=vx[i]*dt; dy[i]+=vy[i]*dt; wb[i*4]=dx[i]*dpr; wb[i*4+1]=dy[i]*dpr; energy=Math.max(energy,Math.abs(dx[i]),Math.abs(dy[i]),Math.abs(vx[i]),Math.abs(vy[i])); }
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,warpTex); gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,GX,GY,gl.RGBA,gl.FLOAT,wb);
 }
+/* התמונה הנוכחית והבאה, כל אחת ממלאת את המסך לפי המידות שלה */
+function bind(){ [[cur,0,U.szA],[(cur+1)%pics.length,4,U.szB]].forEach(function(a){ var p=pics[a[0]], k=Math.max(W/p.w,H/p.h)*dpr;
+  gl.activeTexture(gl.TEXTURE0+a[1]); gl.bindTexture(gl.TEXTURE_2D,p.t); gl.uniform2f(a[2],p.w*k,p.h*k); }); }
+var HOLD=6500, PASS=2100;   // כמה זמן תמונה עומדת, וכמה זמן נמשך המעבר (מילישניות)
+/* השעון: ממתין כל עוד העכבר זז, ובכל מקרה מחליף אחרי זמן כפול */
+setInterval(function(){ if(paused||calm||turn||pics.length<2||!shown||!seen||document.hidden) return;
+  hold+=200; if(hold>=HOLD&&(performance.now()-moved>900||hold>HOLD*2)){ turn=1; tr=0; bind(); kick(); } },200);
 function size(){
   rect=hero.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,touch?2:1.5); W=rect.width; H=rect.height;
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height);
   var w=word.getBoundingClientRect(); u=w.width/2091.34; wy=w.top-rect.top+w.height*.62; R=Math.max(42,Math.min(W*.058,110));
   gl.uniform2f(U.res,cv.width,cv.height); gl.uniform2f(U.wpos,(w.left-rect.left)*dpr,(w.top-rect.top)*dpr); gl.uniform1f(U.u,u*dpr);
-  gl.uniform2f(U.psize,img.width,img.height); gl.uniform1f(U.ps,Math.max(W/img.width,H/img.height)*dpr); gl.uniform1f(U.R,R*dpr); gl.drawArrays(gl.TRIANGLES,0,3); kick(); }
+  bind(); gl.uniform1f(U.R,R*dpr); gl.drawArrays(gl.TRIANGLES,0,3); kick(); }
 function frame(t){
   var dt=Math.min(40,t-last||16)/16.7; last=t;
   if(auto){ want=1; pos.x=W*(.5+.36*Math.sin(t/2600)); pos.y=wy+R*.5*Math.sin(t/1700+1); if(!placed) place(); }
+  if(turn){ turn+=dt*16.7; var q=Math.min(1,turn/PASS); tr=q*q*(3-2*q); if(q>=1){ turn=tr=hold=0; cur=(cur+1)%pics.length; bind(); } }
+  gl.uniform1f(U.tr,tr);
   grow+=(want-grow)*(1-Math.pow(want?.9:.86,dt));
   var buf=new Float32Array(N*3);
   pts.forEach(function(p,i){ var q=i?pts[i-1]:pos, e=1-Math.pow(1-(calm?1:(i?.25-.008*i:.28)),dt); p.x+=(q.x-p.x)*e; p.y+=(q.y-p.y)*e;
     var s=1-i/N; buf.set([p.x*dpr,p.y*dpr,R*dpr*grow*(.2+.66*s)],i*3); });   // הזנב הולך ונעשה דק, כמו זכוכית שנמרחה
   spring(dt); gl.uniform3fv(U.pt,buf); gl.uniform1f(U.time,calm?0:t/1000); gl.drawArrays(gl.TRIANGLES,0,3);
   if(!shown){shown=true;hero.classList.add('is-gl')}
-  if(seen&&(want||grow>.004||energy>.05)) requestAnimationFrame(frame); else run=false; }
+  if(seen&&(want||turn||grow>.004||energy>.05)) requestAnimationFrame(frame); else run=false; }
 function kick(){ if(!run&&seen){run=true;last=0;requestAnimationFrame(frame)} }
 function place(){ pts.forEach(function(p){p.x=pos.x;p.y=pos.y}); ox=pos.x; oy=pos.y; mx=my=0; placed=true; }
-function move(e){ rect=hero.getBoundingClientRect(); pos.x=e.clientX-rect.left; pos.y=e.clientY-rect.top; auto=false; if(grow<.03) place(); want=1; kick(); }
-Promise.all([tex(0,innerWidth<800?hero.dataset.photoM:hero.dataset.photo,true),tex(1,'images/hero/taler/letters.png')]).then(function(a){
-  img=a[0]; size();
+function move(e){ rect=hero.getBoundingClientRect(); pos.x=e.clientX-rect.left; pos.y=e.clientY-rect.top; auto=false; moved=performance.now(); if(grow<.03) place(); want=1; kick(); }
+var list=(innerWidth<800?hero.dataset.photosM:hero.dataset.photos).split(' '), btn=hero.querySelector('.th__pause');
+if(btn) btn.addEventListener('click',function(){ paused=!paused; hold=0; btn.setAttribute('aria-label',paused?'הפעלת התמונות המתחלפות':'עצירת התמונות המתחלפות'); btn.classList.toggle('is-off',paused); });
+Promise.all([tex(5,list[0],true),tex(1,'images/hero/taler/letters.png')]).then(function(a){
+  pics.push(a[0]); size();
   hero.addEventListener('pointermove',move); hero.addEventListener('pointerdown',move);
   hero.addEventListener('pointerleave',function(){want=0;if(touch&&!calm)setTimeout(function(){if(!want){auto=true;kick()}},1200)});
   new ResizeObserver(size).observe(hero);
   new IntersectionObserver(function(x){seen=x[0].isIntersecting;if(seen)kick()}).observe(hero);
+  return list.slice(1).reduce(function(p,s){ return p.then(function(){return tex(5,s,true)}).then(function(x){pics.push(x)}) },Promise.resolve()).then(function(){ if(!turn) bind(); if(btn&&!calm) btn.hidden=false; });
 }).catch(function(){});
 })();

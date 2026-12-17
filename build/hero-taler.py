@@ -11,12 +11,20 @@ css = '''<meta name="robots" content="noindex">
 .th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .th.is-gl canvas{opacity:1}
 .th svg,.th__word,.th__title{position:absolute;display:block;pointer-events:none}
-.th__word{left:calc(48*var(--s));top:calc(408*var(--s));width:calc(2091.34*var(--s));height:calc(479*var(--s));background:url(images/hero/taler/kitchen.webp) 50% 50%/cover;opacity:.7;-webkit-mask:url(images/hero/taler/taler.svg) 0 0/100% 100%;mask:url(images/hero/taler/taler.svg) 0 0/100% 100%}
+.th__word{left:calc(48*var(--s));top:calc(408*var(--s));width:calc(2091.34*var(--s));height:calc(479*var(--s));background:url(images/hero/taler/bath.webp) 50% 50%/cover;opacity:.7;-webkit-mask:url(images/hero/taler/taler.svg) 0 0/100% 100%;mask:url(images/hero/taler/taler.svg) 0 0/100% 100%}
 .th.is-gl .th__word{opacity:0;transition:opacity .01s .8s}
 .th__kicker{left:calc(675.2*var(--s));top:calc(203.4*var(--s));width:calc(840*var(--s))}
 .th__title{left:calc(1096*var(--s));top:calc(318*var(--s));transform:translate(-50%,-50%);font:400 calc(103*var(--s))/1 Axioma,sans-serif;white-space:nowrap;color:#535353}
 .th__lead{left:calc(778.2*var(--s));top:calc(1000*var(--s));width:calc(656*var(--s))}
 .th__p{display:none}
+.th__pause{position:absolute;left:2.5cqw;bottom:24px;width:44px;height:44px;border:1px solid rgba(62,62,62,.35);border-radius:50%;background:rgba(255,255,255,.55);color:#3e3e3e;cursor:pointer;padding:9px;z-index:2}
+.th__pause[hidden]{display:none}
+.th .th__pause svg{position:static;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.th__pause .b,.th__pause.is-off .a{display:none}.th__pause.is-off .b{display:block}
+.th__pause:hover{background:#fff}.th__pause:focus-visible{outline:2px solid #4f6a64;outline-offset:3px}
+.ct-wide .ct-wide__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ct-wide.is-gl .ct-wide__glass,.ct-wide.is-gl .ct-wide__img{visibility:hidden}
+.ct-wide{touch-action:pan-y}
 @media (max-width:1099.98px){
  .th__in{inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
  .th .th__in > *{position:relative;left:auto;top:auto}
@@ -26,8 +34,9 @@ css = '''<meta name="robots" content="noindex">
 }
 </style>
 </head>'''
-sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photo="images/hero/taler/kitchen.webp" data-photo-m="images/hero/taler/kitchen-m.webp">
-    <img class="th__bg" src="images/hero/taler/kitchen-m.webp" alt="">
+ph = lambda m: ' '.join(f'images/hero/taler/{n}{m}.webp?v={v}' for n in ('bath', 'blue', 'bed'))   # סדר התמונות במצגת
+sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photos="{ph("")}" data-photos-m="{ph("-m")}">
+    <picture><source media="(min-width:800px)" srcset="{ph("").split()[0]}"><img class="th__bg" src="{ph("-m").split()[0]}" alt=""></picture>
     <canvas aria-hidden="true"></canvas>
     <div class="th__in">
       {t['kicker']}
@@ -36,10 +45,11 @@ sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photo="image
       {t['lead']}
       <p class="th__p" aria-hidden="true">הגעתם הביתה מעוד יום עבודה?<br>מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
     </div>
+    <button class="th__pause" type="button" hidden aria-label="עצירת התמונות המתחלפות"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 7v10M15 7v10"/><path class="b" d="M9 6.5v11l8.5-5.5z"/></svg></button>
     <h1 class="ct-vh">להתפנק כל יום מחדש בבית עוצר נשימה. TALER</h1>
     <p class="ct-vh">הגעתם הביתה מעוד יום עבודה? מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
   </section>'''
 h = h.replace('</head>', css, 1)
 h, n = re.subn(r'<section class="ct-hero"[\s\S]*?</section>', lambda m: sec, h, count=1); assert n == 1
-h = h.replace('</body>', f'<script src="assets/hero-taler-field.js?v={v}"></script>\n<script src="assets/hero-taler.js?v={v}"></script>\n</body>', 1)
+h = h.replace('</body>', f'<script src="assets/hero-taler-field.js?v={v}"></script>\n<script src="assets/hero-taler.js?v={v}"></script>\n<script src="assets/glass-panel.js?v={v}"></script>\n</body>', 1)
 open('hero-taler.html', 'w', encoding='utf-8', newline='').write(h)
