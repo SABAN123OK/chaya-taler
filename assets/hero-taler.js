@@ -12,22 +12,21 @@ var FS=`#version 300 es
 precision highp float;
 const float PAD=160.,STEP=6.;
 /* הרקע: התמונה מאחורי שכבה כהה. האותיות: התמונה בגוון המקורי, עם הרמה קלה של האזורים הכהים כדי שהמילה תבלוט תמיד */
-uniform sampler2D photo,next,map,warp,field; uniform vec2 res,wpos,szA,szB,ofA,ofB; uniform float u,time,R,tr,solid; uniform vec4 tx[5]; uniform vec3 pt[${N}];
-const float SHADE=.45, LIFT=.16, BUBBLE=.85, FAR=.5, TOE=.21;   // בהירות הבועה ליד המילה, ורחוק ממנה (מאחורי הטקסטים הלבנים)
-vec3 lit(vec3 c){ c=max(c,0.); if(solid>.5) return c+TOE*exp(-c*4.5);   // הצבעים המקוריים; רק השחורים מורמים, כדי שהאות לא תיבלע ברקע הכהה
-  return mix(pow(c,vec3(.78)),vec3(1),LIFT); }
+const float SHADE=.45, LIFT=.16, BUBBLE=.85, FAR=.5;   // בהירות הבועה ליד המילה, ורחוק ממנה (מאחורי הטקסטים הלבנים)
+vec3 lit(vec3 c){ return mix(pow(max(c,0.),vec3(.78)),vec3(1),LIFT); }
+uniform sampler2D photo,next,map,warp,field; uniform vec2 res,wpos,szA,szB; uniform float u,time,R,tr,solid; uniform vec4 tx[5]; uniform vec3 pt[${N}];
 out vec4 o;
 /* p = פיקסלים של המסך, ראשית למעלה משמאל */
 /* החלפת תמונה: רכס ג׳לי אנכי שחולף מימין לשמאל, מעוות את מה שמתחתיו ומשאיר אחריו את התמונה הבאה */
 vec3 pic(vec2 p,float b){
-  if(tr<=0.) return texture(photo,(p-ofA)/szA+.5,b).rgb;
+  if(tr<=0.) return texture(photo,(p-res*.5)/szA+.5,b).rgb;
   float w=res.y*.17, x=(p.x+res.y*(.05*sin(p.y/res.y*5.+time*1.3)+.025*sin(p.y/res.y*11.-time))-mix(res.x+w*2.4,-w*2.4,tr))/w, e=exp(-x*x);
-  vec2 q=p-vec2(x*e*w*.95,0);
-  vec3 c=mix(texture(photo,(q-ofA)/szA+.5,b).rgb,texture(next,(q-ofB)/szB+.5,b).rgb,smoothstep(-.32,.32,x));
+  vec2 q=p-vec2(x*e*w*.95,0)-res*.5;
+  vec3 c=mix(texture(photo,q/szA+.5,b).rgb,texture(next,q/szB+.5,b).rgb,smoothstep(-.32,.32,x));
   return c+e*(.10*exp(-pow((x+.75)*3.2,2.))-.07*exp(-pow((x-.8)*3.,2.))); }
 /* הרקע הכהה: דגימה מהרמה המלאה, הדגשת פרטים (הפרש מגרסה מטושטשת) ועקומת ניגודיות, כדי שההכהיה לא תיראה כמו טשטוש */
-/* solid=1: רקע חלק בירוק הכהה של המותג (#2f3a37, מהפלטה של האתר), והתמונה נראית רק בתוך האותיות והבועה */
-vec3 back(vec2 p){ if(solid>.5){ vec2 q=p/res-vec2(.5,.48); return vec3(.184,.227,.216)*(1.05-.5*dot(q,q)); }
+/* solid=1: רקע חלק בירוק הכהה של המותג (#4f6a64), והתמונה נראית רק בתוך האותיות והבועה */
+vec3 back(vec2 p){ if(solid>.5){ vec2 q=p/res-vec2(.5,.48); return vec3(.310,.416,.392)*(1.04-.42*dot(q,q)); }
   vec3 c=pic(p,-.8); c+=(c-pic(p,1.6))*.34+(c-pic(p,4.))*.22; return pow(clamp(c,0.,1.),vec3(1.4))*SHADE; }
 /* חד במרכז, ורך רק היכן שהזכוכית מעקמת חזק, כדי שפרטים עדינים (עלים) לא יהפכו לרעש */
 float bendy(vec2 d){ return smoothstep(6.,38.,length(d)/u); }
@@ -47,7 +46,7 @@ vec3 scene(vec2 p,vec2 w,vec3 l){
     vec3 c=vec3(soft(p+d*1.12,r).r,soft(p+d*1.02,r).g,soft(p+d*.92,r).b);
     c=lit(c);
     vec2 n=-normalize(l.xy+1e-4); float rim=(1.-smoothstep(0.,2.2,l.z))*step(.5,length(l.xy));
-    c+=rim*(.28*abs(dot(n,vec2(-.707,-.707)))+.16*solid);
+    c+=rim*.28*abs(dot(n,vec2(-.707,-.707)));
     bg=mix(bg,c,a); }
   return bg; }
 /* מרחק מקו האותיות (חיובי = בפנים), גם רחוק מהן: זה מה שמאפשר לאותיות ולבועה להימשך זו לזו */
@@ -93,14 +92,14 @@ void main(){
         c=mix(lit(c),c*glow(p,dl),smoothstep(0.,1.,t));
         float L=dot(n,vec2(.707,.707));                     /* אור מ-45- כמו בפיגמה */
         float rim=1.-smoothstep(0.,mix(2.2*u,3.5*u+1.5,t),d), band=1.-smoothstep(0.,R*.22,d);
-        c+=rim*mix(.28*abs(L)+.16*solid,.12+.6*max(L,0.)+.28*max(-L,0.),t)+t*band*band*(.16*max(L,0.)-.10*max(-L,0.));
+        c+=rim*mix(.28*abs(L),.12+.6*max(L,0.)+.28*max(-L,0.),t)+t*band*band*(.16*max(L,0.)-.10*max(-L,0.));
         c=mix(base,c,a); } } }
   o=vec4(c,1); }`;
 function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
 var pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}'));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
-var U={}; ['photo','next','map','warp','field','res','wpos','szA','szB','ofA','ofB','tr','u','time','R','solid','tx','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+var U={}; ['photo','next','map','warp','field','res','wpos','szA','szB','tr','u','time','R','solid','tx','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
 gl.uniform1i(U.photo,0); gl.uniform1i(U.map,1); gl.uniform1i(U.warp,2); gl.uniform1i(U.field,3); gl.uniform1i(U.next,4);
 function tex(unit,src,mip){return new Promise(function(ok,no){var i=new Image();i.onload=function(){
   var tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
@@ -108,9 +107,9 @@ function tex(unit,src,mip){return new Promise(function(ok,no){var i=new Image();
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);
   if(mip) gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
-  var wr=mip&&green?gl.MIRRORED_REPEAT:gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wr);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wr);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   ok({w:i.width,h:i.height,t:tx})};i.onerror=no;i.src=src})}
-var dpr,W,H,u,R,rect,pics=[],cur=0,tr=0,turn=0,hold=0,moved=-1e9,paused=false,pts=[],pos={x:0,y:0},grow=0,want=0,seen=true,last=0,run=false,auto=touch&&!calm,placed=false,shown=false,wy=0,wm=0,focus=(hero.dataset.focus||'').split(' ').map(Number);
+var dpr,W,H,u,R,rect,pics=[],cur=0,tr=0,turn=0,hold=0,moved=-1e9,paused=false,pts=[],pos={x:0,y:0},grow=0,want=0,seen=true,last=0,run=false,auto=touch&&!calm,placed=false,shown=false,wy=0;
 for(var i=0;i<N;i++) pts.push({x:0,y:0});
 /* רשת קפיצים: האותיות נמשכות אחרי הבועה, נשאבות אליה, וחוזרות למקום ברכות עם רטט קטן */
 var GX=56,GY=32,G=GX*GY,dx=new Float32Array(G),dy=new Float32Array(G),vx=new Float32Array(G),vy=new Float32Array(G),wb=new Float32Array(G*4),energy=0,mx=0,my=0,ox=0,oy=0;
@@ -137,9 +136,7 @@ function spring(dt){
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,warpTex); gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,GX,GY,gl.RGBA,gl.FLOAT,wb);
 }
 /* התמונה הנוכחית והבאה, כל אחת ממלאת את המסך לפי המידות שלה */
-function bind(){ [[cur,0,U.szA,U.ofA],[(cur+1)%pics.length,4,U.szB,U.ofB]].forEach(function(a){ var p=pics[a[0]], k=(green?W/p.w:Math.max(W/p.w,H/p.h))*dpr;
-  /* במצב החלק כל רוחב התמונה נפרש על המסך, והגובה המעניין שלה (data-focus) יושב על המילה */
-  gl.uniform2f(a[3],W*dpr/2,green?wm*dpr+(.5-(focus[a[0]]||.5))*p.h*k:H*dpr/2);
+function bind(){ [[cur,0,U.szA],[(cur+1)%pics.length,4,U.szB]].forEach(function(a){ var p=pics[a[0]], k=Math.max(W/p.w,H/p.h)*dpr;
   gl.activeTexture(gl.TEXTURE0+a[1]); gl.bindTexture(gl.TEXTURE_2D,p.t); gl.uniform2f(a[2],p.w*k,p.h*k); }); }
 var HOLD=6500, PASS=2100;   // כמה זמן תמונה עומדת, וכמה זמן נמשך המעבר (מילישניות)
 /* השעון: ממתין כל עוד העכבר זז, ובכל מקרה מחליף אחרי זמן כפול */
@@ -148,7 +145,7 @@ setInterval(function(){ if(paused||calm||turn||pics.length<2||!shown||!seen||doc
 function size(){
   rect=hero.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,touch?2:1.5); W=rect.width; H=rect.height;
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height);
-  var w=word.getBoundingClientRect(); u=w.width/2091.34; wy=w.top-rect.top+w.height*.62; wm=w.top-rect.top+w.height/2; R=green?Math.max(46,Math.min(W*.098,190)):Math.max(42,Math.min(W*.058,110));
+  var w=word.getBoundingClientRect(); u=w.width/2091.34; wy=w.top-rect.top+w.height*.62; R=green?Math.max(46,Math.min(W*.098,190)):Math.max(42,Math.min(W*.058,110));
   gl.uniform2f(U.res,cv.width,cv.height); gl.uniform2f(U.wpos,(w.left-rect.left)*dpr,(w.top-rect.top)*dpr); gl.uniform1f(U.u,u*dpr);
   var bx=new Float32Array(20), k=0; [].forEach.call(hero.querySelectorAll('.th__kicker,.th__title,.th__lead,.th__p,.th__home,.th__seal'),function(n){ var b=n.getBoundingClientRect(); if(b.width&&k<5) bx.set([(b.left+b.width/2-rect.left)*dpr,(b.top+b.height/2-rect.top)*dpr,b.width/2*dpr,b.height/2*dpr],4*k++) });
   gl.uniform4fv(U.tx,bx); gl.uniform1f(U.solid,green?1:0);
