@@ -17,7 +17,7 @@ html body .ct-head:not(.is-solid):not(.is-open) .ct-head__logo img{filter:bright
 .th::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--head-h)*1.9);background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.22) 45%,transparent);pointer-events:none}
 .th{position:relative;margin-top:0;margin-inline:calc(50% - (100vw - var(--sbw,0px))/2);height:100svh;overflow:hidden;background:#24241f;color:#fff;container-type:size;touch-action:pan-y;isolation:isolate}
 .th__in{--s:min(calc(100cqw/2188),calc((100cqh - var(--head-h))/1060));position:absolute;left:50%;top:calc(50% + var(--head-h)/2);width:calc(2188*var(--s));height:calc(1263*var(--s));transform:translate(-50%,-50.5%)}
-.th__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.34)}
+.th__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.36) contrast(1.15)}
 .th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .th.is-gl canvas{opacity:1}
 .th svg,.th__word,.th__title{position:absolute;display:block;pointer-events:none}

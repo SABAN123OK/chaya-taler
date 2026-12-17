@@ -11,8 +11,7 @@ var FS=`#version 300 es
 precision highp float;
 const float PAD=160.,STEP=6.;
 /* הרקע: התמונה מאחורי שכבה כהה. האותיות: התמונה בגוון המקורי, עם הרמה קלה של האזורים הכהים כדי שהמילה תבלוט תמיד */
-const float SHADE=.34, LIFT=.16, BUBBLE=.85, FAR=.5;   // בהירות הבועה ליד המילה, ורחוק ממנה (מאחורי הטקסטים הלבנים)
-vec3 back(vec3 c){ return c*SHADE*vec3(.98,1.,1.); }
+const float SHADE=.45, LIFT=.16, BUBBLE=.85, FAR=.5;   // בהירות הבועה ליד המילה, ורחוק ממנה (מאחורי הטקסטים הלבנים)
 vec3 lit(vec3 c){ return mix(pow(max(c,0.),vec3(.78)),vec3(1),LIFT); }
 uniform sampler2D photo,next,map,warp,field; uniform vec2 res,wpos,szA,szB; uniform float u,time,R,tr; uniform vec3 pt[${N}];
 out vec4 o;
@@ -24,9 +23,11 @@ vec3 pic(vec2 p,float b){
   vec2 q=p-vec2(x*e*w*.95,0)-res*.5;
   vec3 c=mix(texture(photo,q/szA+.5,b).rgb,texture(next,q/szB+.5,b).rgb,smoothstep(-.32,.32,x));
   return c+e*(.10*exp(-pow((x+.75)*3.2,2.))-.07*exp(-pow((x-.8)*3.,2.))); }
+/* הרקע הכהה: דגימה מהרמה המלאה, הדגשת פרטים (הפרש מגרסה מטושטשת) ועקומת ניגודיות, כדי שההכהיה לא תיראה כמו טשטוש */
+vec3 back(vec2 p){ vec3 c=pic(p,-.8); c+=(c-pic(p,1.6))*.34+(c-pic(p,4.))*.22; return pow(clamp(c,0.,1.),vec3(1.4))*SHADE; }
 /* חד במרכז, ורך רק היכן שהזכוכית מעקמת חזק, כדי שפרטים עדינים (עלים) לא יהפכו לרעש */
 float bendy(vec2 d){ return smoothstep(6.,38.,length(d)/u); }
-vec3 soft(vec2 p,float k){ float r=u*(1.+3.5*k), b=2.2*k; return (pic(p,b)*2.+pic(p+vec2(r,0),b)+pic(p-vec2(r,0),b)+pic(p+vec2(0,r),b)+pic(p-vec2(0,r),b))/6.; }
+vec3 soft(vec2 p,float k){ float r=u*(.6+3.9*k), b=2.6*k-.6; return (pic(p,b)*2.+pic(p+vec2(r,0),b)+pic(p-vec2(r,0),b)+pic(p+vec2(0,r),b)+pic(p-vec2(0,r),b))/6.; }
 vec3 lett(vec2 p){ vec2 q=(p-wpos)/u+12.; vec2 uv=q/vec2(2116.,503.);
   if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return vec3(0,0,-16);
   vec3 t=texture(map,uv).rgb*255.; return vec3((t.xy-128.)/127.*60.,(t.z-128.)/127.*16.); }
@@ -37,7 +38,7 @@ vec2 bend(vec2 p){ vec2 g=vec2(textureSize(warp,0)), q=p/res*g-.5, f=fract(q); q
   return mix(mix(texture(warp,u1).xy,texture(warp,vec2(u0.x,u1.y)).xy,a.x),mix(texture(warp,vec2(u1.x,u0.y)).xy,texture(warp,u0).xy,a.x),a.y); }
 /* האותיות לבדן, רחוק מהבועה: בדיוק לפי פיגמה. תמונה מאחורי שכבה כהה, ובתוך האותיות תמונה מלאה מאחורי זכוכית */
 vec3 scene(vec2 p,vec2 w,vec3 l){
-  vec3 bg=back(pic(p,0.)); float a=smoothstep(-.5,.5,l.z*u); p-=w;
+  vec3 bg=back(p); float a=smoothstep(-.5,.5,l.z*u); p-=w;
   if(a>0.){ vec2 d=l.xy*u; float r=bendy(d);
     vec3 c=vec3(soft(p+d*1.12,r).r,soft(p+d*1.02,r).g,soft(p+d*.92,r).b);
     c=lit(c);
@@ -67,7 +68,7 @@ void main(){
   if(t<=0.) c=scene(p,w,l);
   else {
     float d=mix(dl,db,t)+K*t*(1.-t);
-    vec3 base=back(pic(p,0.));
+    vec3 base=back(p);
     if(d<-30.*u-2.) c=base;
     else {
       vec2 e=vec2(1.5,0), E=vec2(5.*u,0);
