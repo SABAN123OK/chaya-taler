@@ -42,12 +42,10 @@ void main(){
     vec3 m=core(p); float rr=min(m.z,R*.86);
     vec2 ed=n*rr*.5*pow(clamp(1.-d/(rr*.42+1.),0.,1.),2.), f=p-(m.xy-p)*wide+ed;
     vec3 x=vec3(pic(f+ed*.1).r,pic(f).g,pic(f-ed*.1).b);
-    /* ריכוך האזורים הבהירים, כדי שהטקסט הלבן ייקרא גם מעל חלון מואר */
-    x=x*1.06/(1.+.38*dot(x,vec3(.3,.55,.15)));
-    /* הכיתובים דרך הזכוכית: מוגדלים, נמרחים בשוליים, ועם פיזור צבע קל. התמונה מתכהה רק סביב האותיות עצמן */
+    /* הכיתובים דרך הזכוכית: מוגדלים, נמרחים בשוליים, ועם פיזור צבע קל. התמונה מתבהרת רק סביב האותיות עצמן */
     vec2 k=(p-m.xy)/R, sw=vec2(-k.y,k.x)*R*.16*exp(-dot(k,k)*1.6), q=p-w*.5+(m.xy-p)*.38+sw+ed*1.15+R*.03*vec2(sin(p.y/R*4.+time),cos(p.x/R*3.6-time*.9));
     float h=clamp(ink(q,5.)*1.5+ink(q,3.5)*1.3,0.,1.);
-    x=mix(x,vec3(1),.12+.62*h);
+    x=mix(x,vec3(1),.72*h);
     { vec4 tr=textureLod(text,(q+ed*.1+n*R*.006)/res,0.), tg=textureLod(text,q/res,0.), tb=textureLod(text,(q-ed*.1-n*R*.006)/res,0.); x=vec3(over(x,tr).r,over(x,tg).g,over(x,tb).b); }
     float L=dot(n,vec2(.707,.707)), rim=1.-smoothstep(0.,R*.03+1.,d), band=1.-smoothstep(0.,R*.22,d);
     x+=rim*(.12+.6*max(L,0.)+.28*max(-L,0.))+band*band*(.16*max(L,0.)-.10*max(-L,0.));
