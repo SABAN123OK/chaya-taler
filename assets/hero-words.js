@@ -117,8 +117,11 @@ function kick(){ if(!run&&seen){run=true;last=0;requestAnimationFrame(frame)} }
 function place(){ pts.forEach(function(p){p.x=pos.x;p.y=pos.y}); ox=pos.x; oy=pos.y; mx=my=0; }
 function move(e){ rect=hero.getBoundingClientRect(); pos.x=e.clientX-rect.left; pos.y=e.clientY-rect.top; moved=performance.now(); if(grow<.03) place(); want=1; kick(); }
 if(btn&&!calm){ btn.hidden=false; btn.addEventListener('click',function(){ off=!off; btn.classList.toggle('is-off',off); btn.setAttribute('aria-label',off?'הפעלת תנועת הבועה':'עצירת תנועת הבועה'); moved=-1e9; kick(); }); }
-Promise.all([load(innerWidth<800?hero.dataset.photoM:hero.dataset.photo),document.fonts.load('400 100px Axioma','בית'),document.fonts.load('400 20px "Plinko FS"','בית')]).then(function(a){
-  photo=a[0]; tex(0,photo); size();
+/* הבועה מתחילה מיד, עם זכוכית ירקרקה; התמונה נכנסת לתוכה כשהיא נטענת (סינון אינטרנט יכול לעכב אותה) */
+Promise.all([document.fonts.load('400 100px Axioma','בית'),document.fonts.load('400 20px "Plinko FS"','בית')]).then(function(){
+  photo=document.createElement('canvas'); photo.width=photo.height=64; var x=photo.getContext('2d'), g=x.createLinearGradient(0,0,64,64); g.addColorStop(0,'#a9bdb7'); g.addColorStop(1,'#5f7a73'); x.fillStyle=g; x.fillRect(0,0,64,64);
+  tex(0,photo); size();
+  load(innerWidth<800?hero.dataset.photoM:hero.dataset.photo).then(function(i){ photo=i; tex(0,i); size(); }).catch(function(){});
   hero.addEventListener('pointermove',move); hero.addEventListener('pointerdown',move);
   hero.addEventListener('pointerleave',function(){ moved=performance.now()-2600; });
   new ResizeObserver(size).observe(hero);
