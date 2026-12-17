@@ -11,7 +11,7 @@ css = '''<meta name="robots" content="noindex">
 .th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .th.is-gl canvas{opacity:1}
 .th svg,.th__word,.th__title{position:absolute;display:block;pointer-events:none}
-.th__word{left:calc(48*var(--s));top:calc(408*var(--s));width:calc(2091.34*var(--s));height:calc(479*var(--s));background:url(images/hero/taler/bath.webp) 50% 50%/cover;opacity:.7;-webkit-mask:url(images/hero/taler/taler.svg) 0 0/100% 100%;mask:url(images/hero/taler/taler.svg) 0 0/100% 100%}
+.th__word{left:calc(48*var(--s));top:calc(408*var(--s));width:calc(2091.34*var(--s));height:calc(479*var(--s));background:url(images/hero/taler/living.webp) 50% 50%/cover;opacity:.7;-webkit-mask:url(images/hero/taler/taler.svg) 0 0/100% 100%;mask:url(images/hero/taler/taler.svg) 0 0/100% 100%}
 .th.is-gl .th__word{opacity:0;transition:opacity .01s .8s}
 .th__kicker{left:calc(675.2*var(--s));top:calc(203.4*var(--s));width:calc(840*var(--s))}
 .th__title{left:calc(1096*var(--s));top:calc(318*var(--s));transform:translate(-50%,-50%);font:400 calc(103*var(--s))/1 Axioma,sans-serif;white-space:nowrap;color:#535353}
@@ -33,6 +33,9 @@ css = '''<meta name="robots" content="noindex">
 .ct-wide .ct-wide__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ct-wide.is-gl .ct-wide__glass,.ct-wide.is-gl .ct-wide__img{visibility:hidden}
 .ct-wide{touch-action:pan-y}
+html body .ct-page:has(.ct-projs .ct-proj__img:hover) .ct-cursor-ring,html body .ct-page:has(.ct-projs .ct-proj__img:hover) .ct-cursor{opacity:0}
+.ct-bubble{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+@media (hover:hover){html body .ct-page .ct-projs .ct-proj:hover .ct-proj__img::before{background:none}}
 @media (max-width:1099.98px){
  .th__home{font-size:14px;right:6cqw}
  .th__in{inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -43,7 +46,7 @@ css = '''<meta name="robots" content="noindex">
 }
 </style>
 </head>'''
-ph = lambda m: ' '.join(f'images/hero/taler/{n}{m}.webp?v={v}' for n in ('bath', 'blue', 'bed'))   # סדר התמונות במצגת
+ph = lambda m: ' '.join(f'images/hero/taler/{n}{m}.webp?v={v}' for n in ('living', 'wood', 'bluebed', 'kitchen'))   # סדר התמונות במצגת
 sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photos="{ph("")}" data-photos-m="{ph("-m")}">
     <picture><source media="(min-width:800px)" srcset="{ph("").split()[0]}"><img class="th__bg" src="{ph("-m").split()[0]}" alt=""></picture>
     <canvas aria-hidden="true"></canvas>
@@ -67,5 +70,5 @@ sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photos="{ph(
   </section>'''
 h = h.replace('</head>', css, 1)
 h, n = re.subn(r'<section class="ct-hero"[\s\S]*?</section>', lambda m: sec, h, count=1); assert n == 1
-h = h.replace('</body>', f'<script src="assets/hero-taler-field.js?v={v}"></script>\n<script src="assets/hero-taler.js?v={v}"></script>\n<script src="assets/glass-panel.js?v={v}"></script>\n</body>', 1)
+h = h.replace('</body>', f'<script src="assets/hero-taler-field.js?v={v}"></script>\n<script src="assets/hero-taler.js?v={v}"></script>\n<script src="assets/glass-panel.js?v={v}"></script>\n<script src="assets/glass-bubble.js?v={v}"></script>\n</body>', 1)
 open('hero-taler.html', 'w', encoding='utf-8', newline='').write(h)
