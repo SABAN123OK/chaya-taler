@@ -25,10 +25,7 @@ css = '''<meta name="robots" content="noindex">
 @keyframes th-turn{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.th .th__seal .ring{animation:none}}
 .th__pause{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;padding:8px;pointer-events:auto;transition:background .3s}
-.th__home{position:absolute;right:2.5cqw;top:clamp(16px,3.4cqh,34px);padding:14px 16px 0 0;direction:ltr;text-align:right;font:500 17px/1.4 var(--font);letter-spacing:.34em;color:#3e3e3e;pointer-events:none;z-index:2}
-.th__home span{display:block;margin-right:-.34em}
-.th__home::before,.th__home::after{content:"";position:absolute;right:0;top:0;background:currentColor;opacity:.55}
-.th__home::before{width:100%;height:1px}.th__home::after{width:1px;height:100%}
+.th__home{position:absolute;right:2.5cqw;bottom:calc(clamp(12px,2.4cqh,24px) + clamp(112px,21cqh,178px)/2);transform:translateY(50%);direction:ltr;white-space:nowrap;font:500 20px/1 var(--font);letter-spacing:.34em;margin-right:-.34em;color:#3e3e3e;pointer-events:none;z-index:2}
 .th__pause[hidden]{display:none}
 .th .th__pause svg{position:static;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .th__pause .b,.th__pause.is-off .a{display:none}.th__pause.is-off .b{display:block}
@@ -37,7 +34,7 @@ css = '''<meta name="robots" content="noindex">
 .ct-wide.is-gl .ct-wide__glass,.ct-wide.is-gl .ct-wide__img{visibility:hidden}
 .ct-wide{touch-action:pan-y}
 @media (max-width:1099.98px){
- .th__home{font-size:13px;padding:10px 11px 0 0}
+ .th__home{font-size:14px;right:6cqw}
  .th__in{inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
  .th .th__in > *{position:relative;left:auto;top:auto}
  .th__kicker{width:78cqw}.th__title{transform:none;font-size:11.2cqw;margin-top:3cqw}
@@ -57,7 +54,7 @@ sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photos="{ph(
       {t['lead']}
       <p class="th__p" aria-hidden="true">הגעתם הביתה מעוד יום עבודה?<br>מגיע לכם להרגיש מה קורה כשטעם ועיצוב מהפנט נפגשים בתכנון ארכיטקטוני מדויק ופיקוח בשטח.</p>
     </div>
-    <div class="th__home" lang="en"><span>WELCOME</span><span>HOME</span></div>
+    <div class="th__home" lang="en">WELCOME HOME</div>
     <div class="th__seal" lang="en">
       <svg class="ring" viewBox="0 0 160 160" role="img" aria-label="Architecture and Design by Chaya Taler"><path id="th-ring" d="M80 80m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" fill="none"/>
         <text direction="ltr" textLength="219" lengthAdjust="spacing"><textPath href="#th-ring" startOffset="10" textLength="219" lengthAdjust="spacing">ARCHITECTURE AND DESIGN</textPath></text>
