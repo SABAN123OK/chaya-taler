@@ -9,12 +9,13 @@ var gl=cv.getContext('webgl2',{alpha:false,antialias:false}); if(!gl) return;
 var N=12, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FS=`#version 300 es
 precision highp float;
-uniform sampler2D photo,text,warp; uniform vec2 res,org,sz; uniform vec4 bb; uniform float time,R,wide;   /* wide: כמה רחב רואים דרך הבועה */
+uniform sampler2D photo,text,warp; uniform vec2 res,org,sz; uniform vec4 bb; uniform vec3 bg; uniform float time,R,wide;   /* wide: כמה רחב רואים דרך הבועה */
  uniform vec3 pt[${N}];
 out vec4 o;
 vec3 pic(vec2 p){ return texture(photo,(p-org)/sz,-.5).rgb; }
 float ink(vec2 p,float l){ return textureLod(text,p/res,l).a; }
-vec3 back(vec2 p){ vec2 q=p/res-vec2(.5,.48); return vec3(.310,.416,.392)*(1.04-.42*dot(q,q)); }
+vec3 over(vec3 c,vec4 t){ return c*(1.-t.a)+t.rgb; }   /* הכיתובים בצבע שלהם, מעל הרקע */
+vec3 back(vec2 p){ vec2 q=p/res-vec2(.5,.48); return bg*(1.01-.09*dot(q,q)); }
 /* ההיסט של האותיות מרשת הקפיצים, בדגימה ביקובית כדי שהקווים יישארו חלקים */
 vec2 bend(vec2 p){ vec2 g=vec2(textureSize(warp,0)), q=p/res*g-.5, f=fract(q); q-=f;
   vec2 f2=f*f,f3=f2*f, w0=(1.-f)*(1.-f)*(1.-f)/6., w1=(4.-6.*f2+3.*f3)/6., w3=f3/6., w2=1.-w0-w1-w3, a=w0+w1, b=w2+w3;
@@ -35,8 +36,8 @@ void main(){
   float d=(p.x<bb.x||p.y<bb.y||p.x>bb.z||p.y>bb.w)?-1e4:blob(p), a=smoothstep(-.7,.7,d);
   vec2 n=vec2(0);
   if(d>-R*.5){ vec2 e=vec2(1.5,0), g=vec2(blob(p+e.xy)-blob(p-e.xy),blob(p+e.yx)-blob(p-e.yx))/3.; n=g/max(length(g),.6);
-    c*=1.-.3*exp(-max(-d,0.)/(R*.12))*(.6-.4*n.y)*smoothstep(-R*.5,-R*.25,d); }
-  if(a<1.) c=mix(c,vec3(1),ink(p-w,0.));
+    c*=1.-.24*exp(-max(-d,0.)/(R*.12))*(.6-.4*n.y)*smoothstep(-R*.5,-R*.25,d); }
+  if(a<1.) c=over(c,textureLod(text,(p-w)/res,0.));
   if(a>0.){
     vec3 m=core(p); float rr=min(m.z,R*.86);
     vec2 ed=n*rr*.5*pow(clamp(1.-d/(rr*.42+1.),0.,1.),2.), f=p-(m.xy-p)*wide+ed;
@@ -46,8 +47,8 @@ void main(){
     /* הכיתובים דרך הזכוכית: מוגדלים, נמרחים בשוליים, ועם פיזור צבע קל. התמונה מתכהה רק סביב האותיות עצמן */
     vec2 k=(p-m.xy)/R, sw=vec2(-k.y,k.x)*R*.16*exp(-dot(k,k)*1.6), q=p-w*.5+(m.xy-p)*.38+sw+ed*1.15+R*.03*vec2(sin(p.y/R*4.+time),cos(p.x/R*3.6-time*.9));
     float h=clamp(ink(q,5.)*1.5+ink(q,3.5)*1.3,0.,1.);
-    x*=1.-.58*h;
-    x=mix(x,vec3(1),vec3(ink(q+ed*.1+n*R*.006,0.),ink(q,0.),ink(q-ed*.1-n*R*.006,0.)));
+    x=mix(x,vec3(1),.12+.62*h);
+    { vec4 tr=textureLod(text,(q+ed*.1+n*R*.006)/res,0.), tg=textureLod(text,q/res,0.), tb=textureLod(text,(q-ed*.1-n*R*.006)/res,0.); x=vec3(over(x,tr).r,over(x,tg).g,over(x,tb).b); }
     float L=dot(n,vec2(.707,.707)), rim=1.-smoothstep(0.,R*.03+1.,d), band=1.-smoothstep(0.,R*.22,d);
     x+=rim*(.12+.6*max(L,0.)+.28*max(-L,0.))+band*band*(.16*max(L,0.)-.10*max(-L,0.));
     c=mix(c,clamp(x,0.,1.),a); }
@@ -56,11 +57,11 @@ function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(
 var pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}'));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
-var U={}; ['photo','text','warp','res','org','sz','bb','time','R','wide','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+var U={}; ['photo','text','warp','res','org','sz','bb','bg','time','R','wide','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
 gl.uniform1i(U.photo,0); gl.uniform1i(U.text,1); gl.uniform1i(U.warp,2);
 var T=[gl.createTexture(),gl.createTexture()];
 function tex(unit,i){ gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,T[unit]);
-  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,unit===1); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i); gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   var wr=unit?gl.CLAMP_TO_EDGE:gl.MIRRORED_REPEAT; gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wr); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wr); }
 function load(src){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ok(i)}; i.onerror=no; i.src=src }) }
@@ -85,12 +86,12 @@ function spring(dt){
 }
 /* מצייר את הכיתובים בדיוק במקום שבו הם עומדים בעמוד */
 function draw(){
-  var c=document.createElement('canvas'), x=c.getContext('2d'); c.width=cv.width; c.height=cv.height; x.scale(dpr,dpr); x.fillStyle='#fff'; x.direction='rtl'; x.textAlign='left';
+  var c=document.createElement('canvas'), x=c.getContext('2d'); c.width=cv.width; c.height=cv.height; x.scale(dpr,dpr); x.direction='rtl'; x.textAlign='left';
   [].forEach.call(hero.querySelectorAll('.th__in svg'),function(s){ var b=s.getBoundingClientRect(), v=s.viewBox.baseVal; if(!b.width) return;
-    x.save(); x.translate(b.left-rect.left,b.top-rect.top); x.scale(b.width/v.width,b.height/v.height); x.translate(-v.x,-v.y);
+    x.save(); x.fillStyle=getComputedStyle(s).color; x.translate(b.left-rect.left,b.top-rect.top); x.scale(b.width/v.width,b.height/v.height); x.translate(-v.x,-v.y);
     [].forEach.call(s.querySelectorAll('path'),function(p){x.fill(new Path2D(p.getAttribute('d')))}); x.restore(); });
   var t=document.createTreeWalker(hero.querySelector('.th__in'),NodeFilter.SHOW_TEXT), n, g=document.createRange();
-  while(n=t.nextNode()){ if(n.parentNode.closest('svg')) continue; var f=getComputedStyle(n.parentNode), re=/\S+/g, m; x.font=f.fontWeight+' '+f.fontSize+' '+f.fontFamily;
+  while(n=t.nextNode()){ if(n.parentNode.closest('svg')) continue; var f=getComputedStyle(n.parentNode), re=/\S+/g, m; x.fillStyle=f.color; x.font=f.fontWeight+' '+f.fontSize+' '+f.fontFamily;
     while(m=re.exec(n.data)){ g.setStart(n,m.index); g.setEnd(n,m.index+m[0].length); var b=g.getBoundingClientRect(); if(!b.width) continue;
       var k=x.measureText(m[0]); x.fillText(m[0],b.left-rect.left,b.top-rect.top+(b.height-k.fontBoundingBoxAscent-k.fontBoundingBoxDescent)/2+k.fontBoundingBoxAscent); } }
   tex(1,c); }
@@ -98,7 +99,7 @@ function size(){
   rect=hero.getBoundingClientRect(); if(rect.width<2||rect.height<2) return; dpr=Math.min(devicePixelRatio||1,2); W=rect.width; H=rect.height;
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height); R=Math.max(62,Math.min(W*.105,205));
   var k=Math.max(W/photo.width,H/photo.height)*dpr, pw=photo.width*k, p2=photo.height*k;
-  gl.uniform2f(U.res,cv.width,cv.height); gl.uniform1f(U.R,R*dpr); gl.uniform1f(U.wide,W<800?1.5:.45); gl.uniform2f(U.sz,pw,p2); gl.uniform2f(U.org,(cv.width-pw)/2,(cv.height-p2)/2);
+  gl.uniform2f(U.res,cv.width,cv.height); gl.uniform3fv(U.bg,getComputedStyle(hero).backgroundColor.match(/\d+/g).slice(0,3).map(function(v){return v/255})); gl.uniform1f(U.R,R*dpr); gl.uniform1f(U.wide,W<800?1.5:.45); gl.uniform2f(U.sz,pw,p2); gl.uniform2f(U.org,(cv.width-pw)/2,(cv.height-p2)/2);
   draw(); kick(); }
 function frame(t){
   var dt=Math.min(40,t-last||16)/16.7; last=t;
