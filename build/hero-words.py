@@ -3,6 +3,17 @@
 import re, json, time
 h = open('hero-taler.html', encoding='utf-8').read(); t = json.load(open('build/hero-taler-text.json')); v = format(int(time.time()), 'x')
 css = '''<style>
+/* מסך הפתיחה ננעץ בזמן שהבועות נפתחות, ואז העמוד ממשיך */
+html body .ct-page{overflow:clip}
+.th-pin.is-live{height:340svh}
+.th-pin.is-live .th{position:sticky;top:0;height:100lvh}
+/* בטלפון: התמונות ממלאות גם כששורת הכתובת נעלמת, והכיתובים נשארים במרכז המסך הנראה */
+.th-pin.is-live .th .th__in{bottom:auto;height:100svh}
+.th-pin.is-live .th .th__pause{bottom:calc(20px + 100lvh - 100svh)}
+@media (max-width:1099.98px){.th-pin.is-live{height:290svh}}
+.ct-head{transition:background-color .4s ease,box-shadow .4s ease,padding .4s ease,translate .5s cubic-bezier(.3,.7,.2,1)!important}
+html.is-homes .ct-head:not(.is-open):not(:focus-within){translate:0 -110%}
+.th__pause.is-away{opacity:0;pointer-events:none}
 @media (min-width:1921px){html body{overflow-x:clip}html body .ct-page{overflow:visible}}
 .ct-head{--on-photo:#3e3e3e}
 html body .ct-head:not(.is-solid):not(.is-open) .ct-head__logo img{filter:none}
@@ -33,9 +44,11 @@ html body .ct-page .th .th__p{display:block;width:max-content;max-width:88cqw;ma
 }
 </style>
 </head>'''
-sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photo="images/hero/taler/house.webp?v={v}" data-photo-m="images/hero/taler/house-m.webp?v={v}">
+sec = f'''<div class="th-pin">
+  <section class="th" id="top" aria-label="פתיחה" data-photo="images/hero/taler/house.webp?v={v}" data-photo-m="images/hero/taler/house-m.webp?v={v}" {' '.join(f'data-home{i}="images/hero/taler/home-{i}.webp?v={v}"' for i in range(1,5))}>
     <script>(function(){{var h=document.querySelector('.th'),n=performance.getEntriesByType('navigation')[0]||{{}},r=document.referrer;
-      if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.WebGL2RenderingContext||scrollY>40||location.hash||n.type==='back_forward'||(n.type!=='reload'&&r&&r.indexOf(location.origin)===0))return;
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.WebGL2RenderingContext)return; h.parentNode.classList.add('is-live');
+      if(scrollY>40||location.hash||n.type==='back_forward'||(n.type!=='reload'&&r&&r.indexOf(location.origin)===0))return;
       h.classList.add('is-intro');setTimeout(function(){{h.classList.remove('is-intro')}},5000)}})()</script>
     <canvas aria-hidden="true"></canvas>
     <div class="th__in">
@@ -45,7 +58,8 @@ sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photo="image
     </div>
     <button class="th__pause" type="button" hidden aria-label="עצירת תנועת הבועה"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 7v10M15 7v10"/><path class="b" d="M9 6.5v11l8.5-5.5z"/></svg></button>
     <h1 class="ct-vh">להתפנק כל יום מחדש בבית עוצר נשימה. TALER</h1>
-  </section>'''
+  </section>
+  </div>'''
 pre = ''.join(f'<link rel="preload" as="image" fetchpriority="high" href="images/hero/taler/house{x}.webp?v={v}" media="({m})">\n' for x, m in (('', 'min-width:800px'), ('-m', 'max-width:799.98px')))
 h = h.replace('</head>', pre + css, 1)
 h, n = re.subn(r'<section class="th"[\s\S]*?</section>', lambda m: sec, h, count=1); assert n == 1

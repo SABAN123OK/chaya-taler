@@ -73,9 +73,20 @@ html body .ct-page:has(:is(.ct-projs .ct-proj__img,.ct-cta2__block):hover) :is(.
  .th .th__lead{display:none}.th__p{display:block;width:88cqw;text-align:center;font-size:20px;line-height:1.3;color:#fff;pointer-events:none}
 }
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="images/hero/taler/house.webp?v=6b23df0a" media="(min-width:800px)">
-<link rel="preload" as="image" fetchpriority="high" href="images/hero/taler/house-m.webp?v=6b23df0a" media="(max-width:799.98px)">
+<link rel="preload" as="image" fetchpriority="high" href="images/hero/taler/house.webp?v=6b23e15e" media="(min-width:800px)">
+<link rel="preload" as="image" fetchpriority="high" href="images/hero/taler/house-m.webp?v=6b23e15e" media="(max-width:799.98px)">
 <style>
+/* מסך הפתיחה ננעץ בזמן שהבועות נפתחות, ואז העמוד ממשיך */
+html body .ct-page{overflow:clip}
+.th-pin.is-live{height:340svh}
+.th-pin.is-live .th{position:sticky;top:0;height:100lvh}
+/* בטלפון: התמונות ממלאות גם כששורת הכתובת נעלמת, והכיתובים נשארים במרכז המסך הנראה */
+.th-pin.is-live .th .th__in{bottom:auto;height:100svh}
+.th-pin.is-live .th .th__pause{bottom:calc(20px + 100lvh - 100svh)}
+@media (max-width:1099.98px){.th-pin.is-live{height:290svh}}
+.ct-head{transition:background-color .4s ease,box-shadow .4s ease,padding .4s ease,translate .5s cubic-bezier(.3,.7,.2,1)!important}
+html.is-homes .ct-head:not(.is-open):not(:focus-within){translate:0 -110%}
+.th__pause.is-away{opacity:0;pointer-events:none}
 @media (min-width:1921px){html body{overflow-x:clip}html body .ct-page{overflow:visible}}
 .ct-head{--on-photo:#3e3e3e}
 html body .ct-head:not(.is-solid):not(.is-open) .ct-head__logo img{filter:none}
@@ -131,9 +142,11 @@ html body .ct-page .th .th__p{display:block;width:max-content;max-width:88cqw;ma
   <div class="ct-cursor-ring" aria-hidden="true"></div>
 
   <!-- ===== HERO ===== -->
-  <section class="th" id="top" aria-label="פתיחה" data-photo="images/hero/taler/house.webp?v=6b23df0a" data-photo-m="images/hero/taler/house-m.webp?v=6b23df0a">
+  <div class="th-pin">
+  <section class="th" id="top" aria-label="פתיחה" data-photo="images/hero/taler/house.webp?v=6b23e15e" data-photo-m="images/hero/taler/house-m.webp?v=6b23e15e" data-home1="images/hero/taler/home-1.webp?v=6b23e15e" data-home2="images/hero/taler/home-2.webp?v=6b23e15e" data-home3="images/hero/taler/home-3.webp?v=6b23e15e" data-home4="images/hero/taler/home-4.webp?v=6b23e15e">
     <script>(function(){var h=document.querySelector('.th'),n=performance.getEntriesByType('navigation')[0]||{},r=document.referrer;
-      if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.WebGL2RenderingContext||scrollY>40||location.hash||n.type==='back_forward'||(n.type!=='reload'&&r&&r.indexOf(location.origin)===0))return;
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.WebGL2RenderingContext)return; h.parentNode.classList.add('is-live');
+      if(scrollY>40||location.hash||n.type==='back_forward'||(n.type!=='reload'&&r&&r.indexOf(location.origin)===0))return;
       h.classList.add('is-intro');setTimeout(function(){h.classList.remove('is-intro')},5000)})()</script>
     <canvas aria-hidden="true"></canvas>
     <div class="th__in">
@@ -144,6 +157,7 @@ html body .ct-page .th .th__p{display:block;width:max-content;max-width:88cqw;ma
     <button class="th__pause" type="button" hidden aria-label="עצירת תנועת הבועה"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 7v10M15 7v10"/><path class="b" d="M9 6.5v11l8.5-5.5z"/></svg></button>
     <h1 class="ct-vh">להתפנק כל יום מחדש בבית עוצר נשימה. TALER</h1>
   </section>
+  </div>
 
   <!-- ===== THE PERFECT BALANCE ===== -->
   <section class="ct-balance" id="about">
@@ -610,7 +624,7 @@ html body .ct-page .th .th__p{display:block;width:max-content;max-width:88cqw;ma
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/nav.js?v=mxq4av37"></script>
 <script src="assets/site.js?v=mxq4av37"></script>
-<script src="assets/hero-words.js?v=6b23df0a"></script>
+<script src="assets/hero-words.js?v=6b23e15e"></script>
 <script src="assets/glass-panel.js?v=6b23ce55"></script>
 <script src="assets/glass-bubble.js?v=6b23ce55"></script>
 </body>
