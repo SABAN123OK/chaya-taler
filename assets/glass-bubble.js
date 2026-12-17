@@ -1,13 +1,13 @@
-/* בועת הזכוכית על תמונות הפרויקטים (עמוד ניסיון): אותה בועה כמו במסך הפתיחה, רק במעבר עכבר ורק על התמונה.
+/* בועת הזכוכית על תמונות הפרויקטים ובאזור "הבית שלכם ראוי לגימור" (עמוד ניסיון): אותה בועה כמו במסך הפתיחה, רק במעבר עכבר ורק על התמונה.
    התמונה עצמה לא משתנה: הקנבס שקוף, ורק הבועה מצוירת עליו. קנבס אחד משותף עובר בין התמונות. */
 (function(){
 'use strict';
-var boxes=document.querySelectorAll('.ct-projs .ct-proj__img');
+var boxes=document.querySelectorAll('.ct-projs .ct-proj__img, .ct-cta2__block');
 if(!boxes.length||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
 var N=12, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FS=`#version 300 es
 precision highp float;
-uniform sampler2D photo; uniform vec2 res; uniform vec4 im; uniform float time,R; uniform vec3 pt[${N}];
+uniform sampler2D photo; uniform vec2 res; uniform vec4 im; uniform float time,R,dark; uniform vec3 pt[${N}];
 out vec4 o;
 /* im = מקום התמונה המלאה ביחס למסגרת: פינה וגודל */
 vec3 pic(vec2 p,float b){ return texture(photo,(p-im.xy)/im.zw,b).rgb; }
@@ -29,6 +29,8 @@ void main(){
     vec3 m=core(p); float rr=min(m.z,R*.86);
     vec2 ed=n*rr*.5*pow(clamp(1.-d/(rr*.42+1.),0.,1.),2.), f=p+(m.xy-p)*.3+ed;
     c=vec3(pic(f+ed*.2,0.).r,pic(f,0.).g,pic(f-ed*.2,0.).b);
+    /* אזור עם הכהיה (CTA): אותו גרדיאנט כמו ברקע, מעט בהיר יותר בתוך הבועה, וכמעט מלא מאחורי הטקסט שמימין */
+    if(dark>0.){ float x=p.x/res.x, q=x<.55?mix(.35,.7,x/.55):mix(.7,.86,(x-.55)/.45); c*=1.-.847*q*mix(.6,.9,smoothstep(.15,.5,x)); }
     float L=dot(n,vec2(.707,.707)), rim=1.-smoothstep(0.,R*.05+1.,d), band=1.-smoothstep(0.,R*.22,d);
     c+=.03+rim*(.12+.6*max(L,0.)+.28*max(-L,0.))+band*band*(.16*max(L,0.)-.10*max(-L,0.));
     c=clamp(c,0.,1.); }
@@ -42,7 +44,7 @@ function init(){
   var pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}'));
   gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
-  U={}; ['res','im','time','R','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+  U={}; ['res','im','time','R','dark','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
 }
 function load(){
   var key=img.currentSrc||img.src, t=tex.get(key);
@@ -68,7 +70,7 @@ function frame(t){
   pts.forEach(function(p,j){ var o=j?pts[j-1]:pos, e=1-Math.pow(1-(calm?1:(j?.25-.008*j:.28)),dt); p.x+=(o.x-p.x)*e; p.y+=(o.y-p.y)*e; b.set([p.x*dpr,p.y*dpr,R*dpr*grow*(.2+.66*(1-j/N))],j*3) });
   /* מקום התמונה נמדד בכל פריים, כך שהבועה נשארת צמודה אליה גם בפרלקס ובזום */
   gl.uniform4f(U.im,(q.left-r.left+(q.width-w)*f[0]/100)*dpr,(q.top-r.top+(q.height-h)*f[1]/100)*dpr,w*dpr,h*dpr);
-  gl.uniform2f(U.res,cv.width,cv.height); gl.uniform1f(U.R,R*dpr); gl.uniform1f(U.time,calm?0:t/1000); gl.uniform3fv(U.pt,b);
+  gl.uniform2f(U.res,cv.width,cv.height); gl.uniform1f(U.R,R*dpr); gl.uniform1f(U.dark,box.classList.contains('ct-cta2__block')?1:0); gl.uniform1f(U.time,calm?0:t/1000); gl.uniform3fv(U.pt,b);
   gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES,0,3);
   if(want||grow>.004) requestAnimationFrame(frame); else { run=false; cv.remove(); box=null; } }
 [].forEach.call(boxes,function(b){
