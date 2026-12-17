@@ -9,7 +9,11 @@ var PULL=.42, PUFF=-.1, GLUE='.9';   // כמה האותיות נמשכות עם 
 var N=12, touch=!matchMedia('(hover:hover) and (pointer:fine)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FS=`#version 300 es
 precision highp float;
-const float PAD=160.,STEP=6., BACK=.48, VEIL=.08, DEEP=.72;   // BACK = כמה רואים את התמונה ברקע (בפיגמה 10%), VEIL = לבן בתוך האותיות (בפיגמה 30%), DEEP = הכהיית האותיות כדי שיבלטו על רקע חזק (1 = בלי)
+const float PAD=160.,STEP=6.;
+/* הרקע: התמונה מאחורי שכבה כהה. האותיות: התמונה בגוון המקורי, עם הרמה קלה של האזורים הכהים כדי שהמילה תבלוט תמיד */
+const float SHADE=.34, LIFT=.16, BUBBLE=.85, FAR=.5;   // בהירות הבועה ליד המילה, ורחוק ממנה (מאחורי הטקסטים הלבנים)
+vec3 back(vec3 c){ return c*SHADE*vec3(.98,1.,1.); }
+vec3 lit(vec3 c){ return mix(pow(max(c,0.),vec3(.78)),vec3(1),LIFT); }
 uniform sampler2D photo,next,map,warp,field; uniform vec2 res,wpos,szA,szB; uniform float u,time,R,tr; uniform vec3 pt[${N}];
 out vec4 o;
 /* p = פיקסלים של המסך, ראשית למעלה משמאל */
@@ -31,12 +35,12 @@ vec2 bend(vec2 p){ vec2 g=vec2(textureSize(warp,0)), q=p/res*g-.5, f=fract(q); q
   vec2 f2=f*f,f3=f2*f, w0=(1.-f)*(1.-f)*(1.-f)/6., w1=(4.-6.*f2+3.*f3)/6., w3=f3/6., w2=1.-w0-w1-w3, a=w0+w1, b=w2+w3;
   vec2 u0=(q-.5+w1/a)/g, u1=(q+1.5+w3/b)/g;
   return mix(mix(texture(warp,u1).xy,texture(warp,vec2(u0.x,u1.y)).xy,a.x),mix(texture(warp,vec2(u1.x,u0.y)).xy,texture(warp,u0).xy,a.x),a.y); }
-/* האותיות לבדן, רחוק מהבועה: בדיוק לפי פיגמה. תמונה חיוורת (BACK), ובתוך האותיות תמונה מלאה מאחורי זכוכית */
+/* האותיות לבדן, רחוק מהבועה: בדיוק לפי פיגמה. תמונה מאחורי שכבה כהה, ובתוך האותיות תמונה מלאה מאחורי זכוכית */
 vec3 scene(vec2 p,vec2 w,vec3 l){
-  vec3 bg=mix(vec3(1),pic(p,0.),BACK); float a=smoothstep(-.5,.5,l.z*u); p-=w;
+  vec3 bg=back(pic(p,0.)); float a=smoothstep(-.5,.5,l.z*u); p-=w;
   if(a>0.){ vec2 d=l.xy*u; float r=bendy(d);
     vec3 c=vec3(soft(p+d*1.12,r).r,soft(p+d*1.02,r).g,soft(p+d*.92,r).b);
-    c=mix(c,vec3(1),VEIL)*DEEP;
+    c=lit(c);
     vec2 n=-normalize(l.xy+1e-4); float rim=(1.-smoothstep(0.,2.2,l.z))*step(.5,length(l.xy));
     c+=rim*.28*abs(dot(n,vec2(-.707,-.707)));
     bg=mix(bg,c,a); }
@@ -63,7 +67,7 @@ void main(){
   if(t<=0.) c=scene(p,w,l);
   else {
     float d=mix(dl,db,t)+K*t*(1.-t);
-    vec3 base=mix(vec3(1),pic(p,0.),BACK);
+    vec3 base=back(pic(p,0.));
     if(d<-30.*u-2.) c=base;
     else {
       vec2 e=vec2(1.5,0), E=vec2(5.*u,0);
@@ -77,7 +81,7 @@ void main(){
         vec2 ed=n*A*pow(clamp(1.-d/D,0.,1.),2.); ed=mix(l.xy*u*step(-2.,l.z),ed,smoothstep(0.,.18,t));
         vec2 f=p-w*(1.-t)+(m.xy-p)*.3*t*t*(3.-2.*t)+ed; float r=bendy(ed)*(1.-t);
         c=vec3(soft(f+ed*mix(.12,.2,t),r).r,soft(f+ed*.02*(1.-t),r).g,soft(f-ed*mix(.08,.2,t),r).b);
-        c=mix(c,vec3(1),mix(VEIL,.05,smoothstep(0.,1.,t)))*mix(DEEP,1.,smoothstep(0.,1.,t));
+        c=mix(lit(c),c*mix(FAR,BUBBLE,smoothstep(-R*.8,0.,dl)),smoothstep(0.,1.,t));
         float L=dot(n,vec2(.707,.707));                     /* אור מ-45- כמו בפיגמה */
         float rim=1.-smoothstep(0.,mix(2.2*u,3.5*u+1.5,t),d), band=1.-smoothstep(0.,R*.22,d);
         c+=rim*mix(.28*abs(L),.12+.6*max(L,0.)+.28*max(-L,0.),t)+t*band*band*(.16*max(L,0.)-.10*max(-L,0.));
