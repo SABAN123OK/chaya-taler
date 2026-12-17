@@ -18,6 +18,8 @@ html body .ct-head:not(.is-solid):not(.is-open) .ct-head__logo img{filter:bright
 .th{position:relative;margin-top:0;margin-inline:calc(50% - (100vw - var(--sbw,0px))/2);height:100svh;overflow:hidden;background:#24241f;color:#fff;container-type:size;touch-action:pan-y;isolation:isolate}
 .th__in{--s:min(calc(100cqw/2188),calc((100cqh - var(--head-h))/1060));position:absolute;left:50%;top:calc(50% + var(--head-h)/2);width:calc(2188*var(--s));height:calc(1263*var(--s));transform:translate(-50%,-50.5%)}
 .th__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.36) contrast(1.15)}
+/* מצב חלק: רקע ירוק כהה, התמונה רק באותיות ובבועה. לחזרה לתמונה ברקע: להסיר data-bg="green" (או לפתוח עם ?bg=photo) */
+.th[data-bg="green"]{background:#4f6a64}.th[data-bg="green"] .th__bg{display:none}.th[data-bg="green"]::after{display:none}
 .th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .th.is-gl canvas{opacity:1}
 .th svg,.th__word,.th__title{position:absolute;display:block;pointer-events:none}
@@ -59,8 +61,9 @@ html body .ct-page:has(:is(.ct-projs .ct-proj__img,.ct-cta2__block):hover) :is(.
 </style>
 </head>'''
 ph = lambda m: ' '.join(f'images/hero/taler/{n}{m}.webp?v={v}' for n in ('stairs', 'salon'))   # סדר התמונות במצגת
-sec = f'''<section class="th" id="top" aria-label="פתיחה" data-photos="{ph("")}" data-photos-m="{ph("-m")}">
+sec = f'''<section class="th" id="top" aria-label="פתיחה" data-bg="green" data-photos="{ph("")}" data-photos-m="{ph("-m")}">
     <picture><source media="(min-width:800px)" srcset="{ph("").split()[0]}"><img class="th__bg" src="{ph("-m").split()[0]}" alt=""></picture>
+    <script>if(/bg=photo/.test(location.search))document.querySelector('.th').removeAttribute('data-bg')</script>
     <canvas aria-hidden="true"></canvas>
     <div class="th__in">
       {t['kicker']}

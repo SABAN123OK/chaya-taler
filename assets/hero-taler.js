@@ -3,9 +3,10 @@
 (function(){
 'use strict';
 var hero=document.querySelector('.th'); if(!hero) return;
+var green=hero.dataset.bg==='green';   // מצב חלק: רקע ירוק, התמונה רק בתוך הזכוכית
 var cv=hero.querySelector('canvas'), word=hero.querySelector('.th__word');
 var gl=cv.getContext('webgl2',{alpha:false,antialias:false}); if(!gl||!window.TALER_FIELD) return;   // בלי WebGL נשארת הגרסה הסטטית מתחת
-var PULL=.42, PUFF=-.1, GLUE='.9';   // כמה האותיות נמשכות עם התנועה, כמה הן נשאבות אל הבועה, וכמה חזק הג׳לי מתחבר (ביחס לרדיוס הבועה)
+var PULL=green?.27:.42, PUFF=green?-.06:-.1, GLUE=green?'.62':'.9';   // כמה האותיות נמשכות עם התנועה, כמה הן נשאבות אל הבועה, וכמה חזק הג׳לי מתחבר (ביחס לרדיוס הבועה)
 var N=12, touch=!matchMedia('(hover:hover) and (pointer:fine)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FS=`#version 300 es
 precision highp float;
@@ -13,7 +14,7 @@ const float PAD=160.,STEP=6.;
 /* הרקע: התמונה מאחורי שכבה כהה. האותיות: התמונה בגוון המקורי, עם הרמה קלה של האזורים הכהים כדי שהמילה תבלוט תמיד */
 const float SHADE=.45, LIFT=.16, BUBBLE=.85, FAR=.5;   // בהירות הבועה ליד המילה, ורחוק ממנה (מאחורי הטקסטים הלבנים)
 vec3 lit(vec3 c){ return mix(pow(max(c,0.),vec3(.78)),vec3(1),LIFT); }
-uniform sampler2D photo,next,map,warp,field; uniform vec2 res,wpos,szA,szB; uniform float u,time,R,tr; uniform vec3 pt[${N}];
+uniform sampler2D photo,next,map,warp,field; uniform vec2 res,wpos,szA,szB; uniform float u,time,R,tr,solid; uniform vec4 tx[5]; uniform vec3 pt[${N}];
 out vec4 o;
 /* p = פיקסלים של המסך, ראשית למעלה משמאל */
 /* החלפת תמונה: רכס ג׳לי אנכי שחולף מימין לשמאל, מעוות את מה שמתחתיו ומשאיר אחריו את התמונה הבאה */
@@ -24,7 +25,9 @@ vec3 pic(vec2 p,float b){
   vec3 c=mix(texture(photo,q/szA+.5,b).rgb,texture(next,q/szB+.5,b).rgb,smoothstep(-.32,.32,x));
   return c+e*(.10*exp(-pow((x+.75)*3.2,2.))-.07*exp(-pow((x-.8)*3.,2.))); }
 /* הרקע הכהה: דגימה מהרמה המלאה, הדגשת פרטים (הפרש מגרסה מטושטשת) ועקומת ניגודיות, כדי שההכהיה לא תיראה כמו טשטוש */
-vec3 back(vec2 p){ vec3 c=pic(p,-.8); c+=(c-pic(p,1.6))*.34+(c-pic(p,4.))*.22; return pow(clamp(c,0.,1.),vec3(1.4))*SHADE; }
+/* solid=1: רקע חלק בירוק הכהה של המותג (#4f6a64), והתמונה נראית רק בתוך האותיות והבועה */
+vec3 back(vec2 p){ if(solid>.5){ vec2 q=p/res-vec2(.5,.48); return vec3(.310,.416,.392)*(1.04-.42*dot(q,q)); }
+  vec3 c=pic(p,-.8); c+=(c-pic(p,1.6))*.34+(c-pic(p,4.))*.22; return pow(clamp(c,0.,1.),vec3(1.4))*SHADE; }
 /* חד במרכז, ורך רק היכן שהזכוכית מעקמת חזק, כדי שפרטים עדינים (עלים) לא יהפכו לרעש */
 float bendy(vec2 d){ return smoothstep(6.,38.,length(d)/u); }
 vec3 soft(vec2 p,float k){ float r=u*(.6+3.9*k), b=2.6*k-.6; return (pic(p,b)*2.+pic(p+vec2(r,0),b)+pic(p-vec2(r,0),b)+pic(p+vec2(0,r),b)+pic(p-vec2(0,r),b))/6.; }
@@ -59,6 +62,10 @@ float blob(vec2 p){
 vec3 core(vec2 p){ vec3 s=vec3(0); float w=0.;
   for(int i=0;i<${N};i++){ if(pt[i].z<1.) continue; vec2 v=p-pt[i].xy; float a=exp(-min(dot(v,v)/(pt[i].z*pt[i].z*.9+R*R*.05),40.)); s+=pt[i]*a; w+=a; }
   return s/max(w,1e-20); }
+/* בהירות הבועה: במצב החלק התמונה נחשפת במלואה, ומתכהה ברכות רק מאחורי הכיתובים */
+float glow(vec2 p,float dl){ if(solid<.5) return mix(FAR,BUBBLE,smoothstep(-R*.8,0.,dl));
+  float m=1.; for(int i=0;i<5;i++){ if(tx[i].z<1.) continue; vec2 q=abs(p-tx[i].xy)-tx[i].zw; m=min(m,smoothstep(12.*u+5.,48.*u+20.,length(max(q,0.)))); }
+  return mix(.42,1.,m); }
 void main(){
   vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y), w=bend(p), q=p-w;
   float K=R*${GLUE}, db=blob(p), dw=word(q); vec3 l=lett(q), c;
@@ -82,7 +89,7 @@ void main(){
         vec2 ed=n*A*pow(clamp(1.-d/D,0.,1.),2.); ed=mix(l.xy*u*step(-2.,l.z),ed,smoothstep(0.,.18,t));
         vec2 f=p-w*(1.-t)+(m.xy-p)*.3*t*t*(3.-2.*t)+ed; float r=bendy(ed)*(1.-t);
         c=vec3(soft(f+ed*mix(.12,.2,t),r).r,soft(f+ed*.02*(1.-t),r).g,soft(f-ed*mix(.08,.2,t),r).b);
-        c=mix(lit(c),c*mix(FAR,BUBBLE,smoothstep(-R*.8,0.,dl)),smoothstep(0.,1.,t));
+        c=mix(lit(c),c*glow(p,dl),smoothstep(0.,1.,t));
         float L=dot(n,vec2(.707,.707));                     /* אור מ-45- כמו בפיגמה */
         float rim=1.-smoothstep(0.,mix(2.2*u,3.5*u+1.5,t),d), band=1.-smoothstep(0.,R*.22,d);
         c+=rim*mix(.28*abs(L),.12+.6*max(L,0.)+.28*max(-L,0.),t)+t*band*band*(.16*max(L,0.)-.10*max(-L,0.));
@@ -92,7 +99,7 @@ function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(
 var pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}'));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
-var U={}; ['photo','next','map','warp','field','res','wpos','szA','szB','tr','u','time','R','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+var U={}; ['photo','next','map','warp','field','res','wpos','szA','szB','tr','u','time','R','solid','tx','pt'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
 gl.uniform1i(U.photo,0); gl.uniform1i(U.map,1); gl.uniform1i(U.warp,2); gl.uniform1i(U.field,3); gl.uniform1i(U.next,4);
 function tex(unit,src,mip){return new Promise(function(ok,no){var i=new Image();i.onload=function(){
   var tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
@@ -138,8 +145,10 @@ setInterval(function(){ if(paused||calm||turn||pics.length<2||!shown||!seen||doc
 function size(){
   rect=hero.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,touch?2:1.5); W=rect.width; H=rect.height;
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height);
-  var w=word.getBoundingClientRect(); u=w.width/2091.34; wy=w.top-rect.top+w.height*.62; R=Math.max(42,Math.min(W*.058,110));
+  var w=word.getBoundingClientRect(); u=w.width/2091.34; wy=w.top-rect.top+w.height*.62; R=green?Math.max(46,Math.min(W*.098,190)):Math.max(42,Math.min(W*.058,110));
   gl.uniform2f(U.res,cv.width,cv.height); gl.uniform2f(U.wpos,(w.left-rect.left)*dpr,(w.top-rect.top)*dpr); gl.uniform1f(U.u,u*dpr);
+  var bx=new Float32Array(20), k=0; [].forEach.call(hero.querySelectorAll('.th__kicker,.th__title,.th__lead,.th__p,.th__home,.th__seal'),function(n){ var b=n.getBoundingClientRect(); if(b.width&&k<5) bx.set([(b.left+b.width/2-rect.left)*dpr,(b.top+b.height/2-rect.top)*dpr,b.width/2*dpr,b.height/2*dpr],4*k++) });
+  gl.uniform4fv(U.tx,bx); gl.uniform1f(U.solid,green?1:0);
   bind(); gl.uniform1f(U.R,R*dpr); gl.drawArrays(gl.TRIANGLES,0,3); kick(); }
 function frame(t){
   var dt=Math.min(40,t-last||16)/16.7; last=t;
