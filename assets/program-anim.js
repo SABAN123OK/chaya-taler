@@ -56,7 +56,7 @@
     setTimeout(function () { hero.classList.add('is-on'); }, 80);
   }
 
-  /* ---------- מונים: 80% ו-500 ₪ ---------- */
+  /* ---------- מונים: 80% ו-497 ₪ ---------- */
   var countUp = function (el, to, suffix) {
     var t0 = null;
     var step = function (t) {

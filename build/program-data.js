@@ -3,7 +3,7 @@
 const U = 'https://taler-arc.com/wp-content/uploads/';
 module.exports = {
   name: 'פרוגרמת המערכות והמטבח המלאה',
-  price: 500,
+  price: 497,
   hero: {
     title: ['הבית כבר כמעט גמור...', 'ואפשר אפילו להדליק את התאורה המושקעת!'],
     lead: 'הנגר מתקין את המטבח. הלקוחה ואת כבר עייפות <mark class="ct-pg-key">ורק רוצות לקבל את המפתח</mark> לדירת החלומות.',
