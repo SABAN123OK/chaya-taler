@@ -376,6 +376,7 @@ function listTestimonials() {
     rc(box);
     T.items.forEach(function (t, i) {
       box.appendChild(el('article', { class: 'ad-row' },
+        t.photo ? el('img', { class: 'ad-row__img', src: preview(t.photo), alt: '', loading: 'lazy' }) : null,
         el('div', { class: 'ad-row__main' }, el('p', { class: 'ad-row__t', text: t.title || t.name || t.who || '(בלי כותרת)' }),
           el('p', { class: 'ad-row__m', text: [t.who || t.name, t.fromProject ? 'הטקסט מעמוד הפרויקט' : '', strip(textOf(t)).slice(0, 90) + '…'].filter(Boolean).join(' · ') })),
         el('div', { class: 'ad-row__acts' },
@@ -410,7 +411,8 @@ function editTestimonial(orig) {
   drawText();
   var form = el('div', { class: 'ad-form' }, card('פרטי ההמלצה',
     fText('כותרת הכרטיס', t, 'title', { big: true, hint: 'משפט קצר מתוך ההמלצה' }),
-    el('div', { class: 'ad-grid2' }, fText('שם הממליצים', t, 'who', { hint: 'למשל: משפחת לדרמן' }), field('פרויקט מקושר', 'מוסיף קישור לעמוד הפרויקט', sel))), card('הטקסט', textBox));
+    el('div', { class: 'ad-grid2' }, fText('שם הממליצים', t, 'who', { hint: 'למשל: משפחת לדרמן' }), field('פרויקט מקושר', 'מוסיף קישור לעמוד הפרויקט', sel)),
+    fImage('תמונת הממליצים', t, 'photo', 'לא חובה. מופיעה בכרטיס במקום תמונת הפרויקט. בלי תמונה מוצגת תמונת הפרויקט.')), card('הטקסט', textBox));
   editorShell(orig ? 'עריכת המלצה' : 'המלצה חדשה', form, async function () {
     if (!t.fromProject && !String(t.text).trim()) return toast('חסר נוסח ההמלצה', 'err');
     if (!t.who && t.name) t.who = t.name;

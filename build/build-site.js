@@ -601,12 +601,13 @@ function buildTestimonials() {
     const shown = proj && !HIDDEN_PROJECTS.has(proj.id); // לפרויקט מוסתר: ההמלצה נשארת, בלי קישור
     const projLink = shown ? `<a class="ct-tcard__proj" href="${projUrl(proj)}">לפרויקט: ${esc(proj.title)}</a>` : '';
     const who = card.who || t.name || (shown ? 'לקוחות הפרויקט' : '');
-    const src = (proj && proj.cover) || FALLBACK[fb++ % FALLBACK.length];
+    // תמונת הממליצים (אם הועלתה בעמוד הניהול) קודמת לתמונת הפרויקט
+    const src = t.photo || (proj && proj.cover) || FALLBACK[fb++ % FALLBACK.length];
     return `      <article class="ct-tcard" id="${t.id}" data-reveal="fade">
         <div class="ct-tcard__side">
           <span class="ct-tcard__mark" aria-hidden="true">&rdquo;</span>
           ${card.title ? `<h2 class="ct-tcard__title">${esc(card.title)}</h2>` : ''}
-          <figure class="ct-tcard__img"><img src="${src}" alt="" loading="lazy"></figure>
+          <figure class="ct-tcard__img${t.photo ? ' ct-tcard__img--person' : ''}"><img src="${src}" alt="${t.photo && who ? esc(who) : ''}" loading="lazy"></figure>
           ${who ? `<p class="ct-tcard__who">${esc(who)}</p>` : ''}${projLink}
         </div>
         <div class="ct-tcard__body">

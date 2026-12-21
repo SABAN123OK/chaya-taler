@@ -1118,6 +1118,7 @@ html body .ct-page .ct-q__stepper{box-shadow:none;border-bottom:0}
 html body .ct-page .ct-tcard__title{font-weight:700;color:var(--text);font-size:var(--fs-4);line-height:1.2;margin:calc(26 * var(--u)) 0 calc(10 * var(--u))}
 .ct-tcard__img{margin:0;aspect-ratio:272/302;overflow:hidden;background:#e2ded8}
 .ct-tcard__img img{display:block;width:100%;height:100%;object-fit:cover}
+.ct-tcard__img--person img{object-position:50% 25%}
 html body .ct-page .ct-tcard__who{font-weight:700;color:var(--gold);font-size:var(--fs-4);line-height:1.25;margin:calc(20 * var(--u)) 0 0}
 html body .ct-page .ct-tcard__proj{display:inline-block;margin-top:6px;color:var(--green);font-size:var(--fs-5);text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start}
 .ct-tcard__body{padding-top:calc(95 * var(--u));min-width:0}
