@@ -36,6 +36,10 @@
 .ct-a11y__reset{border:1px solid #1f2a27;background:transparent;color:#1f2a27;border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer}
 .ct-a11y__reset:hover{background:#1f2a27;color:#fff}
 @media (max-width:600px){.ct-a11y{left:12px;bottom:12px}.ct-a11y__btn{width:46px;height:46px}.ct-a11y__panel{bottom:56px}}
+/* נייד וטאבלט: אזור לחיצה של 24 פיקסלים לפחות בקישורים קטנים (פירורי לחם, "לפרויקט", "להתחיל מחדש") — בלי לשנות את המראה */
+@media (max-width:1099.98px){
+  html body .ct-page nav[aria-label="פירורי לחם"] a,html body .ct-page .ct-tcard__proj,html body .ct-page .ct-q__reset{display:inline-block;padding-block:4px;margin-block:-4px}
+}
 /* בעמודים עם פס רכישה קבוע בתחתית (פרוגרמה, סדרה) — הכפתור יושב מעליו */
 body:has(.ct-pg-bar) .ct-a11y{bottom:96px}
 @media print{.ct-a11y,.ct-skip{display:none}}
@@ -51,7 +55,7 @@ html body .ct-head .ct-head__nav a[aria-current="page"],
 html body .ct-page :is(.ct-tm__kicker,.ct-tm__count,.ct-tm__cur,.ct-man__eyebrow,.ct-xp__no,.ct-post__cat,.ct-foot__h,.ct-step__label,
   .ct-tcard__more-label,.ct-tcard__proj,.ct-q__reset,.ct-q__part-label,.ct-home-link,.ct-aside__h,.ct-pg-after__end,.ct-pg__textlink,.ct-ab__kicker),
 html body .ct-page a > small,html body .ct-page nav span[aria-current="page"]{color:var(--green-t) !important}
-html body .ct-page :is(.ct-xp__row.is-active .ct-xp__no,.ct-blog__gold,.ct-credits__t,.ct-pg__no,.ct-q__stepper-no){color:var(--gold-t) !important}
+html body .ct-page :is(.ct-xp__row.is-active .ct-xp__no,.ct-blog__gold,.ct-credits__t,.ct-pg-after__list .ct-pg__no,.ct-q__stepper-no){color:var(--gold-t) !important}
 html body .ct-page :is(.ct-tcard__who,.ct-pg-rev__card figcaption){color:var(--gold-t2) !important}
 html body .ct-page :is(.ct-foot__bar p,.ct-foot__credit,.ct-form__note,.ct-form label,.ct-q__stepper-name){color:var(--gray-t) !important}
 html body .ct-page .vs-chap__no{color:#b08b3c !important}
