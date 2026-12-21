@@ -246,6 +246,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
 <script src="assets/program.js?v=${ASSET_V}"></script>
 <script src="assets/program-demo.js?v=${ASSET_V}"></script>
 <script src="assets/program-anim.js?v=${ASSET_V}"></script>
+<script src="assets/a11y.js?v=${ASSET_V}"></script>
 </body>
 </html>
 `;

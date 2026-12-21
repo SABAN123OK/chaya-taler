@@ -335,7 +335,7 @@
   }
 
   /* ---------- גלילה חלקה ---------- */
-  if(window.Lenis){
+  if(window.Lenis && !root.classList.contains('a11y-motion')){ /* בלי גלילה חלקה כשבחרו "עצירת אנימציות" */
     try{
       var lenis=new Lenis({lerp:.09,smoothWheel:true}); window.__ctLenis=lenis;
       (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);

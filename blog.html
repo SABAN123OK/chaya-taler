@@ -6,18 +6,21 @@
 <meta name="robots" content="noindex, nofollow"><!-- גרסת תצוגה מקדימה: להסיר בעלייה לאוויר -->
 <title>בלוג | חיה טאלר</title>
 <meta name="description" content="מאמרים וטיפים על תכנון ועיצוב הבית, מטבחים, תאורה והדמיות — מאת חיה טאלר.">
+<script>(function(d){try{var s=JSON.parse(localStorage.getItem('ct-a11y')||'{}')||{};if(s.text)d.classList.add('a11y-t'+s.text);['contrast','gray','links','font','motion','cursor'].forEach(function(k){if(s[k])d.classList.add('a11y-'+k)})}catch(e){}})(document.documentElement);</script>
 <script>
 /* מפעיל אנימציות רק אם JS רץ ואין העדפת "הפחתת תנועה". ‎?static בכתובת = בלי אנימציות (לייבוא לפיגמה). אם משהו נכשל — אחרי 5 שניות הכל מוצג */
-(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)){d.classList.add('ct-motion');setTimeout(function(){if(!window.__ctOk)d.classList.remove('ct-motion')},5000)}})(document.documentElement);
+(function(d){if(!d.classList.contains('a11y-motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)){d.classList.add('ct-motion');setTimeout(function(){if(!window.__ctOk)d.classList.remove('ct-motion')},5000)}})(document.documentElement);
 </script>
 <link rel="preload" href="fonts/Plinko_Fs-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400&display=swap"><!-- Kanit Regular: כל הכותרות הענקיות באנגלית -->
 <link rel="preload" href="fonts/Plinko_Fs-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=mxx9lwak">
-<link rel="stylesheet" href="assets/pages.css?v=mxx9lwak">
+<link rel="stylesheet" href="assets/site.css?v=mxx9qkgc">
+<link rel="stylesheet" href="assets/pages.css?v=mxx9qkgc">
+<link rel="stylesheet" href="assets/a11y.css?v=mxx9qkgc">
 </head>
 <body style="margin:0">
+<a class="ct-skip" href="#ct-page">דלג לתוכן הראשי</a>
 <header class="ct-head ct-head--solid" data-head>
   <button class="ct-head__toggle" type="button" aria-controls="ct-nav" aria-expanded="false" aria-label="תפריט"><span></span><span></span><span></span></button>
   <nav class="ct-head__nav" id="ct-nav" aria-label="ניווט ראשי">
@@ -198,7 +201,8 @@
 
 </main>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/nav.js?v=mxx9lwak"></script>
-<script src="assets/site.js?v=mxx9lwak"></script>
+<script src="assets/nav.js?v=mxx9qkgc"></script>
+<script src="assets/site.js?v=mxx9qkgc"></script>
+<script src="assets/a11y.js?v=mxx9qkgc"></script>
 </body>
 </html>

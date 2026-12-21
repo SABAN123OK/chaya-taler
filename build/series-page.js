@@ -144,7 +144,7 @@ module.exports = function buildSeries({ head, S, ARROW, ASSET_V }) {
   <div class="ct-pg-bar"><span>סדרת הסרטונים <strong>במתנה</strong></span><a href="#get">לקבלת הסדרה</a></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-${['site.js', 'program.js', 'program-anim.js', 'series.js'].map((f) => `<script src="assets/${f}?v=${ASSET_V}"></script>`).join('\n')}
+${['site.js', 'program.js', 'program-anim.js', 'series.js', 'a11y.js'].map((f) => `<script src="assets/${f}?v=${ASSET_V}"></script>`).join('\n')}
 </body>
 </html>
 `;

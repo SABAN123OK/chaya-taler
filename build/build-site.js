@@ -51,6 +51,10 @@ const SHOW_VIZ = false;
 const DRAWER_ONLY = new Set(['program.html']);
 const NAV = [['index.html', 'ראשי'], ['about.html', 'אודות'], ['projects.html', 'פרויקטים'], ['testimonials.html', 'לקוחות מספרים'], ...(SHOW_VIZ ? [['visualizations.html', 'הדמיות']] : []), ['blog.html', 'בלוג'], ['series.html', 'סדרת סרטונים'], ['program.html', 'פרוגרמה למעצבות'], ['contact.html', 'יצירת קשר']];
 const MOTION = design.match(/<script>\s*\/\*[\s\S]*?<\/script>/)[0]; // מפעיל אנימציות רק כש-JS רץ
+// נגישות: מחילים את ההגדרות השמורות (assets/a11y.js) כבר ב-<head>, ובלי אנימציות אם בחרו "עצירת אנימציות"
+const A11Y_EARLY = `<script>(function(d){try{var s=JSON.parse(localStorage.getItem('ct-a11y')||'{}')||{};if(s.text)d.classList.add('a11y-t'+s.text);['contrast','gray','links','font','motion','cursor'].forEach(function(k){if(s[k])d.classList.add('a11y-'+k)})}catch(e){}})(document.documentElement);</script>`;
+const MOTION_A11Y = MOTION.replace("!matchMedia(", "!d.classList.contains('a11y-motion')&&!matchMedia(");
+if (MOTION_A11Y === MOTION) throw new Error('motion gate: pattern not found');
 
 function head(title, desc, current) {
   return `<!DOCTYPE html>
@@ -61,13 +65,15 @@ function head(title, desc, current) {
 <meta name="robots" content="noindex, nofollow"><!-- גרסת תצוגה מקדימה: להסיר בעלייה לאוויר -->
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${MOTION}
+${A11Y_EARLY}
+${MOTION_A11Y}
 <link rel="preload" href="fonts/Plinko_Fs-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400&display=swap"><!-- Kanit Regular: כל הכותרות הענקיות באנגלית -->
 <link rel="preload" href="fonts/Plinko_Fs-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=${ASSET_V}">
 <link rel="stylesheet" href="assets/pages.css?v=${ASSET_V}">
+<link rel="stylesheet" href="assets/a11y.css?v=${ASSET_V}">
 </head>
 <body style="margin:0">
 ${header(current)}
@@ -75,7 +81,8 @@ ${header(current)}
 }
 function header(current) {
   // ימין: תפריט (וכפתור המבורגר שמחליף אותו בגלילה) · שמאל: הלוגו
-  return `<header class="ct-head${current === 'index.html' ? '' : ' ct-head--solid'}" data-head>
+  return `<a class="ct-skip" href="#ct-page">דלג לתוכן הראשי</a>
+<header class="ct-head${current === 'index.html' ? '' : ' ct-head--solid'}" data-head>
   <button class="ct-head__toggle" type="button" aria-controls="ct-nav" aria-expanded="false" aria-label="תפריט"><span></span><span></span><span></span></button>
   <nav class="ct-head__nav" id="ct-nav" aria-label="ניווט ראשי">
     ${NAV.map(([h, t]) => `<a href="${h}"${DRAWER_ONLY.has(h) ? ' class="ct-head__more"' : ''}${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('\n    ')}
@@ -125,6 +132,7 @@ const pageClose = () => `${footer()}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/nav.js?v=${ASSET_V}"></script>
 <script src="assets/site.js?v=${ASSET_V}"></script>
+<script src="assets/a11y.js?v=${ASSET_V}"></script>
 </body>
 </html>
 `;
@@ -738,6 +746,49 @@ function buildLegal(title, desc) {
 ` + pageClose();
 }
 
+// הצהרת נגישות — לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013 ות"י 5568
+// לפני עלייה לאוויר: לעדכן את התאריך ואת רשימת המגבלות אחרי בדיקת נגישות מלאה
+function buildAccessibility() {
+  const title = 'הצהרת נגישות';
+  const contact = `<a class="ct-home-link" href="tel:${S.phoneIntl}">${S.phone}</a> · <a class="ct-home-link" href="mailto:${S.email}">${S.email}</a>`;
+  return head(`${title} | חיה טאלר`, 'הצהרת הנגישות של אתר חיה טאלר — אדריכלות ועיצוב פנים: ההתאמות שבוצעו באתר, תפריט הנגישות ופרטי רכזת הנגישות.', '') + pageOpen()
+    + ph({ he: title })
+    + `  <section class="ct-wrap ct-sec">
+    <div class="ct-article ct-body">
+      <p>חשוב לנו שכל אחד ואחת יוכלו לגלוש באתר בנוחות, לקרוא את התכנים ולפנות אלינו — כולל אנשים עם מוגבלות. השקענו בהנגשת האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+      <h2>מה עשינו באתר</h2>
+      <ul>
+        <li>האתר בנוי במבנה סמנטי, עם כותרות מסודרות, אזורי ניווט מסומנים ושפת עמוד מוגדרת (עברית, מימין לשמאל).</li>
+        <li>אפשר לנווט באתר כולו במקלדת: מקש Tab לתנועה בין הקישורים והכפתורים, Enter להפעלה ו-Esc לסגירת תפריטים. רכיב שנמצא בפוקוס מסומן במסגרת ברורה.</li>
+        <li>בתחילת כל עמוד יש קישור "דלג לתוכן הראשי", שמופיע עם הלחיצה הראשונה על Tab.</li>
+        <li>לתמונות התוכן יש טקסט חלופי, ותמונות קישוטיות מוסתרות מקוראי מסך.</li>
+        <li>לכפתורים ולקישורים שמוצג בהם רק סמל יש תיאור טקסטואלי לקוראי מסך.</li>
+        <li>האתר מותאם לתצוגה בנייד, בטאבלט ובמחשב, ותומך בהגדלת התצוגה של הדפדפן עד 200%.</li>
+        <li>מי שהגדיר במערכת ההפעלה "הפחתת תנועה" יקבל את האתר בלי אנימציות.</li>
+      </ul>
+      <h2>תפריט הנגישות</h2>
+      <p>בפינה השמאלית התחתונה של כל עמוד יש כפתור נגישות. הוא פותח תפריט עם ההתאמות האלה:</p>
+      <ul>
+        <li>הגדלת טקסט, בשתי דרגות.</li>
+        <li>ניגודיות גבוהה.</li>
+        <li>תצוגה בגווני אפור.</li>
+        <li>הדגשת קישורים.</li>
+        <li>גופן קריא ופשוט.</li>
+        <li>עצירת אנימציות וגלילה חלקה.</li>
+        <li>סמן עכבר גדול.</li>
+      </ul>
+      <p>ההגדרות נשמרות בדפדפן שלכם ונשארות פעילות בכל עמודי האתר ובביקורים הבאים. כפתור "איפוס הגדרות" מחזיר את התצוגה הרגילה.</p>
+      <h2>מגבלות ידועות</h2>
+      <p>אנחנו ממשיכים לבדוק ולשפר את נגישות האתר. ייתכן שחלק מהתכנים עדיין אינם נגישים במלואם, למשל תמונות מסוימות בגלריות הפרויקטים, תכנים שמגיעים ממקורות חיצוניים ומסמכים ישנים. אם נתקלתם בקושי כזה, נשמח שתספרו לנו ונטפל בו.</p>
+      <h2>רכזת הנגישות ופניות בנושא</h2>
+      <p>נתקלתם בבעיה, או שיש לכם הצעה לשיפור? נשמח לשמוע. רכזת הנגישות: חיה טאלר.<br>${contact}</p>
+      <p>כדי שנוכל לטפל בפנייה, כדאי לציין את כתובת העמוד, מה ניסיתם לעשות ובאיזה דפדפן ומכשיר השתמשתם. נחזור אליכם בהקדם.</p>
+      <p>ההצהרה עודכנה בדצמבר 2026.</p>
+    </div>
+  </section>
+` + pageClose();
+}
+
 // ---------- write ----------
 // תמונות קלות: כל <img> מקבל גרסת WebP מ-images/opt (נוצרות ב-build/opt-images.py), והדפדפן בוחר רוחב לפי המסך.
 // SIZES = הרוחב שבו התמונה מוצגת, באחוזי מסך: [נייד, מחשב]. הראשון שמתאים למחלקה של התמונה או של האלמנט שעוטף אותה.
@@ -777,5 +828,5 @@ out('program.html', require('./program-page.js')({ head, S, ARROW, ASSET_V }));
 // דף נחיתה למשפצים: סדרת הסרטונים (לא מקושר מהאתר) — build/series-page.js
 out('series.html', require('./series-page.js')({ head, S, ARROW, ASSET_V }));
 out('privacy.html', buildLegal('הצהרת פרטיות', 'הצהרת הפרטיות של אתר חיה טאלר — אדריכלות ועיצוב פנים.'));
-out('accessibility.html', buildLegal('הצהרת נגישות', 'הצהרת הנגישות של אתר חיה טאלר — אדריכלות ועיצוב פנים.'));
+out('accessibility.html', buildAccessibility());
 console.log('built', 7 + S.projects.length + S.posts.length, 'pages');
