@@ -348,12 +348,13 @@ const isPortrait = (src) => { const d = IMG_SIZES[src]; return !!d && d[1] / d[0
 const sizeAttr = (src) => { const d = IMG_SIZES[src]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
 // כיתובי התמונות: שבירות השורה הידניות מהאתר הישן (כל 2–3 מילים) הופכות לטקסט רציף; פסקאות נשמרות
 const flow = (html) => html.replace(/<br\s*\/?>\s*/gi, ' ').replace(/ +(<\/p>|$)/g, '$1');
-function storyRows(blocks) {
+function storyRows(blocks, title = '') {
   const rows = [];
+  let k = 0; const alt = () => title ? `${title} — צילום ${++k}` : ''; // טקסט חלופי לצילומי הפרויקט (נגישות)
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i], n = blocks[i + 1];
-    if (b.type === 'image' && n && n.type === 'html') { rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.src, '', sizeAttr(b.src))}</figure><div class="ct-row__text ct-body">${flow(n.html)}</div></div>` }); i++; }
-    else if (b.type === 'image') rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.src, '', sizeAttr(b.src))}</figure></div>` });
+    if (b.type === 'image' && n && n.type === 'html') { rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.src, alt(), sizeAttr(b.src))}</figure><div class="ct-row__text ct-body">${flow(n.html)}</div></div>` }); i++; }
+    else if (b.type === 'image') rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.src, alt(), sizeAttr(b.src))}</figure></div>` });
     else rows.push({ portrait: false, html: `<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${flow(b.html)}</div></div>` });
   }
   // שתי תמונות צרות ברצף — זוג אחד (במחשב: זו ליד זו; בנייד: אחת מתחת לשנייה כרגיל)
@@ -389,7 +390,7 @@ function buildProject(p, i) {
       <figure class="ct-sum__cover">${img(p.cover, p.title, ' fetchpriority="high"').replace(' loading="lazy"', '')}</figure>
     </div>
     <div class="ct-story">
-      ${storyRows(blocks)}
+      ${storyRows(blocks, p.title)}
     </div>
     ${credits.map(creditsHtml).join('\n    ')}
     ${p.quote ?`<blockquote class="ct-quote-box${p.quote.length > 420 ? ' ct-quote-box--long' : ''}" data-reveal="fade"><span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span><p class="ct-quote-box__text">${p.quote.split('\n').map(esc).join('<br>')}</p><p class="ct-quote-box__by">מה הלקוחות אומרים</p></blockquote>` : ''}
@@ -414,8 +415,9 @@ ${S.posts.map(postRow).join('\n')}
   </section>
 ` + CTA2 + pageClose();
 }
-function articleHtml(blocks) {
-  return blocks.map(b => b.type === 'image' ? `<figure>${img(b.src)}</figure>` : b.html).join('\n');
+function articleHtml(blocks, title = '') {
+  let k = 0; // טקסט חלופי לתמונות במאמר (נגישות)
+  return blocks.map(b => b.type === 'image' ? `<figure>${img(b.src, title ? `תמונה להמחשה — ${title} (${++k})` : '')}</figure>` : b.html).join('\n');
 }
 // זמן קריאה משוער: מספר המילים במאמר (כולל התקציר) חלקי ~180 מילים לדקה, מעוגל למעלה
 const readMinutes = (p, blocks) => {
@@ -444,7 +446,7 @@ function buildPost(p) {
     + `  <section class="ct-wrap ct-sec ct-post-body">
     <div class="ct-layout">
       <article class="ct-article ct-body">
-${articleHtml(blocks)}
+${articleHtml(blocks, p.title)}
       </article>
       <aside class="ct-aside">
         <p class="ct-aside__h">LET'S TALK</p>

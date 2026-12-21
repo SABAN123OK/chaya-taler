@@ -40,6 +40,23 @@
 body:has(.ct-pg-bar) .ct-a11y{bottom:96px}
 @media print{.ct-a11y,.ct-skip{display:none}}
 
+/* טקסט לקוראי מסך בלבד */
+.ct-sr{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- ניגודיות צבעים (WCAG AA: 4.5:1 לטקסט רגיל, 3:1 לטקסט גדול) ----------
+   הירוק (#79938d), הזהב (#b8913f) והאפורים הבהירים של המותג נשארים לכותרות ענק, לרקעים ולקישוטים.
+   בטקסט קטן הם מוחלפים בגוון כהה יותר מאותה משפחה, שעובר את סף הניגודיות. */
+:root{--green-t:#5b6e6a;--gold-t:#8f7031;--gold-t2:#82662c;--gray-t:#6a6e6c;--green-bg:#5f736f}
+html body .ct-head .ct-head__nav a[aria-current="page"],
+html body .ct-page :is(.ct-tm__kicker,.ct-tm__count,.ct-tm__cur,.ct-man__eyebrow,.ct-xp__no,.ct-post__cat,.ct-foot__h,.ct-step__label,
+  .ct-tcard__more-label,.ct-tcard__proj,.ct-q__reset,.ct-q__part-label,.ct-home-link,.ct-aside__h,.ct-pg-after__end,.ct-pg__textlink,.ct-ab__kicker),
+html body .ct-page a > small,html body .ct-page nav span[aria-current="page"]{color:var(--green-t) !important}
+html body .ct-page :is(.ct-xp__row.is-active .ct-xp__no,.ct-blog__gold,.ct-credits__t,.ct-pg__no,.ct-q__stepper-no){color:var(--gold-t) !important}
+html body .ct-page :is(.ct-tcard__who,.ct-pg-rev__card figcaption){color:var(--gold-t2) !important}
+html body .ct-page :is(.ct-foot__bar p,.ct-foot__credit,.ct-form__note,.ct-form label,.ct-q__stepper-name){color:var(--gray-t) !important}
+html body .ct-page .vs-chap__no{color:#b08b3c !important}
+html body .ct-page .ct-filter button[aria-pressed="true"],html body .ct-pg-tab .pd-next{background:var(--green-bg) !important;border-color:var(--green-bg) !important}
+
 /* ---------- ההגדרות עצמן ---------- */
 /* הגדלת טקסט: מגדיל את רמות הטקסט הרץ והכותרות המשניות של האתר */
 html.a11y-t1 body,html.a11y-t1 body .ct-page,html.a11y-t1 body .ct-page.ct-six{--fs-3:max(30px,calc(46 * var(--u, 1px)));--fs-4:24px;--fs-5:21px;--fs-6:17px}

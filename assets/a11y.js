@@ -18,6 +18,18 @@
     ['font','גופן קריא'],['motion','עצירת אנימציות'],['cursor','סמן גדול']
   ];
   var TEXT_STEPS=['רגיל','גדול','גדול מאוד'];
+  function stopMedia(){}
+
+  /* טקסט באנגלית (כותרות כמו THE VISION) מסומן lang="en", כדי שקורא המסך יקרא אותו באנגלית */
+  (function(){
+    var heb=/[֐-׿]/, lat=/[A-Za-z]{2,}/;
+    [].forEach.call(d.querySelectorAll('body *:not(script):not(style):not(svg):not(svg *)'),function(el){
+      if(el.closest('[lang]')!==root && el.closest('[lang]')) return;
+      var own='';for(var n=el.firstChild;n;n=n.nextSibling) if(n.nodeType===3) own+=n.nodeValue;
+      var all=el.textContent||'';
+      if(lat.test(own) && !heb.test(all) && all.trim().length>1) el.setAttribute('lang','en');
+    });
+  })();
 
   function apply(){
     var t=state.text|0;
@@ -26,6 +38,10 @@
     if(state.motion){
       root.classList.remove('ct-motion');
       if(window.__ctLenis){try{window.__ctLenis.destroy()}catch(e){} window.__ctLenis=null}
+      /* סרטונים שרצים לבד נעצרים, ולא מתחילים שוב */
+      if(!stopMedia.done){stopMedia.done=true;var orig=HTMLMediaElement.prototype.play;stopMedia.orig=orig;
+        HTMLMediaElement.prototype.play=function(){return root.classList.contains('a11y-motion')?Promise.resolve():orig.apply(this,arguments)}}
+      [].forEach.call(d.querySelectorAll('video'),function(v){try{v.pause()}catch(e){}});
     }
     try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
     if(window.dispatchEvent) window.dispatchEvent(new Event('resize'));

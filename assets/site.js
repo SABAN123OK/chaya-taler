@@ -15,7 +15,7 @@
     if(curEl) curEl.textContent=('0'+(i+1)).slice(-2);
     if(fill){fill.style.animation='none';void fill.offsetWidth;fill.style.animation='';}
   }
-  function next(){cur=(cur+1)%total;show(cur)}
+  function next(){if(root.classList.contains('a11y-motion')) return; /* "עצירת אנימציות" בתפריט הנגישות עוצרת גם את הסליידר */ cur=(cur+1)%total;show(cur)}
   if(total) show(0);
   function startTimer(){if(!total) return;clearInterval(timer);timer=setInterval(next,6000)}
   document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(timer):startTimer()});
