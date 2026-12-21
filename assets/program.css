@@ -403,3 +403,10 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
   .ct-pg-bar a{flex:none;background:#fff;color:var(--dark2);text-decoration:none;font-size:var(--fs-5);padding:11px 20px}
 }
 @media (min-width:700px) and (max-width:1099.98px){.ct-pg-form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* חותמת "הטבה מיוחדת לרוכשות הראשונות" על הסעיף האחרון (המטבח, שניתן במתנה) */
+.ct-pg-top__txt{position:relative}
+.ct-pg-stamp{position:absolute;top:clamp(16px,2vw,38px);left:clamp(16px,2vw,38px);display:grid;place-items:center;width:clamp(96px,8.4vw,160px);aspect-ratio:1;border-radius:50%;
+  background:var(--gold);color:#fff;transform:rotate(-12deg);box-shadow:0 0 0 4px var(--gold),inset 0 0 0 1px rgba(255,255,255,.75),0 0 0 5px rgba(255,255,255,.55)}
+.ct-pg-stamp > span{font-family:var(--ax);font-synthesis:none;font-size:clamp(14px,1.05vw,20px);line-height:1.12;text-align:center}
+@media(max-width:1099px){.ct-pg-stamp{top:-34px;left:14px;width:92px}.ct-pg-stamp > span{font-size:13.5px}}
