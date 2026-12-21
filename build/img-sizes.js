@@ -3,9 +3,7 @@
 // התוצאה נשמרת ב-build/img-sizes.json ומשמשת את build-site.js (למשל כדי להציב שתי תמונות צרות זו ליד זו).
 const fs = require('fs');
 const path = require('path');
-global.window = {};
-require('../assets/content.js');
-const S = window.SITE;
+const projects = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'projects.json'), 'utf8'));
 const OUT = path.join(__dirname, 'img-sizes.json');
 const cache = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
 
@@ -33,6 +31,7 @@ function parse(buf) {
 
 async function size(url) {
   for (const end of [65535, 524287]) {
+    if (!/^https?:/.test(url)) return parse(fs.readFileSync(path.join(__dirname, '..', url)));
     const r = await fetch(url, { headers: { Range: `bytes=0-${end}` } });
     if (!r.ok) throw new Error(r.status);
     const dims = parse(await r.arrayBuffer());
@@ -43,9 +42,9 @@ async function size(url) {
 
 (async () => {
   const urls = new Set();
-  for (const p of S.projects) {
+  for (const p of projects) {
     if (p.cover) urls.add(p.cover);
-    for (const b of p.blocks) if (b.type === 'image') urls.add(b.src);
+    for (const b of p.sections || []) if (b.image) urls.add(b.image);
   }
   const todo = [...urls].filter(u => !cache[u]);
   console.log(`${urls.size} תמונות, ${todo.length} חדשות`);

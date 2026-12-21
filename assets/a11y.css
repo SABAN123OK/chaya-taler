@@ -15,6 +15,9 @@
 
 /* ---------- כפתור ותפריט הנגישות ---------- */
 .ct-a11y{position:fixed;left:18px;bottom:18px;z-index:950;direction:rtl;font-family:"Plinko FS",Arial,sans-serif}
+.ct-a11y{transition:transform .35s ease,opacity .35s ease}
+.ct-a11y.is-away{transform:translateX(-90px);opacity:0;pointer-events:none}
+html.a11y-motion .ct-a11y.is-away{transform:none;opacity:1;pointer-events:auto}
 .ct-a11y__btn{width:52px;height:52px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:#4f6a64;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(20,30,28,.28);transition:background-color .25s ease,transform .25s ease}
 .ct-a11y__btn:hover{background:#3d5550;transform:scale(1.05)}
 .ct-a11y__btn:focus-visible{outline:3px solid #b08d57;outline-offset:3px}

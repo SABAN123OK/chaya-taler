@@ -101,5 +101,15 @@
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden) close(true)});
   d.addEventListener('click',function(e){if(!panel.hidden&&!wrap.contains(e.target)) close(false)});
 
+  /* נייד וטאבלט: הכפתור מתחבא בזמן גלילה למטה (כדי לא להסתיר טקסט בזמן קריאה) וחוזר כשעוצרים או גוללים למעלה */
+  var narrow=matchMedia('(max-width:1099.98px)'), lastY=window.pageYOffset, idle;
+  window.addEventListener('scroll',function(){
+    if(!narrow.matches||!panel.hidden){wrap.classList.remove('is-away');return}
+    var y=window.pageYOffset;
+    if(y>lastY+4&&y>200) wrap.classList.add('is-away'); else if(y<lastY-4) wrap.classList.remove('is-away');
+    lastY=y; clearTimeout(idle); idle=setTimeout(function(){wrap.classList.remove('is-away')},1200);
+  },{passive:true});
+  wrap.addEventListener('focusin',function(){wrap.classList.remove('is-away')});
+
   sync(); apply();
 })();

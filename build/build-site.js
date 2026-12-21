@@ -1,31 +1,17 @@
-// בונה את כל עמודי האתר מתוך קובץ העיצוב (design/index.html) ונתוני התוכן (assets/content.js).
+// בונה את כל עמודי האתר מתוך קובץ העיצוב (design/index.html) ונתוני התוכן (data/*.json, נערכים בעמוד הניהול admin.html).
 // הרצה מתוך התיקייה new-site:  node build/build-site.js
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-global.window = {};
-require(path.join(ROOT, 'assets', 'content.js'));
-require(path.join(ROOT, 'assets', 'testimonials.js'));
-const S = window.SITE;
-const TESTIMONIALS = window.TESTIMONIALS;
-// פרויקטים מוסתרים כרגע (לא נבנים ולא מקושרים). להחזרה: מוחקים את המספר מהרשימה.
-const HIDDEN_PROJECTS = new Set([218, 548]); // "מי קבע שמטרים...", "כמה קטנה ככה חכמה"
+// כל התוכן נמצא בתיקייה data/ ונערך מעמוד הניהול admin.html (ראו data/README.md)
+const data = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+const S = { ...data('site.json'), projects: data('projects.json'), posts: data('posts.json') };
+const TM = data('testimonials.json');
+const TESTIMONIALS = TM.items;
+// פרויקטים מוסתרים (hidden) לא נבנים ולא מקושרים; ההמלצה שלהם נשארת בלי קישור
+const HIDDEN_PROJECTS = new Set(S.projects.filter(p => p.hidden).map(p => p.id));
 const ALL_PROJECTS = S.projects;
 S.projects = ALL_PROJECTS.filter(p => !HIDDEN_PROJECTS.has(p.id));
-// תמונות שער חדשות למאמרים שהתמונה המקורית שלהם לא הייתה מוצלחת (ממאגר Magnific, שמורות ב-images/blog).
-// תמונת השער הישנה יוצאת גם מגוף המאמר, כדי שלא תופיע פתאום בתוך הטקסט.
-const POST_COVERS = {
-  1613: 'images/blog/sockets-planning.jpg',          // 10 נקודות קריטיות בתכנון שקעים ומתגים
-  1457: 'images/blog/rendering-on-laptop.jpg',       // משפצים? ככה תדעו מתי מומלץ להשקיע בהדמיה
-  1021: 'images/blog/watercolor-interior-sketch.jpg' // הקשר שבין ציורי אומנות להדמיות אדריכליות
-};
-// שאריות מהאתר הישן: מספר בסוגריים בסוף כותרת (למשל "... בהדמיה (1)")
-for (const p of S.posts) p.title = p.title.replace(/\s*\(\d+\)\s*$/, '');
-for (const p of S.posts) if (POST_COVERS[p.id]) {
-  const old = p.cover;
-  p.blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === old));
-  p.cover = POST_COVERS[p.id];
-}
 const design = fs.readFileSync(path.join(ROOT, 'design', 'index.html'), 'utf8');
 
 // ---------- helpers ----------
@@ -36,9 +22,7 @@ const ARROW_SM = '<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9
 const btn = (label, href, cls = '', extra = '') => `<a class="ct-btn ${cls}" href="${href}" data-magnetic${extra}><span class="ct-btn__label">${label}</span>${ARROW}</a>`;
 const between = (s, a, b) => { const i = s.indexOf(a); const j = s.indexOf(b, i + a.length); if (i < 0 || j < 0) throw new Error('marker not found: ' + a); return s.slice(i, j); };
 const projUrl = (p) => `project-${p.id}.html`;
-// פרויקטים עסקיים. כל השאר פרטיים. להוספה: מוסיפים את מספר הפרויקט לרשימה.
-const BUSINESS = new Set([1889]); // המשרד של בת שבע בורנשטיין
-const projType = (p) => (BUSINESS.has(p.id) ? 'business' : 'private');
+const projType = (p) => (p.type === 'business' ? 'business' : 'private');
 const postUrl = (p) => `post-${p.id}.html`;
 const fmtDate = (d) => { const [y, m, dd] = d.split('-'); return `${+dd}.${+m}.${y}`; };
 const img = (src, alt = '', extra = '') => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
@@ -152,8 +136,8 @@ const CONTACT = (opts = {}) => {
   if (opts.business) s = s.replace('value="private" checked', 'value="private"').replace('value="business">', 'value="business" checked>');
   return s;
 };
-// גרסה לקבצי העיצוב והסקריפטים — משתנה בכל בנייה כדי שהדפדפן לא יציג גרסה ישנה מהמטמון
-const ASSET_V = Date.now().toString(36);
+// גרסה לקבצי העיצוב והסקריפטים: נגזרת מהתוכן שלהם, כך שהיא משתנה רק כשהם משתנים (והדפדפן לא מציג גרסה ישנה מהמטמון)
+const ASSET_V = require('crypto').createHash('md5').update(fs.readdirSync(path.join(ROOT, 'assets')).filter(f => /\.(css|js)$/.test(f) && !/^admin/.test(f)).sort().map(f => f + fs.readFileSync(path.join(ROOT, 'assets', f))).join('')).digest('hex').slice(0, 8);
 const ph = ({ kicker, big, he, lead, crumbs, meta }) => `  <section class="ct-ph ct-wrap" id="top">
     ${crumbs ? `<div class="ct-crumbs">${crumbs}</div>` : ''}
     ${big ? `<div class="ct-ph__row"><h1 class="ct-ph__big ct-split" data-reveal="split">${big}</h1><p class="ct-tm__kicker" data-reveal="kicker">${kicker}</p></div>` : ''}
@@ -195,22 +179,6 @@ const projCard = (p, i, opts = {}) => `<a class="ct-proj${opts.cls || ''}" href=
         </a>`;
 
 // ---------- testimonials (design + existing site + project quotes) ----------
-const T_DESIGN = [
-  { q: ['מלבד העברה של תשלומים לא עשיתי כלום!', 'באת לפקח, לראות, להעיר, להאיר, לשפר, לתקן, לקבל, לעשות - ואני הרגשתי מפונקת לגמרי…'], who: 'בת שבע בורנשטיין' },
-  { q: ['כולם הרחיבו ושיפצו, וטענו ללא יוצא מן הכלל ששלנו יצא כמה רמות מעל כולם', 'לסיכום ציפינו ל100% וקיבלנו <span class="hl">1000%</span>'], who: 'משפחת קצנלבוגן' },
-  { q: ['חוויה עיצובית מכוכב אחר!', 'חיה נכנסה באופן מוחלט לנעליים שלנו,', 'הובילה אותנו בחן, בנתה בכשרון והביאה לתוצאה לא פחות ממדהימה!!!'], who: 'משפחת לדרמן' },
-];
-const T_SITE_SHORT = [
-  { q: ['אני מרגישה שזה נס שפניתי אלייך'], who: "משפ' הסגל, בלבן" },
-  { q: ['היה לך באמת אכפת מההצלחה המושלמת של הפרויקט שלי... עם חיוך גדול, סבלנות בלי סוף, נתינת הרגשה טובה בנעימות ועדינות'], who: "משפ' פריאנטי, נווה יעקב" },
-  { q: ['עשתה הרבה מעבר לנדרש, הייתה זמינה, ונתנה טיפים נוספים לייעול הפרויקט'], who: "משפ' זולנזיק" },
-];
-const T_SITE_LONG = [
-  { q: ['בכל פעם מחדש כשאני נכנסת למטבח אני מברכת אותך, ומודה לה\' על שהביא לי שליחה מוצלחת ונאמנה כל כך! המטבח יצא מעל ומעבר לכל ציפיה. מצאת פתרונות מושלמים לכל מוקש... במינימום עלות ומקסימום נוחות ועיצוב. עם ניצול מקסימלי של מקום, למרות מורכבות השטח. נוחות מירבית, משטחי שיש מרווחים, פינת אוכל מרווחת נוחה לשימוש. שפע מגירות מותאמות לכל צורך, המוווווווווון מקום לאחסון. והכל בעיצוב נעים לעין, ומותאם לטעמי האישי. פשוט- חוויה של מטבח! היעוץ היה נעים, מקצועי, מותאם לצרכי הלקוח עם זמינות וסבלנות לכל שאלה. אני מרגישה שזה נס שפניתי אלייך'], who: "משפ' הסגל, בלבן" },
-  { q: ['לא רק שלמדת את המקצוע, אלא יש לך המון נסיון ואת מוכשרת מאד בתחום הזה והכישרון וההבנה המיוחדת ביופי ובעיצוב השפיעו על העצות הנבונות ועל התוצאה הסופית. לכל שאלה היתה לך תשובה ברורה שאח\'\'כ ראיתי כמה היא היתה גם מדויקת ונכונה. תכננת לי את גודל ומיקום הסלון והחדרים בצורה המושלמת ביותר! לא להאמין מה היתה הדירה לפני!!! כל מי שבא לראות מתפעל מהתכנון המיוחד של הבית. היה לך באמת אכפת מההצלחה המושלמת של הפרויקט שלי ולא מהרווח שלך עם חיוך גדול, סבלנות בלי סוף, נתינת הרגשה טובה בנעימות ועדינות, לא בהתנשאות.'], who: "משפ' פריאנטי, נווה יעקב" },
-  { q: ['נהניתי מאוד מהמקצועיות של חיה, היא לא התפשרה על הרמה, עזרה מאוד לכוון ולייעץ חשיבה יצירתית ומחוץ לקופסא, עם ידע וכלים עיצוביים נרחבים. ההדמיה המושקעת שלה הייתה כלי מטורף שעזרה לנו לבחור ולדעת איך התוצר המוגמר ייראה- ואכן המציאות דומה מאוד להדמייה... עשתה הרבה מעבר לנדרש, הייתה זמינה, ונתנה טיפים נוספים והמלצות טובות על בעלי מקצוע וחנויות וליוותה את הפרויקט מתחילתו ועד סופו. גם המחיר היה הוגן לחלוטין ומתחשב. תענוג לעבוד אתה!'], who: "משפ' פריימן, בר יקר" },
-];
-
 // =========================================================
 // 1. HOME — the design with real projects, posts, links and contact details
 // =========================================================
@@ -239,7 +207,7 @@ function buildHome() {
     <div class="ct-ctas ct-projs__ctas">${btn('לפרויקטים פרטיים', 'projects.html?type=private', 'ct-btn--solid')}${btn('לפרויקטים עסקיים', 'projects.html?type=business')}</div>`;
   b = b.replace(between(b, '<div class="ct-projs__grid">', '</section>'), projGrid + '\n  ');
   // testimonials slider: design cards + short quotes from the current site
-  const cards = [...T_DESIGN, { q: ['היה לך באמת אכפת מההצלחה המושלמת של הפרויקט שלי, עם סבלנות בלי סוף והרגשה טובה.'], who: '' }, ...T_SITE_SHORT];
+  const cards = (TM.home || []).map(c => ({ q: c.text.split('\n').map(l => l.trim()).filter(Boolean), who: c.who }));
   const n = cards.length;
   const track = cards.map((c, i) => `<figure class="ct-tm-card" style="--i:${i}">
           <img class="ct-tm-card__img" src="images/hero-kitchen-2.jpg" alt="" aria-hidden="true" loading="lazy">
@@ -348,14 +316,14 @@ const isPortrait = (src) => { const d = IMG_SIZES[src]; return !!d && d[1] / d[0
 const sizeAttr = (src) => { const d = IMG_SIZES[src]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
 // כיתובי התמונות: שבירות השורה הידניות מהאתר הישן (כל 2–3 מילים) הופכות לטקסט רציף; פסקאות נשמרות
 const flow = (html) => html.replace(/<br\s*\/?>\s*/gi, ' ').replace(/ +(<\/p>|$)/g, '$1');
-function storyRows(blocks, title = '') {
+function storyRows(sections, title = '') {
   const rows = [];
   let k = 0; const alt = () => title ? `${title} — צילום ${++k}` : ''; // טקסט חלופי לצילומי הפרויקט (נגישות)
-  for (let i = 0; i < blocks.length; i++) {
-    const b = blocks[i], n = blocks[i + 1];
-    if (b.type === 'image' && n && n.type === 'html') { rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.src, alt(), sizeAttr(b.src))}</figure><div class="ct-row__text ct-body">${flow(n.html)}</div></div>` }); i++; }
-    else if (b.type === 'image') rows.push({ portrait: isPortrait(b.src), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.src, alt(), sizeAttr(b.src))}</figure></div>` });
-    else rows.push({ portrait: false, html: `<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${flow(b.html)}</div></div>` });
+  for (const b of sections) {
+    const text = (b.text || '').trim();
+    if (b.image && text) rows.push({ portrait: isPortrait(b.image), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.image, alt(), sizeAttr(b.image))}</figure><div class="ct-row__text ct-body">${flow(b.text)}</div></div>` });
+    else if (b.image) rows.push({ portrait: isPortrait(b.image), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.image, alt(), sizeAttr(b.image))}</figure></div>` });
+    else if (text) rows.push({ portrait: false, html: `<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${flow(b.text)}</div></div>` });
   }
   // שתי תמונות צרות ברצף — זוג אחד (במחשב: זו ליד זו; בנייד: אחת מתחת לשנייה כרגיל)
   const out = [];
@@ -365,34 +333,31 @@ function storyRows(blocks, title = '') {
   }
   return out.join('\n      ');
 }
-// קרדיטים בסוף פרויקט ("קרדיטים:" / "קרדיטים לספקים:" ואחריו "תפקיד- שם" בכל שורה):
-// יוצאים מרצף התמונות (התמונה שלפניהם נשארת כתמונה רגילה של הפרויקט) ומוצגים כשורת סעיפים מעל ההמלצה
-const isCredits = (b) => b.type === 'html' && /^\s*קרדיטים/.test(b.html.replace(/<[^>]+>/g, ''));
-function creditsHtml(b) {
-  const lines = b.html.split(/<br\s*\/?>|\n/i).map(l => l.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
-  const title = lines.shift().replace(/:\s*$/, '');
-  const items = lines.map(l => { const m = l.match(/^(.+?)\s*[-–]\s*(.+)$/); return m ? [m[1].trim(), m[2].trim()] : ['', l]; });
+// רשימת הספקים בסוף פרויקט: שורת סעיפים מעל ההמלצה
+function creditsHtml(p) {
+  const items = (p.suppliers || []).filter(x => x.role || x.name);
+  if (!items.length) return '';
+  const title = esc(p.suppliersTitle || 'קרדיטים לספקים');
   return `<section class="ct-credits" data-reveal="fade" aria-label="${title}">
       <h2 class="ct-credits__t">${title}</h2>
-      <dl class="ct-credits__list">${items.map(([k, v]) => `<div class="ct-credits__item">${k ? `<dt>${k}</dt>` : ''}<dd>${v}</dd></div>`).join('')}</dl>
+      <dl class="ct-credits__list">${items.map(({ role, name }) => `<div class="ct-credits__item">${role ? `<dt>${esc(role)}</dt>` : ''}<dd>${esc(name)}</dd></div>`).join('')}</dl>
     </section>`;
 }
+const introLines = (p) => String(p.intro || '').split('\n').map(l => l.trim()).filter(Boolean);
 function buildProject(p, i) {
   const prev = S.projects[(i - 1 + S.projects.length) % S.projects.length], next = S.projects[(i + 1) % S.projects.length];
-  const credits = p.blocks.filter(isCredits);
-  const blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === p.cover) && !isCredits(b));
-  const desc = p.summary.join(' ').slice(0, 155);
+  const desc = introLines(p).join(' ').slice(0, 155);
   return head(`${p.title} | פרויקטים | חיה טאלר`, desc, 'projects.html') + pageOpen()
     + ph({ crumbs: `<nav aria-label="פירורי לחם"><a href="index.html">ראשי</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><a href="projects.html">פרויקטים</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><span aria-current="page">${p.title}</span></nav>`, he: p.title })
     + `  <section class="ct-wrap ct-sec">
     <div class="ct-sum">
-      <div class="ct-sum__text ct-body" data-reveal="fade">${p.summary.map(l => `<p>${l}</p>`).join('')}</div>
+      <div class="ct-sum__text ct-body" data-reveal="fade">${introLines(p).map(l => `<p>${l}</p>`).join('')}</div>
       <figure class="ct-sum__cover">${img(p.cover, p.title, ' fetchpriority="high"').replace(' loading="lazy"', '')}</figure>
     </div>
     <div class="ct-story">
-      ${storyRows(blocks, p.title)}
+      ${storyRows(p.sections || [], p.title)}
     </div>
-    ${credits.map(creditsHtml).join('\n    ')}
+    ${creditsHtml(p)}
     ${p.quote ?`<blockquote class="ct-quote-box${p.quote.length > 420 ? ' ct-quote-box--long' : ''}" data-reveal="fade"><span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span><p class="ct-quote-box__text">${p.quote.split('\n').map(esc).join('<br>')}</p><p class="ct-quote-box__by">מה הלקוחות אומרים</p></blockquote>` : ''}
     <nav class="ct-pnav" aria-label="פרויקטים נוספים">
       <a href="${projUrl(prev)}"><small>לפרויקט הקודם</small><strong>${prev.title}</strong></a>
@@ -415,38 +380,34 @@ ${S.posts.map(postRow).join('\n')}
   </section>
 ` + CTA2 + pageClose();
 }
-function articleHtml(blocks, title = '') {
-  let k = 0; // טקסט חלופי לתמונות במאמר (נגישות)
-  return blocks.map(b => b.type === 'image' ? `<figure>${img(b.src, title ? `תמונה להמחשה — ${title} (${++k})` : '')}</figure>` : b.html).join('\n');
-}
 // זמן קריאה משוער: מספר המילים במאמר (כולל התקציר) חלקי ~180 מילים לדקה, מעוגל למעלה
-const readMinutes = (p, blocks) => {
-  const text = [p.title, ...blocks.filter(b => b.type === 'html').map(b => b.html)].join(' ').replace(/<[^>]+>/g, ' ');
+const readMinutes = (p) => {
+  if (+p.readMinutes > 0) return +p.readMinutes; // נקבע ידנית בעמוד הניהול
+  const text = [p.title, p.body || ''].join(' ').replace(/<[^>]+>/g, ' ');
   return Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 180));
 };
 // שער המאמר: תמונת השער על כל הכרטיס, גוון כהה שקוף מעליה, והכותרת בלבן (אקסיומה) עם פירורי לחם ופרטים
-function postHero(p, blocks) {
-  const min = readMinutes(p, blocks);
+function postHero(p) {
+  const min = readMinutes(p);
   return `  <section class="ct-post-hero" id="top">
     <img class="ct-post-hero__img" src="${esc(p.cover)}" alt="${esc(p.title)}" fetchpriority="high" decoding="async">
     <div class="ct-post-hero__shade" aria-hidden="true"></div>
     <div class="ct-post-hero__in">
       <nav class="ct-post-hero__crumbs" aria-label="פירורי לחם"><a href="index.html">ראשי</a><span aria-hidden="true">/</span><a href="blog.html">בלוג</a>${p.categories.length ? `<span aria-hidden="true">/</span><span>${p.categories.join(' · ')}</span>` : ''}</nav>
       <h1 class="ct-post-hero__t">${p.title}</h1>
-      <p class="ct-post-hero__meta"><span>${fmtDate(p.date)}</span><span>חיה טאלר</span><span>${min === 1 ? 'דקת קריאה' : `${min} דקות קריאה`}</span></p>
+      <p class="ct-post-hero__meta"><span>${fmtDate(p.date)}</span><span>${esc(p.author || 'חיה טאלר')}</span><span>${min === 1 ? 'דקת קריאה' : `${min} דקות קריאה`}</span></p>
     </div>
   </section>
 `;
 }
 function buildPost(p) {
   const related = S.posts.filter(x => x.id !== p.id && x.categories.some(c => p.categories.includes(c))).slice(0, 3);
-  const blocks = p.blocks.filter(b => !(b.type === 'image' && b.src === p.cover));
   return head(`${p.title} | בלוג | חיה טאלר`, p.excerpt, 'blog.html') + pageOpen()
-    + postHero(p, blocks)
+    + postHero(p)
     + `  <section class="ct-wrap ct-sec ct-post-body">
     <div class="ct-layout">
       <article class="ct-article ct-body">
-${articleHtml(blocks, p.title)}
+${p.body || ''}
       </article>
       <aside class="ct-aside">
         <p class="ct-aside__h">LET'S TALK</p>
@@ -629,7 +590,6 @@ function storyHtml(text) {
 }
 function buildTestimonials() {
   const byId = new Map(ALL_PROJECTS.map(p => [p.id, p]));
-  const CARDS = window.TESTIMONIAL_CARDS || {};
   // לכרטיסים בלי פרויקט מקושר — תמונות מעבודות אחרות של חיה (להחלפה בתמונות של הבית עצמו כשיהיו)
   const FALLBACK = ['images/hero/hero-1.webp', 'images/living-room.jpg', 'images/hero/hero-3.webp', 'images/bedroom.jpg', 'images/hero/hero-5.webp', 'images/proj-1.jpg', 'images/hero/hero-6.jpg', 'images/proj-3.jpg', 'images/hero/hero-2.jpg'];
   let fb = 0;
@@ -637,7 +597,7 @@ function buildTestimonials() {
     const proj = t.project ? byId.get(t.project) : null;
     const text = t.fromProject ? (proj && proj.quote) : t.text;
     if (!text) return '';
-    const card = CARDS[t.id] || {};
+    const card = t;
     const shown = proj && !HIDDEN_PROJECTS.has(proj.id); // לפרויקט מוסתר: ההמלצה נשארת, בלי קישור
     const projLink = shown ? `<a class="ct-tcard__proj" href="${projUrl(proj)}">לפרויקט: ${esc(proj.title)}</a>` : '';
     const who = card.who || t.name || (shown ? 'לקוחות הפרויקט' : '');
@@ -675,7 +635,7 @@ ${items.filter((x, i) => i % 2 === 1).join('\n')}
 // =========================================================
 // עמוד השאלון / הטופס — זמני, יעוצב בהמשך יחד עם הלקוחה
 function buildQuestionnaire() {
-  const Q = require('./questionnaire-data.js');
+  const Q = data('questionnaire.json');
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const star = '<span class="ct-q__req" aria-hidden="true">*</span>';
   const field = (q) => {
@@ -816,7 +776,9 @@ const out = (f, html) => fs.writeFileSync(path.join(ROOT, f), process.env.RAW_IM
 out('index.html', buildHome());
 out('projects.html', buildProjects());
 S.projects.forEach((p, i) => out(projUrl(p), buildProject(p, i)));
-for (const id of HIDDEN_PROJECTS) { const f = path.join(ROOT, `project-${id}.html`); if (fs.existsSync(f)) fs.unlinkSync(f); }
+// עמודים של פרויקטים ומאמרים שנמחקו או הוסתרו בעמוד הניהול יוצאים מהאתר
+const keep = new Set([...S.projects.map(projUrl), ...S.posts.map(postUrl)]);
+for (const f of fs.readdirSync(ROOT)) if (/^(project|post)-\d+\.html$/.test(f) && !keep.has(f)) fs.unlinkSync(path.join(ROOT, f));
 out('blog.html', buildBlog());
 S.posts.forEach(p => out(postUrl(p), buildPost(p)));
 out('about.html', buildAbout());

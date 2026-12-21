@@ -1164,6 +1164,10 @@ html body .ct-page .ct-post-body{padding-top:calc(120 * var(--u))}
   html body .ct-page .ct-post-hero__crumbs{margin-bottom:14px}
   html body .ct-page .ct-post-hero__t{font-size:calc(var(--fs-1) * .8)}
   html body .ct-page .ct-post-hero__meta{margin-top:16px}
+  /* בנייד השורה נשברת — הנקודה המפרידה עוברת לסוף הפריט במקום לתחילת השורה החדשה */
+  html body .ct-page .ct-post-hero__meta{column-gap:0}
+  html body .ct-page .ct-post-hero__meta span + span::before{content:none}
+  html body .ct-page .ct-post-hero__meta span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:0 .7em;vertical-align:middle}
   html body .ct-page .ct-post-body{padding-top:48px}
 }
 /* מאמר: רווחים קטנים יותר בין הפסקאות */

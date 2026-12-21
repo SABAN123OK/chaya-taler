@@ -1,0 +1,140 @@
+/* עמוד הניהול (admin.html) — פשוט, ברור ונוח, בצבעי האתר */
+@font-face{font-family:"Plinko FS";src:url(../fonts/Plinko_Fs-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plinko FS";src:url(../fonts/Plinko_Fs-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plinko FS";src:url(../fonts/Plinko_Fs-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Axioma;src:url(../fonts/axioma-regular-fm.woff2) format("woff2");font-display:swap}
+:root{--green:#79938d;--green-d:#4f6a64;--green-l:#eef2f1;--gold:#b8913f;--dark:#3e3e3e;--gray:#7a7a7a;--line:#dfe4e2;--red:#b5483b;--bg:#f7f8f7;--r:10px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 17px/1.55 "Plinko FS",system-ui,Arial,sans-serif;color:var(--dark);background:var(--bg)}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--green-d)}
+.ad-loading{padding:40px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ===== כניסה ===== */
+.ad-gate{min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#fff,var(--green-l))}
+.ad-gate__box{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px 32px;box-shadow:0 20px 60px rgba(40,60,55,.08)}
+.ad-gate__box--wide{width:min(640px,100%)}
+.ad-gate img{height:44px;display:block;margin:0 auto 18px}
+.ad-gate h1{font:400 30px/1.2 Axioma,serif;text-align:center;margin:0 0 6px}
+.ad-gate p.sub{text-align:center;color:var(--gray);margin:0 0 24px}
+.ad-gate ol{padding-inline-start:20px;margin:0 0 20px}.ad-gate li{margin:0 0 8px}
+.ad-err{color:var(--red);min-height:1.5em;margin:8px 0 0;font-size:15px}
+
+/* ===== מבנה ===== */
+.ad-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.ad-top img{height:34px}
+.ad-top__t{font-weight:500;margin-inline-end:auto}
+.ad-tabs{display:flex;gap:6px;padding:16px 24px 0;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.ad-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;cursor:pointer;font-size:17px}
+.ad-tab[aria-current="true"]{background:var(--green-d);border-color:var(--green-d);color:#fff}
+.ad-main{max-width:1100px;margin:0 auto;padding:22px 24px 140px}
+.ad-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.ad-head h2{font:400 34px/1.1 Axioma,serif;margin:0;margin-inline-end:auto}
+.ad-help{color:var(--gray);margin:-8px 0 20px;font-size:15px}
+
+/* ===== כפתורים ===== */
+.ad-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--green-d);background:#fff;color:var(--green-d);border-radius:999px;padding:9px 20px;cursor:pointer;text-decoration:none;font-size:16px;white-space:nowrap}
+.ad-btn:hover{background:var(--green-l)}
+.ad-btn--solid{background:var(--green-d);color:#fff}.ad-btn--solid:hover{background:#3f5a54}
+.ad-btn--gold{background:var(--gold);border-color:var(--gold);color:#fff}.ad-btn--gold:hover{background:#a37f33}
+.ad-btn--danger{border-color:var(--red);color:var(--red)}.ad-btn--danger:hover{background:#fbeeec}
+.ad-btn--ghost{border-color:transparent;background:none;padding:6px 10px}
+.ad-btn--sm{padding:5px 12px;font-size:14px}
+.ad-btn[disabled]{opacity:.5;cursor:default}
+.ad-icon{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:inline-grid;place-items:center;font-size:15px;line-height:1;padding:0}
+.ad-icon:hover{background:var(--green-l)}.ad-icon[disabled]{opacity:.35;cursor:default}
+.ad-icon--danger{color:var(--red)}
+
+/* ===== רשימות ===== */
+.ad-list{display:grid;gap:10px}
+.ad-row{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.ad-row__img{width:92px;height:64px;border-radius:6px;object-fit:cover;background:var(--green-l);flex:none}
+.ad-row__main{flex:1;min-width:0}
+.ad-row__t{font-weight:500;font-size:18px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-row__m{color:var(--gray);font-size:14px;margin:2px 0 0}
+.ad-row__acts{display:flex;gap:6px;align-items:center;flex:none}
+.ad-tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;margin-inline-start:6px;background:var(--green-l);color:var(--green-d);vertical-align:middle}
+.ad-tag--off{background:#f2ecec;color:var(--red)}
+.ad-empty{background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--gray)}
+
+/* ===== טופס העריכה ===== */
+.ad-form{display:grid;gap:22px}
+.ad-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.ad-card>h3{font:500 19px/1.3 "Plinko FS",sans-serif;margin:0 0 14px;color:var(--green-d)}
+.ad-field{display:grid;gap:6px;margin:0 0 16px}.ad-field:last-child{margin-bottom:0}
+.ad-field>label,.ad-field>.ad-label{font-weight:500;font-size:16px}
+.ad-hint{color:var(--gray);font-size:14px;margin:-2px 0 2px}
+.ad-in{width:100%;border:1px solid #cfd6d4;border-radius:8px;padding:10px 12px;background:#fff}
+.ad-in:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(121,147,141,.2)}
+textarea.ad-in{min-height:110px;resize:vertical;line-height:1.6}
+.ad-in--big{font-size:21px}
+.ad-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.ad-check{display:flex;align-items:center;gap:10px;cursor:pointer}
+.ad-check input{width:20px;height:20px;accent-color:var(--green-d)}
+.ad-seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.ad-seg label{cursor:pointer}
+.ad-seg input{position:absolute;opacity:0;pointer-events:none}
+.ad-seg span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;background:#fff}
+.ad-seg input:checked+span{background:var(--green-d);border-color:var(--green-d);color:#fff}
+.ad-seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+
+/* תמונה */
+.ad-img{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ad-img__pv{width:220px;height:140px;border-radius:8px;object-fit:cover;background:var(--green-l) center/40px no-repeat;border:1px solid var(--line)}
+.ad-img__pv--none{display:grid;place-items:center;color:var(--gray);font-size:14px}
+.ad-img__acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* עורך טקסט */
+.ad-ed{border:1px solid #cfd6d4;border-radius:8px;background:#fff;overflow:clip}
+.ad-ed:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(121,147,141,.2)}
+.ad-ed__bar{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border-bottom:1px solid var(--line);background:#fafbfa;position:sticky;top:55px;z-index:2}
+.ad-ed__bar button{border:0;background:none;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:14px;min-width:34px}
+.ad-ed__bar button:hover{background:var(--green-l)}
+.ad-ed__bar .sep{width:1px;background:var(--line);margin:3px 4px}
+.ad-ed__area{min-height:140px;padding:14px 16px;outline:none;line-height:1.7}
+.ad-ed__area--tall{min-height:360px}
+.ad-ed__area p{margin:0 0 .8em}.ad-ed__area h2{font:400 26px/1.25 Axioma,serif;margin:1em 0 .4em}.ad-ed__area h3{font-size:20px;margin:1em 0 .3em}
+.ad-ed__area img{max-width:100%;height:auto;display:block;border-radius:6px}
+.ad-ed__area figure{margin:1em 0}
+.ad-ed__area:empty::before{content:attr(data-ph);color:#aaa}
+
+/* רפיטר */
+.ad-rep{display:grid;gap:12px}
+.ad-rep__item{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fcfdfc;position:relative}
+.ad-rep__head{display:flex;align-items:center;gap:6px;margin:0 0 12px}
+.ad-rep__n{font-weight:500;color:var(--green-d);margin-inline-end:auto}
+.ad-rep__add{justify-self:start}
+.ad-rep--inline .ad-rep__item{display:flex;gap:10px;align-items:center;padding:8px 10px}
+.ad-rep--inline .ad-rep__item .ad-in{flex:1}
+.ad-rep--inline .ad-rep__head{margin:0}
+
+/* סרגל שמירה */
+.ad-bar{position:fixed;inset:auto 0 0 0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.05)}
+.ad-bar__in{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ad-bar__msg{margin-inline-end:auto;color:var(--gray)}
+
+/* הודעות */
+.ad-toast{position:fixed;bottom:84px;left:50%;translate:-50% 0;z-index:50;background:var(--dark);color:#fff;border-radius:12px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:min(560px,92vw);text-align:center}
+.ad-toast--ok{background:var(--green-d)}.ad-toast--err{background:var(--red)}
+.ad-status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gray)}
+.ad-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:ad-pulse 1.2s infinite}
+.ad-dot--ok{background:#4a9a6a;animation:none}.ad-dot--err{background:var(--red);animation:none}
+@keyframes ad-pulse{50%{opacity:.3}}
+.ad-modal{position:fixed;inset:0;z-index:60;background:rgba(30,40,38,.45);display:grid;place-items:center;padding:20px}
+.ad-modal__box{background:#fff;border-radius:16px;padding:26px;width:min(460px,100%)}
+.ad-modal__box h3{margin:0 0 8px;font-size:21px}
+.ad-modal__acts{display:flex;gap:10px;justify-content:flex-start;margin-top:20px}
+.ad-busy{position:fixed;inset:0;z-index:70;background:rgba(255,255,255,.7);display:grid;place-items:center;font-size:19px}
+
+@media (max-width:760px){
+  .ad-top{padding:10px 14px;gap:10px}.ad-top__t{display:none}
+  .ad-tabs,.ad-main{padding-inline:14px}
+  .ad-grid2{grid-template-columns:1fr}
+  .ad-row{flex-wrap:wrap}.ad-row__img{width:70px;height:52px}.ad-row__acts{width:100%;justify-content:flex-end}
+  .ad-img__pv{width:100%;height:180px}
+  .ad-head h2{font-size:28px}
+}
+[hidden]{display:none!important}
+.ad-icon{font-family:system-ui,Arial,sans-serif}

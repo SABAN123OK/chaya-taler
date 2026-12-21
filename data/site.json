@@ -1,0 +1,329 @@
+{
+ "name": "חיה טאלר",
+ "tagline": "אדריכלות שרואה אנשים",
+ "subline": "תכנון עומק | עיצוב אומנותי | ליווי מקיף",
+ "phone": "052-763-2772",
+ "phoneIntl": "+972527632772",
+ "whatsapp": "https://wa.me/972527632772",
+ "email": "chaya2772@gmail.com",
+ "viz": [
+  {
+   "title": "בית כנסת גבעת זאב 2",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_בית-כנסת-גבעת-זאב-2.jpg",
+   "w": 1874,
+   "h": 981
+  },
+  {
+   "title": "בית כנסת גבעת זאב 1",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_בית-כנסת-גבעת-זאב-1.jpg",
+   "w": 1811,
+   "h": 979
+  },
+  {
+   "title": "בית כנסת חברון",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_בית-כנסת-חברון.jpg",
+   "w": 851,
+   "h": 925
+  },
+  {
+   "title": "בית כנסת משכן ישראל 2",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_בית-כנסת-משכן-ישראל-2.jpg",
+   "w": 1289,
+   "h": 696
+  },
+  {
+   "title": "בית כנסת משכן ישראל 1",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_בית-כנסת-משכן-ישראל-1.jpg",
+   "w": 1191,
+   "h": 702
+  },
+  {
+   "title": "סלון · זיסי יברוב",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_סלון_זיסי-יברוב.png",
+   "w": 1239,
+   "h": 978
+  },
+  {
+   "title": "ספריה · זיסי יברוב",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_ספריה_זיסי-יברוב.png",
+   "w": 1237,
+   "h": 982
+  },
+  {
+   "title": "סלון 2 · זיסי יברוב",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_סלון-2_זיסי-יברוב.png",
+   "w": 1239,
+   "h": 983
+  },
+  {
+   "title": "סלון 3 · זיסי יברוב",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_סלון-3_זיסי-יברוב.png",
+   "w": 1241,
+   "h": 981
+  },
+  {
+   "title": "מטבח 1 · זיסי יברוב",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_מטבח-1_זיסי-יברוב.png",
+   "w": 1334,
+   "h": 979
+  },
+  {
+   "title": "מטבח 2 · זיסי יברוב",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_מטבח-2_זיסי-יברוב.png",
+   "w": 1241,
+   "h": 980
+  },
+  {
+   "title": "מטבח 3 · זיסי יברוב",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_מטבח-3_זיסי-יברוב.png",
+   "w": 1245,
+   "h": 980
+  },
+  {
+   "title": "גני בית יעקב",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_גני-בית-יעקב.jpg",
+   "w": 1814,
+   "h": 983
+  },
+  {
+   "title": "הדמית משרד",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_הדמית-משרד.jpg",
+   "w": 1181,
+   "h": 962
+  },
+  {
+   "title": "סלון פאות דיני",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_סלון-פאות-דיני.jpg",
+   "w": 1905,
+   "h": 956
+  },
+  {
+   "title": "מטבח רמת שלמה",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_מטבח-רמת-שלמה.jpg",
+   "w": 857,
+   "h": 974
+  },
+  {
+   "title": "מטבח רמות",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_מטבח-רמות.jpg",
+   "w": 1577,
+   "h": 968
+  },
+  {
+   "title": "סלון חסידי",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_סלון-חסידי.png",
+   "w": 1459,
+   "h": 979
+  },
+  {
+   "title": "סלון חסידי 2",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_סלון-חסידי-2-1.png",
+   "w": 1536,
+   "h": 981
+  },
+  {
+   "title": "וילה פנים",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_וילה-פנים.jpg",
+   "w": 892,
+   "h": 978
+  },
+  {
+   "title": "נוף לכנרת",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/08/חיה-טאלר_נוף-לכנרת.jpg",
+   "w": 1510,
+   "h": 982
+  },
+  {
+   "title": "משרדי פיקוח סת-ם",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/11/חיה-טאלר-משרדי-פיקוח-סת-ם-.png",
+   "w": 592,
+   "h": 973
+  },
+  {
+   "title": "משרדי פיקוח סת-ם 1",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/11/חיה-טאלר-משרדי-פיקוח-סת-ם-1.webp",
+   "w": 2000,
+   "h": 1227
+  },
+  {
+   "title": "משרדי פיקוח סת-ם כניסה",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/11/חיה-טאלר-משרדי-פיקוח-סת-ם-כניסה-1-1.png",
+   "w": 1042,
+   "h": 843
+  },
+  {
+   "title": "הדמיית פנים · שערי תורה",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/12/חיה-טאלר_הדמיית-פנים_שערי-תורה.jpg",
+   "w": 800,
+   "h": 633
+  },
+  {
+   "title": "אולם שמחות",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/02/חיה-טאלר_אולם-שמחות.webp",
+   "w": 1600,
+   "h": 637
+  },
+  {
+   "title": "הדמית סלון רחלי ספקטור",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/02/חיה-טאלר_הדמית-סלון-רחלי-ספקטור-.webp",
+   "w": 1433,
+   "h": 981
+  },
+  {
+   "title": "הדמית מטבח רחלי ספקטור",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/02/חיה-טאלר_הדמית-מטבח-רחלי-ספקטור.webp",
+   "w": 1584,
+   "h": 981
+  },
+  {
+   "title": "בית גבעת המבתר · היכל תפילה",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/06/חיה-טאלר_בית-גבעת-המבתר_היכל-תפילה.png",
+   "w": 1858,
+   "h": 981
+  },
+  {
+   "title": "בית כנסת הגרא",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/06/חיה-טאלר_בית-כנסת-הגרא.png",
+   "w": 1851,
+   "h": 985
+  },
+  {
+   "title": "בית גבעת המבתר · מבואת כניסה 1",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/06/חיה-טאלר_בית-גבעת-המבתר_מבואת-כניסה-1.png",
+   "w": 1321,
+   "h": 984
+  },
+  {
+   "title": "בית גבעת המבתר · מבואת כניסה 2",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/06/חיה-טאלר_בית-גבעת-המבתר_מבואת-כניסה-2.png",
+   "w": 614,
+   "h": 984
+  },
+  {
+   "title": "מבט יוקרה · לאה וינגרטן",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/09/מבט-יוקרה_לאה-וינגרטן.png",
+   "w": 1750,
+   "h": 983
+  },
+  {
+   "title": "chaya (3)",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/03/chaya-3.webp",
+   "w": 2500,
+   "h": 1352
+  },
+  {
+   "title": "וילה בצפון",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר-וילה-בצפון.webp",
+   "w": 1876,
+   "h": 1134
+  },
+  {
+   "title": "שבזי 21 · שימור",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_שבזי-21_שימור.jpg",
+   "w": 1437,
+   "h": 978
+  },
+  {
+   "title": "עמוס 24 · שימור",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_עמוס-24_שימור.jpg",
+   "w": 915,
+   "h": 943
+  },
+  {
+   "title": "ישא ברכה · מידול כל הסביבה",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_ישא-ברכה_מידול-כל-הסביבה.jpg",
+   "w": 1439,
+   "h": 982
+  },
+  {
+   "title": "דיור מוגן",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_דיור-מוגן.jpg",
+   "w": 1883,
+   "h": 974
+  },
+  {
+   "title": "דוד 23 · מידול כל הסביבה",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_דוד-23_מידול-כל-הסביבה.jpg",
+   "w": 1092,
+   "h": 986
+  },
+  {
+   "title": "אילן 10 · הדמית לילה",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_אילן-10_הדמית-לילה.jpg",
+   "w": 1052,
+   "h": 981
+  },
+  {
+   "title": "אילן 10 · הדמית יום",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_אילן-10_הדמית-יום.jpg",
+   "w": 1029,
+   "h": 982
+  },
+  {
+   "title": "שבזי 21 · אחורית",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_שבזי-21_אחורית.jpg",
+   "w": 1122,
+   "h": 985
+  },
+  {
+   "title": "ישא ברכה · חזית אחורית",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/05/חיה-טאלר_ישא-ברכה_חזית-אחורית.jpg",
+   "w": 860,
+   "h": 949
+  },
+  {
+   "title": "הדמיית חוץ · שערי תורה",
+   "src": "https://taler-arc.com/wp-content/uploads/2023/12/חיה-טאלר_הדמיית-חוץ_שערי-תורה-1.jpg",
+   "w": 1280,
+   "h": 830
+  },
+  {
+   "title": "תוספות בניה",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/02/חיה-טאלר_תוספות-בניה.webp",
+   "w": 1600,
+   "h": 773
+  },
+  {
+   "title": "חינוך ירושלים",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/02/חיה-טאלר_חינוך-ירושלים.webp",
+   "w": 1600,
+   "h": 929
+  },
+  {
+   "title": "ריקי גרוזמן · קרית גת  · 3",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/09/חיה-טאלר_ריקי-גרוזמן_קרית-גת-_3.png",
+   "w": 1911,
+   "h": 978
+  },
+  {
+   "title": "ריקי גרוזמן · קרית גת  · 2",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/09/חיה-טאלר_ריקי-גרוזמן_קרית-גת-_2.png",
+   "w": 1744,
+   "h": 981
+  },
+  {
+   "title": "ריקי גרוזמן · קרית גת  · 1",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/09/חיה-טאלר_ריקי-גרוזמן_קרית-גת-_1.png",
+   "w": 1844,
+   "h": 985
+  },
+  {
+   "title": "ריקי גרוזמן · קרית גת שקיעה",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/09/חיה-טאלר_ריקי-גרוזמן_קרית-גת-שקיעה.png",
+   "w": 1748,
+   "h": 981
+  },
+  {
+   "title": "הודיה מורד · בית כנסת פסגת זאב · 1",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/09/חיה-טאלר_הודיה-מורד_בית-כנסת-פסגת-זאב_1.png",
+   "w": 1748,
+   "h": 983
+  },
+  {
+   "title": "הודיה מורד · בית כנסת פסגת זאב",
+   "src": "https://taler-arc.com/wp-content/uploads/2024/09/חיה-טאלר_הודיה-מורד_בית-כנסת-פסגת-זאב.png",
+   "w": 1746,
+   "h": 984
+  }
+ ]
+}
