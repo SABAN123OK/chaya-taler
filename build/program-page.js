@@ -60,7 +60,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     <div class="ct-pg-hero__shade" aria-hidden="true"></div>
     <div class="ct-pg-hero__text">
       <h1 class="ct-pg-hero__title">${P.hero.title.join('<br>')}</h1>
-      <div class="ct-pg-hero__btns">${buy('לרכישת הפרוגרמה', 'ct-btn--light')}<a class="ct-pg__textlink ct-pg__textlink--light" href="#peek">רוצה להציץ קודם?</a></div>
+      <div class="ct-pg-hero__btns">${buy('לרכישת הפרוגרמה', 'ct-btn--light')}<a class="ct-pg__textlink ct-pg__textlink--light" href="#sol">רוצה להציץ קודם?</a></div>
     </div>
     <!-- מוקאפ אייפד מצולם; המסך החי מולבש עליו בזווית ע"י assets/program-demo.js -->
     <div class="ct-pg-ipad"><img src="images/program/ipad.webp" alt="" width="1860" height="1305">${tablet(2, 'ct-pg-tab--hero')}</div>
@@ -130,7 +130,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
         <p class="ct-body ct-pg-sol__p3">${P.solution.p3}</p>
         ${buy('אני רוצה את הפרוגרמה')}
       </div>
-      <div class="ct-pg-sol__tab" data-a>${tablet(3, 'ct-pg-tab--sol')}</div>
+      <div class="ct-pg-sol__tab" id="sol" data-a>${tablet(3, 'ct-pg-tab--sol')}</div>
     </div>
   </section>
 
