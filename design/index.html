@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>חיה טאלר | אדריכלות ועיצוב פנים</title>
-<meta name="description" content="Architecture and Design by Chaya Taler — תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח.">
+<meta name="description" content="Architecture and Design by Chaya Taler - תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח.">
 <script>
-/* מפעיל אנימציות רק אם JS רץ ואין העדפת "הפחתת תנועה". ‎?static בכתובת = בלי אנימציות (לייבוא לפיגמה). אם משהו נכשל — אחרי 5 שניות הכל מוצג */
+/* מפעיל אנימציות רק אם JS רץ ואין העדפת "הפחתת תנועה". ‎?static בכתובת = בלי אנימציות (לייבוא לפיגמה). אם משהו נכשל - אחרי 5 שניות הכל מוצג */
 (function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)){d.classList.add('ct-motion');setTimeout(function(){if(!window.__ctOk)d.classList.remove('ct-motion')},5000)}})(document.documentElement);
 </script>
 <link rel="preload" href="images/hero-kitchen.jpg" as="image">
@@ -65,7 +65,7 @@ html.lenis,html.lenis body{height:auto}
 @keyframes ct-fill{to{transform:scaleX(1)}}
 
 /* ========================================================
-   DESKTOP (≥1100px) — מבוסס על פריים 1920px
+   DESKTOP (≥1100px) - מבוסס על פריים 1920px
    1u = 1px בפיגמה. במסך הפתיחה u מוגבל גם לפי הגובה כדי שהכל ייכנס ב-100vh
    ======================================================== */
 @media (min-width:1100px){
@@ -333,7 +333,7 @@ html.lenis,html.lenis body{height:auto}
   .ct-counter{position:absolute;top:18px;left:18px;font-size:12px;letter-spacing:.2em;gap:10px}
   .ct-counter__bar{width:44px}
 
-  /* BALANCE — שטוח ומסודר מחדש */
+  /* BALANCE - שטוח ומסודר מחדש */
   .ct-balance{display:flex;flex-direction:column;padding:clamp(56px,10vw,96px) clamp(20px,6vw,64px) 0;gap:clamp(28px,5vw,44px);max-width:760px;margin-inline:auto}
   .ct-col-a,.ct-col-b,.ct-col-c{display:contents}
   .ct-d{display:none}
@@ -847,7 +847,7 @@ html.lenis,html.lenis body{height:auto}
 .ct-cursor,.ct-cursor-ring{display:none}
 
 /* ========================================================
-   אנימציות — פעילות רק תחת .ct-motion
+   אנימציות - פעילות רק תחת .ct-motion
    ======================================================== */
 .ct-loader{display:none}
 .ct-motion .ct-loader{
@@ -975,7 +975,7 @@ html.lenis,html.lenis body{height:auto}
 .ct-motion .ct-badge{opacity:0;transform:scale(.4) rotate(-90deg);transition:opacity 1s var(--ease) 1.4s,transform 1.4s var(--ease) 1.4s,background .5s var(--ease)}
 .ct-motion .ct-cta2__block.is-in .ct-badge{opacity:1;transform:none}
 
-/* סמן מותאם — רק במחשב עם עכבר */
+/* סמן מותאם - רק במחשב עם עכבר */
 @media (hover:hover) and (pointer:fine) and (min-width:1100px){
   .ct-motion .ct-cursor,.ct-motion .ct-cursor-ring{display:block;position:fixed;left:0;top:0;pointer-events:none;z-index:99;mix-blend-mode:difference;border-radius:50%}
   .ct-cursor{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
@@ -1163,7 +1163,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="ct-tm__block" data-reveal="tm">
       <img class="ct-tm__bg" src="images/hero-kitchen-2.jpg" alt="" aria-hidden="true" loading="lazy">
       <div class="ct-hero__glass" aria-hidden="true"></div>
-      <div class="ct-tm__track" data-lenis-prevent tabindex="0" aria-label="המלצות — אפשר לגלול לצדדים">
+      <div class="ct-tm__track" data-lenis-prevent tabindex="0" aria-label="המלצות - אפשר לגלול לצדדים">
         <figure class="ct-tm-card" style="--i:0">
           <img class="ct-tm-card__img" src="images/hero-kitchen-2.jpg" alt="" aria-hidden="true" loading="lazy">
           <div class="ct-tm-card__shade" aria-hidden="true"></div>
@@ -1359,7 +1359,7 @@ html.lenis,html.lenis body{height:auto}
   <section class="ct-man" aria-label="הסטנדרט של טאלר">
     <p class="ct-man__eyebrow" data-reveal="kicker">THE TALER STANDARD</p>
     <p class="ct-man__text" data-words>כש<span class="ct-key">אדריכלות מתקדמת</span>, <span class="ct-key">ניסיון של עשור</span> ו<span class="ct-key">חוש אסתטי נדיר</span> נפגשים בשטח מתקבלת תוצאה בסטנדרט העליון: <span class="ct-man__result">עיצוב עוצר נשימה, תכנון חכם ורמת ביצוע מושלמת.</span></p>
-    <!-- תמונה מתחת למשפט (מהעיצוב בפיגמה) — לשים את הקובץ ב-images/manifesto.png -->
+    <!-- תמונה מתחת למשפט (מהעיצוב בפיגמה) - לשים את הקובץ ב-images/manifesto.png -->
     <div class="ct-man__pic" data-reveal="fade"><img src="images/manifesto.png" alt="" onerror="this.parentNode.remove()"></div>
   </section>
 
@@ -1474,8 +1474,8 @@ html.lenis,html.lenis body{height:auto}
   <footer class="ct-foot" data-reveal="fade">
     <div class="ct-foot__top">
       <div class="ct-foot__brand">
-        <a class="ct-foot__logo" href="#top" aria-label="חיה טאלר — לראש העמוד"><span class="ct-foot__word">CHAYA</span><span class="ct-foot__tag">אדריכלות שרואה אנשים</span></a>
-        <p class="ct-foot__about">תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח — מהסקיצה הראשונה ועד הבית המושלם.</p>
+        <a class="ct-foot__logo" href="#top" aria-label="חיה טאלר - לראש העמוד"><span class="ct-foot__word">CHAYA</span><span class="ct-foot__tag">אדריכלות שרואה אנשים</span></a>
+        <p class="ct-foot__about">תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח - מהסקיצה הראשונה ועד הבית המושלם.</p>
       </div>
       <nav class="ct-foot__col" aria-label="ניווט באתר">
         <p class="ct-foot__h">ניווט</p>
@@ -1496,10 +1496,10 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </div>
     </div>
-    <!-- לוגו (מהעיצוב בפיגמה) — לשים את הקובץ ב-images/logo-chaya.png. אם הקובץ חסר מוצג הכיתוב כגיבוי -->
-    <div class="ct-foot__logobar"><img class="ct-foot__logoimg" src="images/logo-chaya.png" alt="CHAYA — חיה טאלר אדריכלות שרואה אנשים" onerror="this.parentNode.classList.add('is-missing');this.remove()"><span class="ct-foot__giant" aria-hidden="true">CHAYA TALER</span></div>
+    <!-- לוגו (מהעיצוב בפיגמה) - לשים את הקובץ ב-images/logo-chaya.png. אם הקובץ חסר מוצג הכיתוב כגיבוי -->
+    <div class="ct-foot__logobar"><img class="ct-foot__logoimg" src="images/logo-chaya.png" alt="CHAYA - חיה טאלר אדריכלות שרואה אנשים" onerror="this.parentNode.classList.add('is-missing');this.remove()"><span class="ct-foot__giant" aria-hidden="true">CHAYA TALER</span></div>
     <div class="ct-foot__bar">
-      <p>© 2026 חיה טאלר — אדריכלות ועיצוב פנים. כל הזכויות שמורות.</p>
+      <p>© 2026 חיה טאלר - אדריכלות ועיצוב פנים. כל הזכויות שמורות.</p>
       <p class="ct-foot__links"><a href="#">הצהרת נגישות</a><a href="#">מדיניות פרטיות</a></p>
       <button class="ct-foot__up" type="button" aria-label="חזרה לראש העמוד"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 40V2M1 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
     </div>
@@ -1507,7 +1507,7 @@ html.lenis,html.lenis body{height:auto}
 
 </main>
 
-<!-- גלילה חלקה (Lenis). אם לא נטען — האתר עובד רגיל -->
+<!-- גלילה חלקה (Lenis). אם לא נטען - האתר עובד רגיל -->
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){

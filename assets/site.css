@@ -1,11 +1,11 @@
-/* עיצוב חיה טאלר — מתוך קובץ העיצוב המקורי */
-/* ===== פונט האתר: פלינקו (Plinko FS), 4 משקלים — Regular 400, Medium 500, Bold 700, Black 900 =====
+/* עיצוב חיה טאלר - מתוך קובץ העיצוב המקורי */
+/* ===== פונט האתר: פלינקו (Plinko FS), 4 משקלים - Regular 400, Medium 500, Bold 700, Black 900 =====
    אקסיומה משמש רק למשפטים שהלקוחה בוחרת (כרגע: "בבית עוצר נשימה") */
 @font-face{font-family:"Plinko FS";src:url("../fonts/Plinko_Fs-Regular.woff2") format("woff2"),url("../fonts/Plinko_Fs-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Plinko FS";src:url("../fonts/Plinko_Fs-Medium.woff2") format("woff2"),url("../fonts/Plinko_Fs-Medium.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Plinko FS";src:url("../fonts/Plinko_Fs-Bold.woff2") format("woff2"),url("../fonts/Plinko_Fs-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Plinko FS";src:url("../fonts/Plinko_Fs-Black.woff2") format("woff2"),url("../fonts/Plinko_Fs-Black.woff") format("woff");font-weight:900;font-style:normal;font-display:swap}
-/* אקסיומה (Axioma) — רק לכותרת הראשית "בבית עוצר נשימה". משקל אחד (Regular) */
+/* אקסיומה (Axioma) - רק לכותרת הראשית "בבית עוצר נשימה". משקל אחד (Regular) */
 @font-face{font-family:"Axioma";src:url("../fonts/axioma-regular-fm.woff2") format("woff2"),url("../fonts/axioma-regular-fm.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
 
 html.lenis,html.lenis body{height:auto}
@@ -55,7 +55,7 @@ html.lenis,html.lenis body{height:auto}
 @keyframes ct-fill{to{transform:scaleX(1)}}
 
 /* ========================================================
-   DESKTOP (≥1100px) — מבוסס על פריים 1920px
+   DESKTOP (≥1100px) - מבוסס על פריים 1920px
    1u = 1px בפיגמה. במסך הפתיחה u מוגבל גם לפי הגובה כדי שהכל ייכנס ב-100vh
    ======================================================== */
 @media (min-width:1100px){
@@ -323,7 +323,7 @@ html.lenis,html.lenis body{height:auto}
   .ct-counter{position:absolute;top:18px;left:18px;font-size:12px;letter-spacing:.2em;gap:10px}
   .ct-counter__bar{width:44px}
 
-  /* BALANCE — שטוח ומסודר מחדש */
+  /* BALANCE - שטוח ומסודר מחדש */
   .ct-balance{display:flex;flex-direction:column;padding:clamp(56px,10vw,96px) clamp(20px,6vw,64px) 0;gap:clamp(28px,5vw,44px);max-width:760px;margin-inline:auto}
   .ct-col-a,.ct-col-b,.ct-col-c{display:contents}
   .ct-d{display:none}
@@ -837,7 +837,7 @@ html.lenis,html.lenis body{height:auto}
 .ct-cursor,.ct-cursor-ring{display:none}
 
 /* ========================================================
-   אנימציות — פעילות רק תחת .ct-motion
+   אנימציות - פעילות רק תחת .ct-motion
    ======================================================== */
 .ct-loader{display:none}
 .ct-motion .ct-loader{
@@ -965,7 +965,7 @@ html.lenis,html.lenis body{height:auto}
 .ct-motion .ct-badge{opacity:0;transform:scale(.4) rotate(-90deg);transition:opacity 1s var(--ease) 1.4s,transform 1.4s var(--ease) 1.4s,background .5s var(--ease)}
 .ct-motion .ct-cta2__block.is-in .ct-badge{opacity:1;transform:none}
 
-/* סמן מותאם — רק במחשב עם עכבר */
+/* סמן מותאם - רק במחשב עם עכבר */
 @media (hover:hover) and (pointer:fine) and (min-width:1100px){
   .ct-motion .ct-cursor,.ct-motion .ct-cursor-ring{display:block;position:fixed;left:0;top:0;pointer-events:none;z-index:99;mix-blend-mode:difference;border-radius:50%}
   .ct-cursor{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}

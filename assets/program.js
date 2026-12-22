@@ -1,5 +1,5 @@
 /* דף הפרוגרמה (program.html): טופס "רוצה להציץ קודם?" + פס רכישה צמוד בנייד.
-   שליחת הטופס: כרגע אין יעד — בשלב Lovable יוגדר window.CT_FORM_ENDPOINT (POST של JSON).
+   שליחת הטופס: כרגע אין יעד - בשלב Lovable יוגדר window.CT_FORM_ENDPOINT (POST של JSON).
    עד אז מוצגת הודעת תודה, והנתונים נשמרים ב-window.CT_LAST_PEEK לבדיקה. */
 (function () {
   /* ---------- טופס הצצה ---------- */
@@ -35,11 +35,14 @@
       window.CT_LAST_PEEK = payload;
       var btn = form.querySelector('button[type="submit"]');
       var finish = function () { form.hidden = true; done.hidden = false; };
+      var errBox = form.querySelector('.ct-form__err-msg');
+      if (errBox) errBox.hidden = true;
       if (window.CT_FORM_ENDPOINT) {
-        btn.classList.add('is-loading');
+        if (btn.disabled) return;
+        btn.classList.add('is-loading'); btn.disabled = true;
         fetch(window.CT_FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
           .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
-          .catch(function () { btn.classList.remove('is-loading'); alert('משהו השתבש בשליחה. נסי שוב, או כתבי לנו בוואטסאפ.'); });
+          .catch(function () { btn.classList.remove('is-loading'); btn.disabled = false; if (errBox) { errBox.textContent = 'השליחה לא הצליחה. נסי שוב בעוד רגע, או כתבי לנו בוואטסאפ.'; errBox.hidden = false; } });
       } else {
         finish();
       }

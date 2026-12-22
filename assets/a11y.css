@@ -5,7 +5,7 @@
    a11y-font = גופן קריא · a11y-motion = עצירת אנימציות · a11y-cursor = סמן גדול
    ===================================================================== */
 
-/* דלג לתוכן — מוסתר עד שמגיעים אליו במקלדת */
+/* דלג לתוכן - מוסתר עד שמגיעים אליו במקלדת */
 .ct-skip{position:fixed;top:10px;right:10px;z-index:1000;padding:12px 20px;background:#fff;color:#1f2a27;font:600 18px/1.2 "Plinko FS",Arial,sans-serif;text-decoration:none;border:2px solid #4f6a64;border-radius:4px;transform:translateY(-200%);transition:transform .2s ease}
 .ct-skip:focus{transform:none;outline:none}
 
@@ -39,11 +39,11 @@ html.a11y-motion .ct-a11y.is-away{transform:none;opacity:1;pointer-events:auto}
 .ct-a11y__reset{border:1px solid #1f2a27;background:transparent;color:#1f2a27;border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer}
 .ct-a11y__reset:hover{background:#1f2a27;color:#fff}
 @media (max-width:600px){.ct-a11y{left:12px;bottom:12px}.ct-a11y__btn{width:46px;height:46px}.ct-a11y__panel{bottom:56px}}
-/* נייד וטאבלט: אזור לחיצה של 24 פיקסלים לפחות בקישורים קטנים (פירורי לחם, "לפרויקט", "להתחיל מחדש") — בלי לשנות את המראה */
+/* נייד וטאבלט: אזור לחיצה של 24 פיקסלים לפחות בקישורים קטנים (פירורי לחם, "לפרויקט", "להתחיל מחדש") - בלי לשנות את המראה */
 @media (max-width:1099.98px){
   html body .ct-page nav[aria-label="פירורי לחם"] a,html body .ct-page .ct-tcard__proj,html body .ct-page .ct-q__reset{display:inline-block;padding-block:4px;margin-block:-4px}
 }
-/* בעמודים עם פס רכישה קבוע בתחתית (פרוגרמה, סדרה) — הכפתור יושב מעליו */
+/* בעמודים עם פס רכישה קבוע בתחתית (פרוגרמה, סדרה) - הכפתור יושב מעליו */
 body:has(.ct-pg-bar) .ct-a11y{bottom:96px}
 @media print{.ct-a11y,.ct-skip{display:none}}
 
@@ -71,7 +71,7 @@ html.a11y-t2 body,html.a11y-t2 body .ct-page,html.a11y-t2 body .ct-page.ct-six{-
 html.a11y-t1 .ct-page :is(p,li,dd,blockquote,label,td,th){line-height:1.6}
 html.a11y-t2 .ct-page :is(p,li,dd,blockquote,label,td,th){line-height:1.65}
 
-/* ניגודיות גבוהה / גווני אפור — על <html> כדי שלא לשבור רכיבים קבועים במסך */
+/* ניגודיות גבוהה / גווני אפור - על <html> כדי שלא לשבור רכיבים קבועים במסך */
 html.a11y-contrast{filter:contrast(1.45)}
 html.a11y-gray{filter:grayscale(1)}
 html.a11y-contrast.a11y-gray{filter:contrast(1.45) grayscale(1)}
@@ -92,3 +92,18 @@ html.a11y-motion [data-px]{transform:none !important}
 /* סמן גדול */
 html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3l0 36 10-9 7 15 7-3-7-15 14-1z' fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3,auto !important}
 html.a11y-cursor .ct-cursor,html.a11y-cursor .ct-cursor-ring{display:none !important}
+
+/* ---------- טפסים: הודעת שגיאה בשליחה, שורת פרטיות, הסכמה לדיוור ---------- */
+.ct-form__err-msg{margin:12px 0 0;color:#a8503a;font-size:var(--fs-5,16px);line-height:1.4}
+.ct-form__err-msg[hidden]{display:none}
+.vs-form .ct-form__err-msg{color:#ffd9cf}
+html body .ct-page .ct-form__note a,html body .ct-page .ct-q__privacy a,.ct-pg-form__note a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.ct-pg-form__note{grid-column:1 / -1;margin:0;font-size:var(--fs-5,16px);line-height:1.4;color:var(--gray-t)}
+.vs-form__opt{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;font-size:var(--fs-5,16px);line-height:1.4;color:rgba(255,255,255,.92);cursor:pointer}
+.vs-form__opt input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold)}
+
+/* ---------- הדגמת הפרוגרמה: אזור לחיצה נוח במגע בלי לשנות את המראה ---------- */
+@media (pointer:coarse){
+  .ct-pg-tab .pd-nav button::after,.ct-pg-tab .pd-next::after,.ct-pg-tab .pd-back::after{content:"";position:absolute;inset:-14px 0}
+  .ct-pg-tab .pd-next,.ct-pg-tab .pd-back{position:relative}
+}

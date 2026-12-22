@@ -32,7 +32,7 @@
     var summary = function () {
       var rows = steps[last].querySelectorAll('dd');
       for (var i = 0; i < last; i++) {
-        var on = [].map.call(steps[i].querySelectorAll('[aria-pressed="true"] span'), function (s) { return s.textContent.split(' — ')[0]; });
+        var on = [].map.call(steps[i].querySelectorAll('[aria-pressed="true"] span'), function (s) { return s.textContent.split(' - ')[0]; });
         rows[i].textContent = on.length ? on.join(', ') : 'לא סומן';
       }
     };

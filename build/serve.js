@@ -12,10 +12,16 @@ const server = http.createServer((req, res) => {
   let p;
   try { p = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end(); }
   if (p === '/' || p === '') p = '/index.html';
-  const f = path.join(root, path.normalize(p));
+  let f = path.join(root, path.normalize(p));
+  // כמו ב-Cloudflare Pages: /about מגיש את about.html
+  if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html';
   if (!f.startsWith(root)) { res.writeHead(403); return res.end(); }
   fs.readFile(f, (e, d) => {
-    if (e) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('הדף לא נמצא'); }
+    if (e) {
+      const nf = path.join(root, '404.html');
+      if (fs.existsSync(nf)) { res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(fs.readFileSync(nf)); }
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('הדף לא נמצא');
+    }
     res.writeHead(200, { 'Content-Type': types[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(d);
   });

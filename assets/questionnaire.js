@@ -1,9 +1,9 @@
 /* שאלון ההתאמה: 4 מסכים (שלבים), בדיקת שדות חובה, פס התקדמות, חישוב ניקוד (לחיה בלבד) ושליחה.
    שלבים: 1 = "קצת עליכם" + "על הפרויקט", 2 = אופי התהליך והעיצוב, 3 = קבלת החלטות, 4 = דיוק הצרכים + שליחה.
    בלי JavaScript כל השאלון מוצג בעמוד אחד (הקוד הזה הוא שמחלק אותו).
-   שליחה: כרגע אין יעד — בשלב Lovable יוגדר window.CT_FORM_ENDPOINT (או קוד שליחה משלו).
+   שליחה: כרגע אין יעד - בשלב Lovable יוגדר window.CT_FORM_ENDPOINT (או קוד שליחה משלו).
    עד אז הטופס מציג הודעת תודה בלבד, והנתונים נשמרים ב-window.CT_LAST_SUBMISSION לבדיקה.
-   שמירה אוטומטית: localStorage (מפתח ct-questionnaire-v1) — נמחק אחרי שליחה או ב"להתחיל מחדש". */
+   שמירה אוטומטית: localStorage (מפתח ct-questionnaire-v1), בלי פרטי הקשר - נמחק אחרי שליחה או ב"להתחיל מחדש". */
 (function () {
   var form = document.querySelector('.ct-q__form');
   if (!form) return;
@@ -39,7 +39,7 @@
   var check = function (list) {
     return list.filter(function (item) { var ok = isValid(item); item.classList.toggle('is-error', !ok); return !ok; });
   };
-  // גלילה: דרך Lenis (הגלילה החלקה של האתר) אם קיים — אחרת הוא "מחזיר" את הדף למקום הקודם
+  // גלילה: דרך Lenis (הגלילה החלקה של האתר) אם קיים - אחרת הוא "מחזיר" את הדף למקום הקודם
   var stickyOffset = function () {
     var head = document.querySelector('.ct-head'), st = document.querySelector('.ct-q__stepper');
     return (head ? head.getBoundingClientRect().height : 0) + (st ? st.getBoundingClientRect().height : 0) + 24;
@@ -115,18 +115,18 @@
   });
   /* ---------- שמירה אוטומטית (בדפדפן של הגולש בלבד) ----------
      כל תשובה והשלב הנוכחי נשמרים תוך כדי מילוי; בחזרה לעמוד השאלון ממשיך מאותה נקודה. נמחק אחרי שליחה. */
-  var KEY = 'ct-questionnaire-v1', restoring = false;
+  var KEY = 'ct-questionnaire-v1', restoring = false, NO_SAVE = { family: 1, phone: 1, email: 1 };
   var save = function () {
     if (restoring) return;
     try {
       var data = { step: current, v: {} };
       [].forEach.call(form.elements, function (el) {
-        if (!el.name) return;
+        if (!el.name || NO_SAVE[el.name]) return; // פרטי קשר לא נשמרים בדפדפן (פרטיות)
         if (el.type === 'radio') { if (el.checked) data.v[el.name] = el.value; }
         else if (el.value) data.v[el.name] = el.value;
       });
       localStorage.setItem(KEY, JSON.stringify(data));
-    } catch (err) { /* פרטי/חסום — ממשיכים בלי שמירה */ }
+    } catch (err) { /* פרטי/חסום - ממשיכים בלי שמירה */ }
   };
   var restore = function () {
     var data = null;
@@ -149,7 +149,7 @@
   if (hadSaved) {
     var note = document.createElement('p');
     note.className = 'ct-q__restored';
-    note.innerHTML = 'המשכנו מהמקום שבו עצרתם — התשובות שלכם נשמרו. <button type="button" class="ct-q__reset">להתחיל מחדש</button>';
+    note.innerHTML = 'המשכנו מהמקום שבו עצרתם - התשובות שלכם נשמרו. <button type="button" class="ct-q__reset">להתחיל מחדש</button>';
     form.insertBefore(note, steps[0]);
     note.querySelector('.ct-q__reset').addEventListener('click', function () {
       try { localStorage.removeItem(KEY); } catch (err) {}
@@ -172,7 +172,7 @@
     if (item && item.classList.contains('is-error') && isValid(item)) item.classList.remove('is-error');
     progress(); save();
   });
-  // Enter בשדה טקסט לא שולח את הטופס באמצע — עובר לשלב הבא
+  // Enter בשדה טקסט לא שולח את הטופס באמצע - עובר לשלב הבא
   form.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.matches('input:not([type="radio"])') && current < steps.length - 1) {
       e.preventDefault();
@@ -195,7 +195,7 @@
     var answers = [], points = 0;
     items.forEach(function (item) {
       var label = item.querySelector('.ct-q__label');
-      answers.push({ q: label ? label.textContent.replace('*', '').trim() : item.getAttribute('data-q'), a: valueOf(item) || '—' });
+      answers.push({ q: label ? label.textContent.replace('*', '').trim() : item.getAttribute('data-q'), a: valueOf(item) || '-' });
       var c = form.querySelector('input[name="' + item.getAttribute('data-q') + '"]:checked');
       if (c && c.dataset.p) points += +c.dataset.p;
     });
@@ -211,11 +211,14 @@
       if (bar) bar.style.transform = 'scaleX(1)';
       goTo(done.getBoundingClientRect().top + scrollY - 160, true);
     };
+    var errBox = submitBox.querySelector('.ct-form__err-msg');
+    if (errBox) errBox.hidden = true;
     if (window.CT_FORM_ENDPOINT) {
-      btn.classList.add('is-loading');
+      if (btn.disabled) return;
+      btn.classList.add('is-loading'); btn.disabled = true;
       fetch(window.CT_FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
-        .catch(function () { btn.classList.remove('is-loading'); alert('משהו השתבש בשליחה. נסו שוב, או התקשרו אלינו.'); });
+        .catch(function () { btn.classList.remove('is-loading'); btn.disabled = false; if (errBox) { errBox.textContent = 'השליחה לא הצליחה. נסו שוב בעוד רגע, או פנו אלינו ישירות בטלפון או בוואטסאפ.'; errBox.hidden = false; errBox.scrollIntoView({ block: 'center' }); } });
     } else {
       finish();
     }

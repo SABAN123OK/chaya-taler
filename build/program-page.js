@@ -1,13 +1,13 @@
 // =========================================================
 // דף נחיתה למעצבות: "פרוגרמת המערכות והמטבח המלאה" (program.html)
-// לא בתפריט ולא מקושר מהאתר — רק מקישור שחיה מפיצה. התוכן ב-build/program-data.js
+// לא בתפריט ולא מקושר מהאתר - רק מקישור שחיה מפיצה. התוכן ב-build/program-data.js
 // עיצוב: assets/program.css · אנימציות: assets/program-anim.css + program-anim.js · טופס: assets/program.js
 // =========================================================
 
-// קישור התשלום: כשחיה תשלח — להדביק כאן. ריק = הכפתורים פותחים וואטסאפ עם הודעה מוכנה.
+// קישור התשלום: כשחיה תשלח - להדביק כאן. ריק = הכפתורים פותחים וואטסאפ עם הודעה מוכנה.
 const PROGRAM_PAY_URL = '';
 
-module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
+module.exports = function buildProgram({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
   const P = require('./program-data.js');
   const wa = (t) => S.whatsapp + '?text=' + encodeURIComponent(t);
   const payUrl = PROGRAM_PAY_URL || wa('היי חיה, אני רוצה לרכוש את ' + P.name);
@@ -38,10 +38,10 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     </div>`;
 
   const miniHead = `<header class="ct-pg-head">
-  <a class="ct-pg-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לאתר"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
+  <a class="ct-pg-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב - לאתר"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
   <a class="ct-pg-head__cta" href="#price">לרכישה · ${P.price} ₪</a>
 </header>`;
-  const top = head(P.name + ' | חיה טאלר', 'פרוגרמת המערכות והמטבח המלאה — שאלון חכם ללקוח שעובר על כל החלטות החשמל, התאורה, האינסטלציה, הגבס והמטבח לפני תוכניות העבודה. למעצבות פנים ואדריכליות.', 'program.html')
+  const top = head(P.name + ' | חיה טאלר', 'פרוגרמת המערכות והמטבח המלאה - שאלון חכם ללקוח שעובר על כל החלטות החשמל, התאורה, האינסטלציה, הגבס והמטבח לפני תוכניות העבודה. למעצבות פנים ואדריכליות.', 'program.html')
     .replace(/<header class="ct-head[\s\S]*?<\/header>/, miniHead)
     .replace('</head>', `<link rel="stylesheet" href="assets/program.css?v=${ASSET_V}">\n<link rel="stylesheet" href="assets/program-anim.css?v=${ASSET_V}">\n</head>`);
 
@@ -93,7 +93,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
     </div>
   </section>
 
-  <!-- "לא עשית משהו לא בסדר": האזור נצמד למסך — המשפט במרכז, עולה ונצמד למעלה, ואז הטקסט נחשף לאט עם הגלילה -->
+  <!-- "לא עשית משהו לא בסדר": האזור נצמד למסך - המשפט במרכז, עולה ונצמד למעלה, ואז הטקסט נחשף לאט עם הגלילה -->
   <section class="ct-pg-pin">
     <div class="ct-pg-pin__view">
       <div class="ct-pg-pin__big">
@@ -216,9 +216,11 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
         <div class="ct-pg-form__f ct-pg-form__f--wide"><label for="pg-q">יש לי שאלה על הפרוגרמה</label><textarea id="pg-q" name="question" rows="2"></textarea></div>
         <p class="ct-pg-form__err" role="alert" hidden>נא למלא שם, טלפון ומייל תקינים</p>
         <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שלחי לי קישור הצצה</span>${ARROW}</button>
+        <p class="ct-form__err-msg" role="alert" hidden></p>
+        <p class="ct-pg-form__note">${FORM_NOTE}</p>
       </form>
-      <div class="ct-pg-form__done" role="status" aria-live="polite" hidden><h3>תודה!</h3><p class="ct-body">קיבלתי את הפרטים — קישור ההצצה בדרך אלייך.</p></div>
-      <p class="ct-pg-peek__links"><a class="ct-pg__textlink" href="${payUrl}"${payAttrs}>לרכישה ישירה</a><a class="ct-pg__textlink" href="${askUrl}" target="_blank" rel="noopener">לכל שאלה נוספת — אנחנו כאן</a></p>
+      <div class="ct-pg-form__done" role="status" aria-live="polite" hidden><h3>תודה!</h3><p class="ct-body">קיבלתי את הפרטים - קישור ההצצה בדרך אלייך.</p></div>
+      <p class="ct-pg-peek__links"><a class="ct-pg__textlink" href="${payUrl}"${payAttrs}>לרכישה ישירה</a><a class="ct-pg__textlink" href="${askUrl}" target="_blank" rel="noopener">לכל שאלה נוספת - אנחנו כאן</a></p>
     </div>
     <div class="ct-pg-peek__tab" data-a>${tablet(1, 'ct-pg-tab--peek')}</div>
   </section>
@@ -232,11 +234,11 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V }) {
       <p class="ct-pg-close__punch">${P.close.punch}</p>
       <p class="ct-pg-close__sub">${P.close.sub}</p>
       ${buy('לרכישה מהירה ולקבלת הפרוגרמה ישר אלייך', 'ct-btn--light')}
-      <p class="ct-pg-close__ask">יש לך שאלה נוספת? <a href="${askUrl}" target="_blank" rel="noopener">אנחנו כאן</a> · <a href="index.html">חיה טאלר — המשרד</a></p>
+      <p class="ct-pg-close__ask">יש לך שאלה נוספת? <a href="${askUrl}" target="_blank" rel="noopener">אנחנו כאן</a> · <a href="index.html">חיה טאלר - המשרד</a></p>
     </div>
   </section>
 
-  <footer class="ct-pg-foot"><p>© ${new Date().getFullYear()} חיה טאלר — אדריכלות ועיצוב פנים</p><p><a href="tel:${S.phoneIntl}">${S.phone}</a> · <a href="mailto:${S.email}">${S.email}</a></p></footer>
+  <footer class="ct-pg-foot"><p>© ${new Date().getFullYear()} חיה טאלר - אדריכלות ועיצוב פנים</p><p><a href="tel:${S.phoneIntl}">${S.phone}</a> · <a href="mailto:${S.email}">${S.email}</a></p></footer>
 
   <!-- פס רכישה צמוד בנייד -->
   <div class="ct-pg-bar"><span>${P.name} · <strong>${P.price} ₪</strong></span><a href="${payUrl}"${payAttrs}>לרכישה</a></div>

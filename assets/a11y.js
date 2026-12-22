@@ -1,4 +1,4 @@
-/* תפריט נגישות — כפתור צף, הגדרות שנשמרות בדפדפן. העיצוב ב-assets/a11y.css.
+/* תפריט נגישות - כפתור צף, הגדרות שנשמרות בדפדפן. העיצוב ב-assets/a11y.css.
    ההגדרות השמורות מוחלות כבר ב-<head> (סקריפט קטן ב-build/build-site.js) כדי שלא יהיה הבהוב. */
 (function(){
   var d=document, root=d.documentElement, KEY='ct-a11y';

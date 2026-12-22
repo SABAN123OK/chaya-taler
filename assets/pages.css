@@ -1,5 +1,5 @@
 /* =========================================================
-   עמודים פנימיים + כותרת עליונה — משלים את site.css
+   עמודים פנימיים + כותרת עליונה - משלים את site.css
    משתמש באותם משתנים: --green --dark --gray --text --line --gold --u
    ========================================================= */
 
@@ -41,11 +41,11 @@
   .ct-step__text{position:relative;top:auto;left:auto;margin-left:auto;margin-right:0;width:min(calc(700 * var(--u)), 520px);padding:calc(52 * var(--u)) 0 calc(48 * var(--u))}
 }
 /* פתיחה במחשב: תמונה אחת על כל הכרטיס, מעליה שכבת זכוכית בהירה ומטושטשת,
-   ובתוך המסגרת "חור" שבו אותה תמונה נראית חדה (השכבה החדה נחתכת בדיוק לגבולות המסגרת — clip-path ב-site.css) */
+   ובתוך המסגרת "חור" שבו אותה תמונה נראית חדה (השכבה החדה נחתכת בדיוק לגבולות המסגרת - clip-path ב-site.css) */
 /* הרקע שמתחת לזכוכית: רוויה מופחתת ב-50%. החלק החד (בחור / במסגרת בנייד) נשאר ברוויה רגילה */
 html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
-/* פתיחה במחשב — כמו בפיגמה: תמונה אחת חדה על כל הכרטיס, ומעליה שכבת זכוכית אחת שמטשטשת ומפחיתה רוויה
-   של מה שמתחתיה, עם "חור" חתוך במקום המסגרת. דרך החור רואים את אותה תמונה — חדה וברוויה רגילה. */
+/* פתיחה במחשב - כמו בפיגמה: תמונה אחת חדה על כל הכרטיס, ומעליה שכבת זכוכית אחת שמטשטשת ומפחיתה רוויה
+   של מה שמתחתיה, עם "חור" חתוך במקום המסגרת. דרך החור רואים את אותה תמונה - חדה וברוויה רגילה. */
 @media (min-width:1100px){
   html body .ct-page .ct-hero .ct-slides--blur{display:none}
   html body .ct-page .ct-hero .ct-slides--sharp{display:block;clip-path:none;z-index:0}
@@ -150,7 +150,7 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 .ct-proj__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .ct-proj:hover .ct-proj__img img{transform:scale(1.04)}
 .ct-pgrid .ct-media__inner{position:absolute;inset:0;top:0;height:100%;transform:none}
-/* תוויות קטנות באנגלית (LET'S TALK, THE TALER STANDARD, STEP...) — 22px */
+/* תוויות קטנות באנגלית (LET'S TALK, THE TALER STANDARD, STEP...) - 22px */
 .ct-page .ct-cta__eyebrow,.ct-page .ct-cta2__eyebrow,.ct-page .ct-man__eyebrow,.ct-page .ct-aside__h,
 .ct-page .ct-step__label,.ct-page .ct-proj__go,.ct-page .ct-xp__label,.ct-page .ct-welcome,.ct-page .ct-credit{
   font-size:22px;letter-spacing:.25em;
@@ -158,7 +158,7 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 .ct-page .ct-proj__go svg{width:28px}
 /* הכיתוב בתחתית המסגרת בפתיחה: ממורכז ויורד שורה במקום להיחתך */
 .ct-page .ct-hero .ct-credit{left:0;right:0;padding:0 16px;text-align:center;white-space:normal;letter-spacing:.12em;line-height:1.25}
-/* מחשב — בדיוק לפי הפיגמה (מיקום יחסית לחור, צבע, ריווח אותיות) */
+/* מחשב - בדיוק לפי הפיגמה (מיקום יחסית לחור, צבע, ריווח אותיות) */
 @media (min-width:1100px){
   html body .ct-page .ct-hero .ct-welcome{left:auto;right:calc(44 * var(--u));top:calc(31.5 * var(--u));width:auto;
     color:#232323;letter-spacing:calc(10 * var(--u));text-shadow:0 1px 14px rgba(0,0,0,.28)}
@@ -191,7 +191,7 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 .ct-page .ct-foot__giant{text-align:left;margin-left:-.031em} /* מבטל את הרווח המובנה של האות C */
 .ct-page .ct-foot__giant{background:none;-webkit-text-fill-color:currentColor;color:#e3e9e6;opacity:1;animation:none;transition:none;margin-bottom:-.121em}
 .ct-page .ct-foot__giant:hover{opacity:1;animation:none}
-/* השורה התחתונה: זכויות, קישורים וקרדיט — 18px */
+/* השורה התחתונה: זכויות, קישורים וקרדיט - 18px */
 .ct-page .ct-foot__bar{font-size:18px;flex-wrap:wrap;gap:12px 32px;border-top:.5px solid rgba(181,189,183,.55)} /* קו תחתון דק ועדין */
 .ct-page .ct-foot__bar p{line-height:1.3}
 .ct-page .ct-foot__links{gap:24px}
@@ -208,7 +208,7 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 .ct-page .ct-quote-box__text{line-height:1.3}
 @media (max-width:1099.98px){.ct-page .ct-quote-box__text,.ct-page .ct-quote-box--long .ct-quote-box__text{font-size:22px}}
 
-/* פרטי הפוסט בבלוג (קטגוריה ותאריך) — 20px ברשימות ובעמוד המאמר */
+/* פרטי הפוסט בבלוג (קטגוריה ותאריך) - 20px ברשימות ובעמוד המאמר */
 .ct-page .ct-post__cat,.ct-page .ct-post__date,.ct-page .ct-ph__meta{font-size:20px}
 
 /* כותרות גדולות (THE PERFECT BALANCE וכו'): האותיות לא קופצות ולא מזהיבות במעבר עכבר */
@@ -218,13 +218,13 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 .ct-page .ct-stat:hover .ct-stat__val{color:inherit}
 .ct-page .ct-stat:hover .ct-stat__sep{transform:none}
 
-/* סמן העכבר: בלי היפוך צבעים (תשליל) — נקודה וטבעת ירוקות רגילות, הטבעת לא מתמלאת */
+/* סמן העכבר: בלי היפוך צבעים (תשליל) - נקודה וטבעת ירוקות רגילות, הטבעת לא מתמלאת */
 .ct-motion .ct-cursor,.ct-motion .ct-cursor-ring{mix-blend-mode:normal}
 .ct-page .ct-cursor{background:var(--green)}
 .ct-page .ct-cursor-ring{border-color:rgba(121,147,141,.75)}
 .ct-page .ct-cursor-ring.is-hover{background:transparent;border-color:var(--green)}
 
-/* כפתורים: במעבר עכבר רק מילוי צבע — בלי תזוזה של הכפתור או החץ, ובלי הקו הדק בתחתית */
+/* כפתורים: במעבר עכבר רק מילוי צבע - בלי תזוזה של הכפתור או החץ, ובלי הקו הדק בתחתית */
 .ct-page .ct-btn::after{display:none}
 .ct-page .ct-btn:hover .ct-btn__arrow,.ct-page .ct-btn:focus-visible .ct-btn__arrow{transform:none}
 .ct-page .ct-btn,.ct-page .ct-btn:active{transform:none}
@@ -316,7 +316,7 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
   .ct-aside{position:static;padding-top:24px}
 }
 
-/* ---------- רשימת מאמרים — תמונה לכל שורה ---------- */
+/* ---------- רשימת מאמרים - תמונה לכל שורה ---------- */
 .ct-blog__list .ct-post__thumbwrap{overflow:hidden}
 .ct-blog__list .ct-post__thumb{width:100%;height:100%;object-fit:cover}
 .ct-post__date{display:block;color:var(--gray);font-size:max(13px,calc(15 * var(--u)));margin-top:6px}
@@ -405,8 +405,8 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 .ct-home-link{color:var(--green)}
 
 /* =========================================================
-   סולם גדלי הפונט של האתר — המקור היחיד לגדלים
-   6 דרגות + דרגה 7 לספרות 01–05 ב"איך זה עובד" (נשארו כמו שהיו)
+   סולם גדלי הפונט של האתר - המקור היחיד לגדלים
+   6 דרגות + דרגה 7 לספרות 01-05 ב"איך זה עובד" (נשארו כמו שהיו)
    מחשב: גדל בהדרגה עם רוחב המסך (מכויל ל-1440 / 1920). נייד: ערך קבוע.
    ========================================================= */
 :root{
@@ -427,7 +427,7 @@ html body .ct-page .ct-big,html body .ct-page .ct-tm__big,html body .ct-page .ct
 html body .ct-page .ct-xp__big,html body .ct-page .ct-ph__big,html body .ct-page .ct-stat__num,
 html body .ct-page .ct-tm-card__mark,html body .ct-page .ct-quote-box .ct-tm-card__mark,html body .ct-page .ct-wall__item .ct-tm-card__mark,
 html body .ct-page .ct-ph__he{font-size:var(--fs-1)}
-/* כותרות העמודים הפנימיים (שם פרויקט / מאמר) בדרגה 1 — שורות צפופות */
+/* כותרות העמודים הפנימיים (שם פרויקט / מאמר) בדרגה 1 - שורות צפופות */
 html body .ct-page .ct-ph__he{line-height:.95;max-width:none}
 
 /* ---- 2 · כותרת אזור ---- */
@@ -488,9 +488,9 @@ html body .ct-page .ct-hero .ct-title{font-family:"Axioma","Plinko FS",sans-seri
 }
 /* תפריט נייד נפתח: נשאר גדול לנוחות האצבע (כותרת משנה) */
 @media (max-width:1099.98px){html body .ct-head .ct-head__nav a{font-size:var(--fs-3)}}
-/* 7 · הספרות 01–05 ב"איך זה עובד" — ללא שינוי (מוגדרות ב-site.css) */
+/* 7 · הספרות 01-05 ב"איך זה עובד" - ללא שינוי (מוגדרות ב-site.css) */
 
-/* בתוך העמוד: הדרגות מחושבות ביחידת העמוד (בלי פס הגלילה) — כמו בפתיחה, כדי שהערכים יהיו זהים בדיוק */
+/* בתוך העמוד: הדרגות מחושבות ביחידת העמוד (בלי פס הגלילה) - כמו בפתיחה, כדי שהערכים יהיו זהים בדיוק */
 @media (min-width:1100px){
   .ct-page{
     --fs-1:calc(150 * var(--u));
@@ -504,7 +504,7 @@ html body .ct-page .ct-hero .ct-title{font-family:"Axioma","Plinko FS",sans-seri
 
 
 /* =========================================================
-   מסך הפתיחה כ"כרטיס": 2.5% מרוחב המסך שוליים לבנים בכל צד ולמטה (גם כשהמסך רחב מ-1920 או כשהדפדפן בזום מוקטן — הכרטיס יוצא מגבול רוחב העמוד), ההדר על רקע לבן מעליו
+   מסך הפתיחה כ"כרטיס": 2.5% מרוחב המסך שוליים לבנים בכל צד ולמטה (גם כשהמסך רחב מ-1920 או כשהדפדפן בזום מוקטן - הכרטיס יוצא מגבול רוחב העמוד), ההדר על רקע לבן מעליו
    ========================================================= */
 :root{--head-h:92px}
 @media (max-width:1099.98px){:root{--head-h:70px}}
@@ -521,10 +521,10 @@ html body .ct-page .ct-hero{margin:var(--head-h) calc(50% - (100vw - var(--sbw, 
   html body .ct-page .ct-hero{height:auto;min-height:calc(100svh - var(--head-h) - 2.5vw);padding-top:clamp(28px,6vh,56px)}
 }
 
-/* ---- הדר: גובה max(48px, 3vw) + 10px ריפוד — כך הלוגו בגודל המקורי ---- */
+/* ---- הדר: גובה max(48px, 3vw) + 10px ריפוד - כך הלוגו בגודל המקורי ---- */
 /* + 5px ריפוד למעלה ולמטה (בקשת הלקוחה); הלוגו נשאר באותו גודל */
 :root{--head-h:calc(max(48px, 3vw) + 10px)}
-/* גובה ההדר מעוגל לפיקסל זוגי — כך קווי ההמבורגר יושבים על פיקסלים שלמים ונראים בעובי אחיד */
+/* גובה ההדר מעוגל לפיקסל זוגי - כך קווי ההמבורגר יושבים על פיקסלים שלמים ונראים בעובי אחיד */
 @supports (height:round(1.5px, 2px)){:root{--head-h:round(calc(max(48px, 3vw) + 10px), 2px)}}
 @media (max-width:1099.98px){:root{--head-h:66px}}
 html body .ct-head,html body .ct-head.is-solid,html body .ct-head--solid{height:var(--head-h);padding-top:5px;padding-bottom:5px;box-sizing:border-box}
@@ -602,7 +602,7 @@ html body .ct-page .ct-btn--solid .ct-btn__arrow{color:#fff}
 /* "בבית עוצר נשימה" בנייד: מעט רווח בין השורות */
 @media (max-width:1099.98px){html body .ct-page .ct-hero .ct-title--2,html body .ct-page .ct-hero .ct-title--3{margin-top:.1em}}
 
-/* ===== הדר — גרסה 2: תפריט מימין, לוגו משמאל, בלי "לתיאום פגישה".
+/* ===== הדר - גרסה 2: תפריט מימין, לוגו משמאל, בלי "לתיאום פגישה".
    בראש העמוד התפריט פתוח; כשמתחילים לגלול הוא נעלם ובמקומו מופיע כפתור המבורגר (במחשב). ===== */
 html body .ct-head{gap:24px}
 html body .ct-head .ct-head__toggle{order:0;margin:0;border:0;background:none;padding:0}
@@ -624,11 +624,11 @@ html body .ct-head.is-open .ct-head__toggle span:nth-child(3){transform:translat
   html body .ct-head.is-compact .ct-head__nav{opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none}
   html body .ct-head.is-compact .ct-head__toggle{display:block;animation:ct-fade-in .4s ease both}
 }
-/* ההדר לבן מלא — בלי backdrop-filter, שאחרת "כולא" את תפריט הנייד הפתוח בגובה ההדר */
+/* ההדר לבן מלא - בלי backdrop-filter, שאחרת "כולא" את תפריט הנייד הפתוח בגובה ההדר */
 html body .ct-head,html body .ct-head.is-solid,html body .ct-head--solid{-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ===== תפריט צדדי: לחיצה על ההמבורגר פותחת חלונית ירוקה-בהירה מימין לכל גובה המסך, עם קישורים גדולים וממוספרים.
-   במחשב — אחרי שמתחילים לגלול (בראש העמוד התפריט בשורה); בנייד — תמיד. ===== */
+   במחשב - אחרי שמתחילים לגלול (בראש העמוד התפריט בשורה); בנייד - תמיד. ===== */
 :root{--drawer-bg:rgba(246,248,247,.38);--drawer-w:min(640px, 92vw)}
 /* זכוכית עמומה: טשטוש חזק של מה שמאחורי החלונית + גוון לבן שקוף וקו אור דק בקצה */
 @media (min-width:1100px){html body .ct-head.is-compact .ct-head__nav{-webkit-backdrop-filter:blur(26px) saturate(.85);backdrop-filter:blur(26px) saturate(.85);border-left:1px solid rgba(255,255,255,.55)}}
@@ -689,7 +689,7 @@ html body .ct-page .ct-stat__val{letter-spacing:-.05em;font-variant-numeric:prop
 /* לוגו מעט גדול יותר בתוך אותו גובה הדר (בלי לשנות ריפוד או שוליים) */
 html body .ct-head .ct-head__logo img,html body .ct-head.is-solid .ct-head__logo img,html body .ct-head--solid .ct-head__logo img{height:calc(var(--head-h) - 12px)}
 
-/* החור בזכוכית: בלי קו לבן ובלי צל פנימי (בקשת הלקוחה) — בכל המסכים */
+/* החור בזכוכית: בלי קו לבן ובלי צל פנימי (בקשת הלקוחה) - בכל המסכים */
 html body .ct-page .ct-hero .ct-hero__frame > .ct-frame-line{display:none}
 html body .ct-page .ct-hero .ct-hero__frame{box-shadow:none}
 
@@ -717,7 +717,7 @@ html body .ct-page .ct-cta2__title,html body .ct-page .ct-cta2__title *{font-fam
 /* קישורי החלונית הצדדית: פונט אקסיומה, בגודל שמות הפרויקטים (דרגה 3), כל קישור בשורה אחת */
 @media (min-width:1100px){html body .ct-head.is-compact .ct-head__nav a{font-family:"Axioma","Plinko FS",sans-serif;font-synthesis:none;font-size:var(--fs-3);white-space:nowrap}}
 @media (max-width:1099.98px){html body .ct-head .ct-head__nav a{font-family:"Axioma","Plinko FS",sans-serif;font-synthesis:none;font-size:var(--fs-3);white-space:nowrap}}
-/* תפריט צדדי: רווח גדול יותר בין הקישורים, ואפקט במעבר עכבר — הצבע הירוק "נשטף" על המילה מימין לשמאל, הקישור זז מעט שמאלה, המספר נצבע ירוק, ושאר הקישורים מתעמעמים */
+/* תפריט צדדי: רווח גדול יותר בין הקישורים, ואפקט במעבר עכבר - הצבע הירוק "נשטף" על המילה מימין לשמאל, הקישור זז מעט שמאלה, המספר נצבע ירוק, ושאר הקישורים מתעמעמים */
 @media (min-width:1100px){
   html body .ct-head.is-compact .ct-head__nav{gap:clamp(14px,2.8vh,32px)}
   html body .ct-head.is-compact .ct-head__nav a{background:linear-gradient(to left,#4f6a64 0 50%,#2f3a37 50% 100%);background-size:200% 100%;background-position:0 0;
@@ -804,8 +804,8 @@ html body .ct-page .ct-cta--cta .ct-cta__btn:hover .ct-btn__arrow,html body .ct-
 /* רווח בין שתי השורות של "הבית שלכם ראוי" (באקסיומה) */
 html body .ct-page .ct-cta2__title{line-height:.95}
 
-/* רווח אחיד בין כל אזורי דף הבית — כמו אחרי שורת המיצוב (THE TALER STANDARD): 250u + 100px במחשב (≈286 ב-1440), clamp(70px,12vw,120px) + 140px בנייד (≈210 ב-390).
-   חלק מהאזורים מקבלים תיקון קטן כי התוכן שלהם לא צמוד לקצה (ההמלצות, המספרים). אחרי הבלוג הרווח קטן יותר בכוונה: 160u במחשב, 80–120px בנייד */
+/* רווח אחיד בין כל אזורי דף הבית - כמו אחרי שורת המיצוב (THE TALER STANDARD): 250u + 100px במחשב (≈286 ב-1440), clamp(70px,12vw,120px) + 140px בנייד (≈210 ב-390).
+   חלק מהאזורים מקבלים תיקון קטן כי התוכן שלהם לא צמוד לקצה (ההמלצות, המספרים). אחרי הבלוג הרווח קטן יותר בכוונה: 160u במחשב, 80-120px בנייד */
 @media (min-width:1100px){
   html body .ct-page .ct-bottom,html body .ct-page .ct-projs,html body .ct-page .ct-cta,html body .ct-page .ct-steps,html body .ct-page .ct-xp{padding-bottom:calc(250 * var(--u) + 100px)}
   html body .ct-page .ct-tm{padding-bottom:calc(181 * var(--u) + 100px)}
@@ -823,7 +823,7 @@ html body .ct-page .ct-cta2__title{line-height:.95}
 html body .ct-page .ct-big,html body .ct-page .ct-tm__big,html body .ct-page .ct-steps__big,html body .ct-page .ct-nums__big,html body .ct-page .ct-xp__big,html body .ct-page .ct-ph__big,html body .ct-page .ct-big *,html body .ct-page .ct-tm__big *,html body .ct-page .ct-steps__big *,html body .ct-page .ct-nums__big *,html body .ct-page .ct-xp__big *,html body .ct-page .ct-ph__big *{font-family:"Kanit","Plinko FS",sans-serif;font-weight:400}
 html body .ct-page .ct-big,html body .ct-page .ct-tm__big,html body .ct-page .ct-steps__big,html body .ct-page .ct-nums__big,html body .ct-page .ct-xp__big,html body .ct-page .ct-ph__big,html body .ct-page .ct-ab .ct-ph__big{line-height:.78;font-size:calc(var(--fs-1) * .82);letter-spacing:-.02em}
 
-/* TALER IN NUMBERS: בלי קווים בין המספרים — נשאר רק הקו העליון */
+/* TALER IN NUMBERS: בלי קווים בין המספרים - נשאר רק הקו העליון */
 html body .ct-page .ct-stat__line{display:none}
 /* TALER IN NUMBERS: בלי הקו העליון; המספרים באקסיומה בדרגה 2 (קטנים יותר); ארבע עמודות שוות */
 html body .ct-page .ct-nums__grid{border-top:0}
@@ -833,7 +833,7 @@ html body .ct-page .ct-stat__val{letter-spacing:0}
   html body .ct-page .ct-nums__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   html body .ct-page .ct-stat,html body .ct-page .ct-stat:first-child{padding:calc(40 * var(--u)) calc(40 * var(--u)) calc(10 * var(--u))}
 }
-/* TALER IN NUMBERS: המספרים והכיתובים מיושרים לקצוות הגריד — הראשון צמוד לקצה הימני, האחרון לקצה השמאלי, ורווחים שווים ביניהם */
+/* TALER IN NUMBERS: המספרים והכיתובים מיושרים לקצוות הגריד - הראשון צמוד לקצה הימני, האחרון לקצה השמאלי, ורווחים שווים ביניהם */
 @media (min-width:1100px){
   html body .ct-page .ct-nums__grid{display:flex;justify-content:space-between;align-items:flex-start;gap:calc(40 * var(--u))}
   html body .ct-page .ct-stat,html body .ct-page .ct-stat:first-child{flex:0 1 auto;padding:calc(40 * var(--u)) 0 calc(10 * var(--u))}
@@ -842,7 +842,7 @@ html body .ct-page .ct-stat__val{letter-spacing:0}
   html body .ct-page .ct-stat,html body .ct-page .ct-stat:nth-child(odd){padding-right:0;padding-left:0}
   html body .ct-page .ct-stat:nth-child(even){justify-self:end}
 }
-/* כל כיתוב בשתי שורות קבועות (שבירה ידנית ב-HTML) ובלי גלישה נוספת — הרוחב שווה לטקסט, ולכן הרווחים בין הפריטים שווים בדיוק */
+/* כל כיתוב בשתי שורות קבועות (שבירה ידנית ב-HTML) ובלי גלישה נוספת - הרוחב שווה לטקסט, ולכן הרווחים בין הפריטים שווים בדיוק */
 @media (min-width:1100px){html body .ct-page .ct-stat__label{white-space:nowrap;max-width:none}}
 
 /* ---------- מסך טעינה: הלוגו של טאלר מונפש (הלוגו נשאר שלם) ----------
@@ -913,7 +913,7 @@ html body .ct-page .ct-q__label{display:block;float:none;width:100%;padding:0;fo
 .ct-q__opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
 .ct-q__othertext{flex:1;min-width:140px;border:0;border-bottom:1px solid var(--line);background:transparent;font:inherit;font-size:var(--fs-4);padding:2px 0;outline:none}
 .ct-q__othertext:focus{border-bottom-color:var(--green)}
-/* סולם 1–5 */
+/* סולם 1-5 */
 .ct-q__scale{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .ct-q__scale-end{font-size:var(--fs-5);color:var(--gray)}
 .ct-q__dots{display:flex;gap:10px;direction:ltr}
@@ -975,7 +975,7 @@ html body .ct-page .ct-crumbs nav a:hover{color:var(--green)}
 html body .ct-page .ct-crumbs [aria-current="page"]{color:var(--green)}
 html body .ct-page .ct-crumbs__sep{color:var(--line)}
 
-/* ===== עמוד פרויקט — גלריה מסודרת: כל תמונה מוצגת מלאה (בלי חיתוך) ולא גבוהה מהמסך,
+/* ===== עמוד פרויקט - גלריה מסודרת: כל תמונה מוצגת מלאה (בלי חיתוך) ולא גבוהה מהמסך,
    והכיתוב צמוד אליה מהצד, מיושר לתחתית התמונה, עם מספר סידורי. הצדדים מתחלפים. ===== */
 html body .ct-page .ct-story{gap:calc(150 * var(--u));margin-top:calc(150 * var(--u));counter-reset:plate}
 html body .ct-page .ct-row,html body .ct-page .ct-row:nth-child(even){display:flex;align-items:flex-end;justify-content:center;gap:calc(64 * var(--u));direction:rtl;grid-template-columns:none}
@@ -991,7 +991,7 @@ html body .ct-page .ct-row__text p:last-child{margin-bottom:0}
 html body .ct-page .ct-row--text{max-width:calc(820 * var(--u));margin:0 auto;justify-content:flex-start}
 html body .ct-page .ct-row--text .ct-row__text{flex:1 1 auto}
 html body .ct-page .ct-row--text .ct-row__text::before{display:none}
-/* תמונת הפתיחה של הפרויקט — גם היא מלאה ולא גבוהה מהמסך */
+/* תמונת הפתיחה של הפרויקט - גם היא מלאה ולא גבוהה מהמסך */
 html body .ct-page .ct-sum{align-items:end}
 html body .ct-page .ct-sum__cover{aspect-ratio:auto;overflow:visible;display:flex;justify-content:flex-end}
 html body .ct-page .ct-sum__cover img{width:auto;height:auto;max-width:100%;max-height:min(82svh, calc(1000 * var(--u)));object-fit:contain}
@@ -1026,7 +1026,7 @@ html body .ct-page .ct-qhero + .ct-q{padding-top:calc(30 * var(--u))}
 }
 html body .ct-page .ct-qhero + .ct-q .ct-q__part:first-child{border-top:0;margin-top:calc(70 * var(--u));padding-top:0}
 @media (max-width:1099.98px){html body .ct-page .ct-qhero + .ct-q .ct-q__part:first-child{margin-top:40px}}
-/* שאלון: שם משפחה, טלפון ואימייל בשורה אחת — שליש לכל שדה (במחשב) */
+/* שאלון: שם משפחה, טלפון ואימייל בשורה אחת - שליש לכל שדה (במחשב) */
 @media (min-width:1100px){
   html body .ct-page .ct-q__part:has([data-q="family"]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(40 * var(--u));align-items:end}
   html body .ct-page .ct-q__part:has([data-q="family"]) > .ct-q__part-head{grid-column:1 / -1}
@@ -1060,7 +1060,7 @@ html body .ct-page .ct-q__form.is-stepped .ct-q__submit{margin-top:calc(40 * var
   html body .ct-page .ct-q__nav .ct-btn{padding:13px 28px;gap:16px}
 }
 
-/* עמוד פרויקט: שתי תמונות צרות ברצף — זו ליד זו (במחשב בלבד), כל כיתוב מתחת לתמונה שלו וברוחבה */
+/* עמוד פרויקט: שתי תמונות צרות ברצף - זו ליד זו (במחשב בלבד), כל כיתוב מתחת לתמונה שלו וברוחבה */
 @media (min-width:1100px){
   html body .ct-page .ct-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(64 * var(--u));align-items:start}
   html body .ct-page .ct-pair > .ct-row,html body .ct-page .ct-pair > .ct-row:nth-child(even){flex-direction:column;align-items:stretch;justify-self:center;width:fit-content;max-width:100%;gap:22px}
@@ -1074,7 +1074,7 @@ html body .ct-page .ct-q__form.is-stepped .ct-q__submit{margin-top:calc(40 * var
 html body .ct-page .ct-q__stepper{position:sticky;top:calc(var(--head-h) + 2px);z-index:30;background:#fff;
   margin-inline:calc(-40 * var(--u));padding:calc(18 * var(--u)) calc(40 * var(--u)) calc(16 * var(--u));box-shadow:0 1px 0 rgba(181,189,183,.6)}
 @media (max-width:1099.98px){html body .ct-page .ct-q__stepper{margin-inline:-20px;padding:12px 20px 10px}}
-/* בעמוד השאלון: overflow:hidden על העמוד מבטל את ה-sticky — clip חוסם גלילה לצדדים בלי לשבור אותו */
+/* בעמוד השאלון: overflow:hidden על העמוד מבטל את ה-sticky - clip חוסם גלילה לצדדים בלי לשבור אותו */
 html body .ct-page:has(.ct-q__form){overflow:visible;overflow-x:clip}
 /* עמוד פרויקט: עמודת הכיתוב מעט רחבה יותר (הטקסט רציף) */
 @media (min-width:1100px){
@@ -1082,11 +1082,11 @@ html body .ct-page:has(.ct-q__form){overflow:visible;overflow-x:clip}
   html body .ct-page .ct-row__img{max-width:calc(100% - 64 * var(--u) - 460 * var(--u))}
   html body .ct-page .ct-row--solo .ct-row__img,html body .ct-page .ct-pair .ct-row__img{max-width:100%}
 }
-/* טקסט שעומד לבדו (בלי תמונה) — צמוד לימין הגריד */
+/* טקסט שעומד לבדו (בלי תמונה) - צמוד לימין הגריד */
 html body .ct-page .ct-row--text{margin:0 0 0 auto;align-self:flex-start;max-width:calc(820 * var(--u))}
 @media (max-width:1099.98px){html body .ct-page .ct-row--text{max-width:none}}
 
-/* עמוד פרויקט: קרדיטים כשורת סעיפים לרוחב, מעל ההמלצה — תפקיד קטן באפור, ומתחתיו השם */
+/* עמוד פרויקט: קרדיטים כשורת סעיפים לרוחב, מעל ההמלצה - תפקיד קטן באפור, ומתחתיו השם */
 html body .ct-page .ct-credits{margin-top:calc(150 * var(--u));padding-top:calc(40 * var(--u));border-top:1px solid var(--line)}
 html body .ct-page .ct-credits__t{font-size:var(--fs-5);font-weight:700;letter-spacing:.08em;color:var(--gold);margin:0 0 calc(32 * var(--u))}
 html body .ct-page .ct-credits__list{display:flex;flex-wrap:wrap;gap:calc(28 * var(--u)) calc(64 * var(--u));margin:0}
@@ -1144,7 +1144,7 @@ html body .ct-page .ct-tcard__more{background:none;border:0;padding:0;margin-top
   html body .ct-page .ct-tcard__more{margin-top:16px}
 }
 
-/* ===== מאמר בבלוג — שער: תמונת השער על כל הכרטיס (באותם שוליים כמו מסך הפתיחה), גוון כהה שקוף,
+/* ===== מאמר בבלוג - שער: תמונת השער על כל הכרטיס (באותם שוליים כמו מסך הפתיחה), גוון כהה שקוף,
    והכותרת בלבן באקסיומה בגודל "בבית עוצר נשימה", עם פירורי לחם, תאריך וזמן קריאה ===== */
 html body .ct-page .ct-post-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;
   margin:var(--head-h) calc(50% - (100vw - var(--sbw, 0px)) / 2 + 2.5vw) 0;height:min(78svh, calc(100svh - var(--head-h) - 2.5vw));min-height:480px;background:#3a3a3a;color:#fff}
@@ -1165,7 +1165,7 @@ html body .ct-page .ct-post-body{padding-top:calc(120 * var(--u))}
   html body .ct-page .ct-post-hero__crumbs{margin-bottom:14px}
   html body .ct-page .ct-post-hero__t{font-size:calc(var(--fs-1) * .8)}
   html body .ct-page .ct-post-hero__meta{margin-top:16px}
-  /* בנייד השורה נשברת — הנקודה המפרידה עוברת לסוף הפריט במקום לתחילת השורה החדשה */
+  /* בנייד השורה נשברת - הנקודה המפרידה עוברת לסוף הפריט במקום לתחילת השורה החדשה */
   html body .ct-page .ct-post-hero__meta{column-gap:0}
   html body .ct-page .ct-post-hero__meta span + span::before{content:none}
   html body .ct-page .ct-post-hero__meta span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:0 .7em;vertical-align:middle}
@@ -1174,10 +1174,10 @@ html body .ct-page .ct-post-body{padding-top:calc(120 * var(--u))}
 /* מאמר: רווחים קטנים יותר בין הפסקאות */
 html body .ct-page .ct-article p,html body .ct-page .ct-article li{margin-bottom:.45em}
 /* הקופסה "רוצים בית שתוכנן נכון..." נדבקת בגלילה בתוך העמודה שלה.
-   overflow:hidden על העמוד ביטל את ה-sticky — clip חותך באותה צורה בלי לבטל אותו */
+   overflow:hidden על העמוד ביטל את ה-sticky - clip חותך באותה צורה בלי לבטל אותו */
 html body .ct-page{overflow:clip}
 @media (min-width:1100px){html body .ct-page .ct-aside{position:sticky;top:calc(var(--head-h) + 32px);align-self:start}}
-/* מאמר: רווח בין סוף המאמר ל-MORE READING — כמו הרווח האחיד בין אזורי האתר */
+/* מאמר: רווח בין סוף המאמר ל-MORE READING - כמו הרווח האחיד בין אזורי האתר */
 @media (min-width:1100px){html body .ct-page .ct-post-body{padding-bottom:calc(240 * var(--u) + 100px)}}
 @media (max-width:1099.98px){html body .ct-page .ct-post-body{padding-bottom:calc(clamp(70px,12vw,120px) + 110px)}}
 /* שאלון: הודעה כשממשיכים מתשובות שנשמרו */
@@ -1232,7 +1232,7 @@ html body .ct-page .ct-cform .ct-field textarea{min-height:0;height:calc(2 * 1.3
 
 /* =========================================================
    דף הבית, אודות ובלוג: בדיוק 6 גדלים (main.ct-six)
-   ספרות 01–05 · ענק (--fs-big: "בבית עוצר נשימה", הכותרות באנגלית, המירכאות) · דרגה 2 · דרגה 3 · 20 · 18
+   ספרות 01-05 · ענק (--fs-big: "בבית עוצר נשימה", הכותרות באנגלית, המירכאות) · דרגה 2 · דרגה 3 · 20 · 18
    ========================================================= */
 html body .ct-page.ct-six{--fs-big:calc(var(--fs-1) * 1.02)}
 @media (min-width:1100px){

@@ -1,4 +1,4 @@
-/* ===================== דף הפרוגרמה (program.html) — דף נחיתה למעצבות =====================
+/* ===================== דף הפרוגרמה (program.html) - דף נחיתה למעצבות =====================
    פריסה של מגזין עיצוב: תמונה גדולה ומילה ענקית בפתיחה, הרבה אוויר, תמונות בגדלים שונים
    ומשפטי אנגלית ענקיים ושקופים. שפת האתר: אקסיומה לכותרות, פלינקו לטקסט, Kanit לאנגלית ולמספרים,
    ירוק / זהב / כהה, והגריד של האתר (1630 יחידות). נטען רק בדף הזה. */
@@ -9,14 +9,14 @@
    מחושב לפי רוחב החלון ולא ביחידת המכל, כדי שאותה דרגה תהיה זהה גם בתוך הפתיחה, הכרטיסים והטאבלט. */
 html body .ct-page.ct-pg{--w:calc(100vw - var(--sbw,0px));--fs-1:calc(var(--w) * 150 / 1920);--fs-2:max(36px,calc(var(--w) * 64.7 / 1920));--fs-3:max(26px,calc(var(--w) * 40.4 / 1920));--fs-7:calc(var(--w) * 340 / 1920)}
 @media (max-width:1099.98px){html body .ct-page.ct-pg{--fs-1:clamp(48px,15vw,110px);--fs-2:32px;--fs-3:24px;--fs-7:23.6vw}}
-/* overflow:hidden הכללי של העמוד מבטל sticky — clip חוסם גלילה לצדדים בלי לשבור אותו */
+/* overflow:hidden הכללי של העמוד מבטל sticky - clip חוסם גלילה לצדדים בלי לשבור אותו */
 html body .ct-page.ct-pg{overflow:visible;overflow-x:clip}
 .ct-pg .ct-pg-sec{position:relative;width:calc(1630 * var(--u));margin:0 auto;padding:var(--sec) 0 0}
 html body .ct-page .ct-pg__h2{font-family:var(--ax);font-synthesis:none;font-weight:400;font-size:var(--fs-2);line-height:1.15;color:var(--dark);margin:0;text-wrap:balance}
 html body .ct-page.ct-pg h3{font-family:var(--ax);font-synthesis:none;font-weight:400;font-size:var(--fs-3);line-height:1.2;color:var(--dark);margin:0}
 html body .ct-page.ct-pg .ct-body{margin:0;color:var(--gray)}
 html body .ct-page.ct-pg .ct-body p{margin:0 0 .6em;color:inherit}
-/* משפט גדול — כמו פסקת הפתיחה במגזין */
+/* משפט גדול - כמו פסקת הפתיחה במגזין */
 .ct-page .ct-pg-state{font-family:var(--ax);font-synthesis:none;font-size:var(--fs-2);line-height:1.16;color:var(--dark);margin:0;max-width:17.5em;text-wrap:pretty}
 .ct-pg__no{display:block;direction:ltr;text-align:right;font-family:var(--kn);font-size:var(--fs-5);letter-spacing:.08em;color:var(--gold)}
 .ct-pg__textlink{color:var(--green);font-size:var(--fs-4);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
@@ -324,7 +324,7 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
 .ct-pg-tab .pd-next:hover{background:var(--dark2)}
 .ct-pg-tab .pd-back{font-size:var(--fs-5);color:#5b5b5b;text-decoration:underline;text-underline-offset:.25em;padding:6px 0}
 /* מיקומים */
-/* אייפד הפתיחה: צילום אמיתי, ועליו המסך החי (480x360) בזווית — ראו program-demo.js */
+/* אייפד הפתיחה: צילום אמיתי, ועליו המסך החי (480x360) בזווית - ראו program-demo.js */
 .ct-pg-ipad{position:absolute;z-index:3;left:4cqw;bottom:10.4cqw;width:min(43cqw,calc((100svh - var(--head-h) - 15cqw) * 1.36))}
 .ct-pg-ipad > img{display:block;width:100%;height:auto}
 .ct-pg-tab--hero{position:absolute;left:0;top:0;width:480px;height:360px;aspect-ratio:auto;background:none;box-shadow:none;border:0;border-radius:0;transform-origin:0 0;visibility:hidden}
@@ -367,7 +367,7 @@ html body .ct-page .ct-pg-close{position:relative;margin:var(--sec) calc(50% - (
   .ct-pg .ct-pg-sol{margin-top:-4vw}
   .is-deck .ct-pg-faq__card{transform:translate3d(calc(var(--p) * -5px),calc(var(--p) * -5px),0) rotate(calc(var(--p) * -1.4deg))}
   .ct-pg-peek__tab{max-width:440px}
-  /* בטלפון המסך גבוה יותר, כדי שבטקסט של 18–20px עדיין יישאר מקום לתמונות */
+  /* בטלפון המסך גבוה יותר, כדי שבטקסט של 18-20px עדיין יישאר מקום לתמונות */
   .ct-pg-tab:not(.ct-pg-tab--hero){aspect-ratio:9/16.5}
   .ct-pg-faq__nav{margin-top:20px;gap:8px}
   .ct-pg-top__list{--ch:min(500px,68svh)}

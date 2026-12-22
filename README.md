@@ -62,3 +62,19 @@
 ## תמונות
 
 כל התמונות שמוצגות באתר הן גרסאות WebP קלות שיושבות ב-`images/opt/`, בכמה רוחבים. בקוד ממשיכים לכתוב את הכתובת המקורית, והבנייה מחליפה אותה לבד. אחרי הוספת תמונה חדשה מריצים: `python build/opt-images.py && node build/build-site.js` (צריך Python עם Pillow).
+
+## עלייה לאוויר ב-Cloudflare Pages (taler-arc.com)
+
+- **הבנייה:** `node build/build-site.js --prod` בונה את גרסת ההפקה לתיקייה `dist/`.
+  - **מה נכנס:** קנוניקל ל-taler-arc.com, sitemap, robots פתוח, הפניות 301 מכתובות הוורדפרס (`_redirects`), כותרות אבטחה ומטמון (`_headers`), עמוד 404, וטפסים שנשלחים ל-`/api/form`.
+  - **מה לא נכנס:** עמוד הניהול, ניסויי `hero-*`, תיקיות `build/` ו-`design/`, וקבצים שאף עמוד לא משתמש בהם.
+- **בלי `--prod`:** נבנית התצוגה המקדימה ל-GitHub Pages, עם noindex. עמוד הניהול נשאר שם.
+- **הגדרת הפרויקט ב-Cloudflare:** Workers & Pages → Create → Pages → חיבור למאגר `chaya-taler`.
+  - Build command: `node build/build-site.js --prod`
+  - Output directory: `dist`
+- **הטפסים** נשלחים דרך `functions/api/form.js`, שמעביר כל פנייה לחיה במייל דרך Resend. נרשמות לסדרת הסרטונים נוספות גם למערכת הדיוור. משתני הסביבה מפורטים בראש הקובץ:
+  - `RESEND_API_KEY`
+  - `FORM_TO`
+  - `FORM_FROM`
+  - `MAILING_*`
+- **הדומיין:** Custom domains → `taler-arc.com` וגם `www.taler-arc.com`.

@@ -30,6 +30,32 @@ const img = (src, alt = '', extra = '') => `<img src="${esc(src)}" alt="${esc(al
 // עמוד ההדמיות מוסתר בינתיים. לשינוי ל-true הוא ייבנה ויופיע שוב בתפריט ובפוטר.
 const SHOW_VIZ = false;
 
+// ---------- הפקה (Cloudflare Pages) מול תצוגה מקדימה (GitHub Pages) ----------
+// node build/build-site.js         → תצוגה מקדימה: noindex, robots חוסם, הטפסים במצב הדגמה
+// node build/build-site.js --prod  → הפקה: נבנה גם לתיקייה dist/ (מה שעולה ל-taler-arc.com), עם sitemap, הפניות 301 וטפסים אמיתיים
+const PROD = process.argv.includes('--prod');
+const SITE_URL = 'https://taler-arc.com';
+const BRAND = 'חיה טאלר - אדריכלות ועיצוב פנים';
+const pageUrl = (f) => SITE_URL + (f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''));
+// העמוד שנבנה כרגע: כתובת, תמונת שיתוף ונתונים מובנים (נקבע ב-page() לפני הבנייה)
+let PAGE = {};
+// תיאור מטא: בלי HTML, נחתך בסוף מילה עד 155 תווים
+const metaDesc = (t) => { const s = String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); if (s.length <= 155) return s; const c = s.slice(0, 154); return c.slice(0, c.lastIndexOf(' ')).replace(/[,;:.\-]+$/, '') + '...'; };
+const ORG_ID = SITE_URL + '/#business';
+const ORG = {
+  '@type': 'ProfessionalService', '@id': ORG_ID, name: BRAND, alternateName: ['חיה טאלר', 'TALER Architecture & Design'],
+  description: 'חיה טאלר, מעצבת פנים והנדסאית אדריכלות בירושלים: תכנון דירות ובתים, עיצוב פנים, תכנון מטבחים, הדמיות וליווי שיפוץ עד הגימור.',
+  url: SITE_URL + '/', logo: SITE_URL + '/images/logo-taler.png', image: SITE_URL + '/images/og-default.jpg',
+  telephone: '', email: '', priceRange: '₪₪₪',
+  address: { '@type': 'PostalAddress', addressLocality: 'ירושלים', addressCountry: 'IL' },
+  areaServed: [{ '@type': 'City', name: 'ירושלים' }, { '@type': 'AdministrativeArea', name: 'אזור ירושלים' }],
+  knowsAbout: ['עיצוב פנים', 'אדריכלות', 'תכנון מטבחים', 'תכנון דירות', 'שיפוץ דירות', 'הדמיות אדריכליות'],
+  founder: { '@type': 'Person', name: 'חיה טאלר', jobTitle: 'מעצבת פנים והנדסאית אדריכלות' },
+};
+// שורת הפרטיות מתחת לכל טופס (לפי סעיף 11 לחוק הגנת הפרטיות)
+const FORM_NOTE = 'הפרטים משמשים רק כדי לחזור אליכם, ונשמרים אצל חיה טאלר ואצל ספקי השירות שלה (שליחת מיילים ואחסון). אפשר לבקש לעיין בהם או למחוק אותם. <a href="privacy.html">מדיניות פרטיות</a>';
+const crumbsLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, f], i) => ({ '@type': 'ListItem', position: i + 1, name, item: pageUrl(f) })) });
+
 // ---------- shared chrome ----------
 // קישורים שמופיעים רק בחלונית שנפתחת מכפתור התפריט (ובפוטר), לא בשורת התפריט הגלויה במחשב
 const DRAWER_ONLY = new Set(['program.html']);
@@ -40,16 +66,38 @@ const A11Y_EARLY = `<script>(function(d){try{var s=JSON.parse(localStorage.getIt
 const MOTION_A11Y = MOTION.replace("!matchMedia(", "!d.classList.contains('a11y-motion')&&!matchMedia(");
 if (MOTION_A11Y === MOTION) throw new Error('motion gate: pattern not found');
 
+// תמונת שיתוף (וואטסאפ, פייסבוק): גרסת ה-WebP הגדולה של התמונה, בכתובת מלאה
+const ogImage = (src) => {
+  const o = src && OPT[String(src).replace(/&amp;/g, '&')];
+  if (o) return `${SITE_URL}/images/opt/${o.id}-${o.w.find((w) => w >= 1200) || o.w[o.w.length - 1]}.webp`;
+  return SITE_URL + '/images/og-default.jpg';
+};
 function head(title, desc, current) {
+  const url = pageUrl(PAGE.file || 'index.html');
+  ORG.telephone = S.phoneIntl; ORG.email = S.email;
+  const ld = { '@context': 'https://schema.org', '@graph': [ORG, ...(PAGE.ld || [])] };
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><!-- גרסת תצוגה מקדימה: להסיר בעלייה לאוויר -->
-<title>${esc(title)}</title>
+${PROD && !PAGE.noindex ? '' : '<meta name="robots" content="noindex, nofollow">\n'}${PAGE.base ? `<base href="${PAGE.base}">\n` : ''}<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${A11Y_EARLY}
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="${PAGE.type || 'website'}">
+<meta property="og:site_name" content="${BRAND}">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="${esc(PAGE.ogTitle || title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${ogImage(PAGE.image)}">
+<meta property="og:image:alt" content="${esc(PAGE.ogTitle || title)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+${PROD ? "<script>window.CT_FORM_ENDPOINT='/api/form'</script>\n" : ''}${A11Y_EARLY}
 ${MOTION_A11Y}
 <link rel="preload" href="fonts/Plinko_Fs-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +119,7 @@ function header(current) {
   <nav class="ct-head__nav" id="ct-nav" aria-label="ניווט ראשי">
     ${NAV.map(([h, t]) => `<a href="${h}"${DRAWER_ONLY.has(h) ? ' class="ct-head__more"' : ''}${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('\n    ')}
   </nav>
-  <a class="ct-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לדף הבית"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
+  <a class="ct-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב - לדף הבית"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
 </header>`;
 }
 // cls: 'ct-six' = העמוד על 6 הגדלים האחידים (סוף assets/pages.css)
@@ -84,7 +132,7 @@ function footer() {
   return `  <footer class="ct-foot" data-reveal="fade">
     <div class="ct-foot__top">
       <div class="ct-foot__brand">
-        <a class="ct-foot__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לדף הבית"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154" loading="lazy"></a>
+        <a class="ct-foot__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב - לדף הבית"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154" loading="lazy"></a>
         <p class="ct-foot__about">תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח<br>מהסקיצה הראשונה ועד הבית המושלם.</p>
       </div>
       <nav class="ct-foot__col" aria-label="ניווט באתר">
@@ -103,8 +151,8 @@ function footer() {
       </div>
     </div>
     <div class="ct-foot__bar">
-      <p>© ${new Date().getFullYear()} חיה טאלר — אדריכלות ועיצוב פנים. כל הזכויות שמורות.</p>
-      <p class="ct-foot__links"><a href="privacy.html">הצהרת פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></p>
+      <p>© ${new Date().getFullYear()} חיה טאלר - אדריכלות ועיצוב פנים. כל הזכויות שמורות.</p>
+      <p class="ct-foot__links"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a></p>
       <p class="ct-foot__credit">Made by Studio Saban</p>
       <button class="ct-foot__up" type="button" aria-label="חזרה לראש העמוד"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 40V2M1 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
     </div>
@@ -140,7 +188,7 @@ const CONTACT = (opts = {}) => {
 const ASSET_V = require('crypto').createHash('md5').update(fs.readdirSync(path.join(ROOT, 'assets')).filter(f => /\.(css|js)$/.test(f) && !/^admin/.test(f)).sort().map(f => f + fs.readFileSync(path.join(ROOT, 'assets', f))).join('')).digest('hex').slice(0, 8);
 const ph = ({ kicker, big, he, lead, crumbs, meta }) => `  <section class="ct-ph ct-wrap" id="top">
     ${crumbs ? `<div class="ct-crumbs">${crumbs}</div>` : ''}
-    ${big ? `<div class="ct-ph__row"><h1 class="ct-ph__big ct-split" data-reveal="split">${big}</h1><p class="ct-tm__kicker" data-reveal="kicker">${kicker}</p></div>` : ''}
+    ${big ? `<div class="ct-ph__row"><p class="ct-ph__big ct-split" data-reveal="split" aria-hidden="true">${big}</p><h1 class="ct-tm__kicker" data-reveal="kicker">${kicker}</h1></div>` : ''}
     ${he ? `<h1 class="ct-ph__he" data-reveal="fade">${he}</h1>` : ''}
     ${meta ? `<p class="ct-ph__meta">${meta}</p>` : ''}
     ${lead ? `<div class="ct-ph__lead ct-body" data-reveal="fade">${lead}</div>` : ''}
@@ -180,11 +228,11 @@ const projCard = (p, i, opts = {}) => `<a class="ct-proj${opts.cls || ''}" href=
 
 // ---------- testimonials (design + existing site + project quotes) ----------
 // =========================================================
-// 1. HOME — the design with real projects, posts, links and contact details
+// 1. HOME - the design with real projects, posts, links and contact details
 // =========================================================
 function buildHome() {
   let b = body;
-  // מסך טעינה: הלוגו של טאלר נחשף בשלמותו (בלי לפרק אותיות) — "TALER" מתגלה בגל רך משמאל לימין
+  // מסך טעינה: הלוגו של טאלר נחשף בשלמותו (בלי לפרק אותיות) - "TALER" מתגלה בגל רך משמאל לימין
   // מתוך טשטוש לחדות, אחריו הכיתוב בזהב, ולבסוף ברק אור עובר על הלוגו. הלוגו: images/logo-taler.png (353x154)
   const LOGO_W = 353, LOGO_H = 154, LETTERS_H = 108;
   const pct = (n) => (n * 100).toFixed(3) + '%';
@@ -219,7 +267,7 @@ function buildHome() {
           <span class="ct-tm-card__sep" aria-hidden="true"></span>
           ${c.who ? `<figcaption class="ct-tm-card__name ct-body">${c.who}</figcaption>` : ''}
         </figure>`).join('\n        ');
-  const trackOpen = '<div class="ct-tm__track" data-lenis-prevent tabindex="0" aria-label="המלצות — אפשר לגלול לצדדים">';
+  const trackOpen = '<div class="ct-tm__track" data-lenis-prevent tabindex="0" aria-label="המלצות - אפשר לגלול לצדדים">';
   b = b.replace(between(b, trackOpen, '<div class="ct-tm__ctrl">'), `${trackOpen}\n        ${track}\n      </div>\n    </div>\n    `);
   b = b.replace('<span class="ct-tm__cur">01</span> / 04', `<span class="ct-tm__cur">01</span> / ${pad(n)}`);
   // כותרת שלב 5: ירידת שורה אחרי "ופיקוח"
@@ -237,13 +285,13 @@ function buildHome() {
   b = b.replace('מהפנט נפגשים בתכנון', 'מהפנט נפגשים<br>בתכנון');
   // hero: six photos (images/hero), no slide counter, no scroll hint
   // [file, object-position in the mobile frame, object-position of the full-size photo (desktop: blur + sharp window share it so they stay aligned)]
-  // מתחילים בתמונה רחבה — בחלון (צד ימין של התמונה) רואים את הנושא שלה. בתמונות לאורך החלון מראה רק רצועה.
+  // מתחילים בתמונה רחבה - בחלון (צד ימין של התמונה) רואים את הנושא שלה. בתמונות לאורך החלון מראה רק רצועה.
   // מתוך התיקייה "תמונות למסך הפתיחה": ספה_1 (כמו בפיגמה), קיר כוח סלון 3, 3, קליניקה סופי, כתביה, מיטה copy
   const HERO = [
     ['hero-1.webp', '72% 55%', '50% 55%'], ['hero-2.jpg', '74% 50%', '50% 50%'], ['hero-3.webp', '55% 55%', '50% 50%'],
     ['hero-5.webp', '62% 50%', '50% 50%'], ['hero-6.jpg', '55% 50%', '50% 50%'],
   ];
-  const slides = (layer) => HERO.map(([f, posFrame, posFull], i) => `<img class="ct-slide" src="images/hero/${f}" alt="${layer === 'sharp' && i === 0 ? 'עיצוב פנים של חיה טאלר' : ''}" style="object-position:${layer === 'frame' ? posFrame : posFull}"${i ? ' loading="lazy"' : ''}>`).join('\n      ');
+  const slides = (layer) => HERO.map(([f, posFrame, posFull], i) => `<img class="ct-slide" src="images/hero/${f}" alt="${layer === 'sharp' && i === 0 ? 'עיצוב פנים של חיה טאלר' : ''}" style="object-position:${layer === 'frame' ? posFrame : posFull}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('\n      ');
   for (const layer of ['blur', 'sharp', 'frame'])
     b = b.replace(new RegExp(`(<div class="ct-slides ct-slides--${layer}" aria-hidden="true">)[\\s\\S]*?(</div>)`), `$1\n      ${slides(layer)}\n    $2`);
   b = b.replace(/\s*<div class="ct-counter"[\s\S]*?<\/span><span>03<\/span><\/div>/, '');
@@ -251,7 +299,7 @@ function buildHome() {
   // the tagline flows under the lead text instead of sitting at a fixed spot (the 22px text is taller than the design's)
   b = b.replace(/(<div class="ct-hero__lead ct-body"[^>]*>[\s\S]*?)(\s*<\/div>)\s*<p class="ct-tagline ct-body"[^>]*>([^<]*)<\/p>/, '$1\n          <a class="ct-btn ct-hero__btn" href="projects.html" data-magnetic><span class="ct-btn__label">$3</span>' + ARROW + '</a>$2');
   b = b.replace(/\s*<!-- תמונה מתחת למשפט[\s\S]*?<div class="ct-man__pic"[\s\S]*?<\/div>/, ''); // design placeholder image that doesn't exist
-  // "מוכנים להפוך את הבית..." — בלי טופס: טקסט וכפתור שמובילים לעמוד השאלון הנפרד (questionnaire.html)
+  // "מוכנים להפוך את הבית..." - בלי טופס: טקסט וכפתור שמובילים לעמוד השאלון הנפרד (questionnaire.html)
   b = b.replace(between(b, '<!-- ===== CONTACT / CTA ===== -->', '<!-- ===== MANIFESTO ===== -->'), `<!-- ===== CONTACT / CTA ===== -->
   <section class="ct-cta ct-cta--cta" id="contact" aria-label="שאלון התאמה">
     <div class="ct-cta__box">
@@ -276,7 +324,7 @@ function buildHome() {
   </section>
 
   `);
-  // home CTA2 button -> questionnaire: "הבית שלכם ראוי..." בדף הבית — כפתור לשאלון ההתאמה
+  // home CTA2 button -> questionnaire: "הבית שלכם ראוי..." בדף הבית - כפתור לשאלון ההתאמה
   b = b.replace('href="#contact" data-magnetic><span class="ct-btn__label">לתיאום פגישת היכרות</span>', 'href="questionnaire.html" data-magnetic><span class="ct-btn__label">לחצו כאן לשאלון התאמה</span>');
   // move CTA after projects: אזור "מוכנים להפוך את הבית..." מופיע מיד אחרי הפרויקטים (בקשת הלקוחה)
   { const cta = between(b, '<!-- ===== CONTACT / CTA ===== -->', '<!-- ===== MANIFESTO ===== -->');
@@ -284,7 +332,7 @@ function buildHome() {
   // replace design footer with the shared one
   b = b.replace(b.slice(b.indexOf('<!-- ===== FOOTER ===== -->')), '');
   b = b.replace('<main class="ct-page" id="ct-page">', '');
-  return head('חיה טאלר | אדריכלות ועיצוב פנים', 'חיה טאלר — תכנון ארכיטקטוני מדויק, עיצוב פנים ופיקוח בשטח. ' + S.subline, 'index.html')
+  return head('חיה טאלר | מעצבת פנים ואדריכלות בירושלים', 'חיה טאלר, מעצבת פנים והנדסאית אדריכלות בירושלים: תכנון דירות ובתים, עיצוב פנים ותכנון מטבחים, וליווי מלא מהסקיצה ועד הגימור.', 'index.html')
     + '<main class="ct-page ct-six" id="ct-page">' + b + pageClose();
 }
 
@@ -292,7 +340,7 @@ function buildHome() {
 // 2. PROJECTS archive
 // =========================================================
 function buildProjects() {
-  return head('פרויקטים | חיה טאלר', 'פרויקטים נבחרים של חיה טאלר — אדריכלות ועיצוב פנים לבתים, מטבחים ומשרדים.', 'projects.html') + pageOpen()
+  return head('פרויקטים בעיצוב פנים ואדריכלות | חיה טאלר', 'תיק העבודות של חיה טאלר, מעצבת פנים בירושלים: עיצוב פנים לדירות ובתים, מטבחים, משרדים ונופש. תמונות וסיפור של כל פרויקט.', 'projects.html') + pageOpen()
     + ph({ kicker: 'פרויקטים נבחרים', big: 'SELECTED<br><span>PROJECTS</span>', lead: '<p>כל בית מתחיל ברשימת חלומות ואתגרים, ממשיך בתכנון עומק ומסתיים בבית שעובד בשבילכם כל יום. הנה אלה שכבר מתפנקים כל יום מחדש בבית עוצר נשימה.</p>' })
     + `  <section class="ct-wrap ct-sec">
       <div class="ct-filter" role="group" aria-label="סינון פרויקטים" data-filter>
@@ -310,22 +358,22 @@ function buildProjects() {
 // =========================================================
 // 3. PROJECT single (one file per project)
 // =========================================================
-// מידות התמונות (נאספות ב-build/img-sizes.js) — כדי לזהות תמונות צרות ולהציב שתיים זו ליד זו במחשב
+// מידות התמונות (נאספות ב-build/img-sizes.js) - כדי לזהות תמונות צרות ולהציב שתיים זו ליד זו במחשב
 const IMG_SIZES = (() => { try { return require('./img-sizes.json'); } catch { return {}; } })();
 const isPortrait = (src) => { const d = IMG_SIZES[src]; return !!d && d[1] / d[0] > 1.15; };
 const sizeAttr = (src) => { const d = IMG_SIZES[src]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
-// כיתובי התמונות: שבירות השורה הידניות מהאתר הישן (כל 2–3 מילים) הופכות לטקסט רציף; פסקאות נשמרות
+// כיתובי התמונות: שבירות השורה הידניות מהאתר הישן (כל 2-3 מילים) הופכות לטקסט רציף; פסקאות נשמרות
 const flow = (html) => html.replace(/<br\s*\/?>\s*/gi, ' ').replace(/ +(<\/p>|$)/g, '$1');
 function storyRows(sections, title = '') {
   const rows = [];
-  let k = 0; const alt = () => title ? `${title} — צילום ${++k}` : ''; // טקסט חלופי לצילומי הפרויקט (נגישות)
+  let k = 0; const alt = () => title ? `${title} - צילום ${++k}` : ''; // טקסט חלופי לצילומי הפרויקט (נגישות)
   for (const b of sections) {
     const text = (b.text || '').trim();
     if (b.image && text) rows.push({ portrait: isPortrait(b.image), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.image, alt(), sizeAttr(b.image))}</figure><div class="ct-row__text ct-body">${flow(b.text)}</div></div>` });
     else if (b.image) rows.push({ portrait: isPortrait(b.image), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.image, alt(), sizeAttr(b.image))}</figure></div>` });
     else if (text) rows.push({ portrait: false, html: `<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${flow(b.text)}</div></div>` });
   }
-  // שתי תמונות צרות ברצף — זוג אחד (במחשב: זו ליד זו; בנייד: אחת מתחת לשנייה כרגיל)
+  // שתי תמונות צרות ברצף - זוג אחד (במחשב: זו ליד זו; בנייד: אחת מתחת לשנייה כרגיל)
   const out = [];
   for (let i = 0; i < rows.length; i++) {
     if (rows[i].portrait && rows[i + 1] && rows[i + 1].portrait) { out.push(`<div class="ct-pair">${rows[i].html}${rows[i + 1].html}</div>`); i++; }
@@ -346,8 +394,9 @@ function creditsHtml(p) {
 const introLines = (p) => String(p.intro || '').split('\n').map(l => l.trim()).filter(Boolean);
 function buildProject(p, i) {
   const prev = S.projects[(i - 1 + S.projects.length) % S.projects.length], next = S.projects[(i + 1) % S.projects.length];
-  const desc = introLines(p).join(' ').slice(0, 155);
-  return head(`${p.title} | פרויקטים | חיה טאלר`, desc, 'projects.html') + pageOpen()
+  const desc = metaDesc(introLines(p).join(' ')) || metaDesc(`${p.title}: פרויקט עיצוב פנים של חיה טאלר, מעצבת פנים בירושלים.`);
+  Object.assign(PAGE, { image: p.cover, ogTitle: p.title, ld: [crumbsLd([['ראשי', 'index.html'], ['פרויקטים', 'projects.html'], [p.title, projUrl(p)]])] });
+  return head(`${p.seoTitle || p.title} | עיצוב פנים חיה טאלר`, desc, 'projects.html') + pageOpen()
     + ph({ crumbs: `<nav aria-label="פירורי לחם"><a href="index.html">ראשי</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><a href="projects.html">פרויקטים</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><span aria-current="page">${p.title}</span></nav>`, he: p.title })
     + `  <section class="ct-wrap ct-sec">
     <div class="ct-sum">
@@ -371,8 +420,8 @@ function buildProject(p, i) {
 // 4. BLOG + posts
 // =========================================================
 function buildBlog() {
-  return head('בלוג | חיה טאלר', 'מאמרים וטיפים על תכנון ועיצוב הבית, מטבחים, תאורה והדמיות — מאת חיה טאלר.', 'blog.html') + pageOpen('ct-six')
-    + ph({ kicker: 'ידע ששווה <span class="ct-blog__gold">זהב</span>', big: 'THE<br><span>JOURNAL</span>', lead: '<p>טיפים, תובנות וסיפורים מהשטח — כדי שהשיפוץ או הבנייה שלכם יתוכננו נכון מההתחלה.</p>' })
+  return head('בלוג עיצוב פנים ותכנון הבית | חיה טאלר', 'מאמרים וטיפים של מעצבת הפנים חיה טאלר: תכנון מטבח, תאורה, שקעים ומתגים, דירות קטנות, בחירת קבלן והדמיות.', 'blog.html') + pageOpen('ct-six')
+    + ph({ kicker: 'ידע ששווה <span class="ct-blog__gold">זהב</span>', big: 'THE<br><span>JOURNAL</span>', lead: '<p>טיפים, תובנות וסיפורים מהשטח - כדי שהשיפוץ או הבנייה שלכם יתוכננו נכון מההתחלה.</p>' })
     + `  <section class="ct-blog ct-blog--page">
     <ol class="ct-blog__list" data-reveal="fade">
 ${S.posts.map(postRow).join('\n')}
@@ -402,12 +451,16 @@ function postHero(p) {
 }
 function buildPost(p) {
   const related = S.posts.filter(x => x.id !== p.id && x.categories.some(c => p.categories.includes(c))).slice(0, 3);
-  return head(`${p.title} | בלוג | חיה טאלר`, p.excerpt, 'blog.html') + pageOpen()
+  Object.assign(PAGE, { image: p.cover, type: 'article', ogTitle: p.title, ld: [
+    { '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: p.date, image: ogImage(p.cover), inLanguage: 'he',
+      author: { '@type': 'Person', name: p.author || 'חיה טאלר' }, publisher: { '@id': ORG_ID }, mainEntityOfPage: pageUrl(postUrl(p)) },
+    crumbsLd([['ראשי', 'index.html'], ['בלוג', 'blog.html'], [p.title, postUrl(p)]])] });
+  return head(`${p.seoTitle || p.title} | חיה טאלר`, metaDesc(p.metaDescription || p.excerpt), 'blog.html') + pageOpen()
     + postHero(p)
     + `  <section class="ct-wrap ct-sec ct-post-body">
     <div class="ct-layout">
       <article class="ct-article ct-body">
-${p.body || ''}
+${(p.body || '').replace(/<p>\s*<strong>([^<]{3,110})<\/strong>\s*<\/p>/g, '<h2>$1</h2>')}
       </article>
       <aside class="ct-aside">
         <p class="ct-aside__h">LET'S TALK</p>
@@ -433,10 +486,11 @@ ${related.map(postRow).join('\n')}
 // 5. ABOUT
 // =========================================================
 function buildAbout() {
-  return head('אודות | חיה טאלר', 'חיה טאלר — הנדסאית אדריכלות ומעצבת פנים. תכנון עומק, עיצוב אומנותי וליווי מקיף.', 'about.html') + pageOpen('ct-six')
+  return head('אודות חיה טאלר | מעצבת פנים בירושלים', 'חיה טאלר, הנדסאית אדריכלות ומעצבת פנים בירושלים, מלווה כבר מעל עשור תכנון ועיצוב של בתים: תכנון עומק, עיצוב אומנותי וליווי מקיף.', 'about.html') + pageOpen('ct-six')
     + `  <section class="ct-ab" id="top">
     <div class="ct-ab__grid">
-      <h1 class="ct-ab__title ct-ph__big ct-split" data-reveal="split">CHAYA<br><span>TALER</span></h1>
+      <h1 class="ct-sr">אודות חיה טאלר, מעצבת פנים והנדסאית אדריכלות</h1>
+      <p class="ct-ab__title ct-ph__big ct-split" data-reveal="split" aria-hidden="true">CHAYA<br><span>TALER</span></p>
       <div class="ct-ab__colA">
         <figure class="ct-ab__img ct-ab__img--kitchen ct-media" data-reveal="media"><img src="images/proj-2.jpg" alt="מטבח בעיצוב חיה טאלר"></figure>
         <figure class="ct-ab__img ct-ab__img--green ct-media" data-reveal="media"><img src="images/wide-room.jpg" alt="סלון עם קיר ירוק בעיצוב חיה טאלר" loading="lazy"></figure>
@@ -470,7 +524,7 @@ function buildAbout() {
 // 6. VISUALIZATIONS (הדמיות)
 // =========================================================
 function buildViz() {
-  return head('הדמיות אדריכליות | חיה טאלר', 'הדמיות אדריכליות שמייצרות מציאות — ליזמים, לבתי כנסת ולאדריכלים. חיה טאלר, כ-10 שנים של הדמיות.', 'visualizations.html') + pageOpen()
+  return head('הדמיות אדריכליות | חיה טאלר', 'הדמיות אדריכליות שמייצרות מציאות - ליזמים, לבתי כנסת ולאדריכלים. חיה טאלר, כ-10 שנים של הדמיות.', 'visualizations.html') + pageOpen()
     + ph({ kicker: 'הדמיות אדריכליות', big: 'THE<br><span>RENDERS</span>', lead: '<p><strong>יזם, רוצה קונים לפרויקט? איש ציבור, חייב תורמים לחזון שלך? אדריכלית, רוצה תיק עבודות שידבר ללקוחות?</strong></p><p>הכלי השיווקי החזק ביותר לשרותכם: הדמיות שמייצרות מציאות. חיה טאלר, אדריכלית ויוצרת הדמיות כ-10 שנים, עומדת בענווה מאחורי הדמיות שיצרו פרויקטים מצליחים יותר. כי הדמיה יוצרת אמון. ואמון יוצר עתיד.</p>' })
     + `  <section class="ct-wrap ct-sec">
     <div class="ct-gal">
@@ -528,7 +582,7 @@ function buildViz() {
 // 7. CONTACT
 // =========================================================
 function buildContact() {
-  return head('יצירת קשר | חיה טאלר', `צרו קשר עם חיה טאלר — אדריכלות ועיצוב פנים. טלפון ${S.phone}, ${S.email}.`, 'contact.html') + pageOpen()
+  return head('יצירת קשר | חיה טאלר, מעצבת פנים בירושלים', `רוצים לתכנן או לעצב את הבית? צרו קשר עם חיה טאלר, מעצבת פנים בירושלים. טלפון ${S.phone}, מייל ${S.email}.`, 'contact.html') + pageOpen()
     + ph({ kicker: 'יצירת קשר', big: "LET'S<br><span>TALK</span>", lead: '<p>רוצה לדבר איתי על הפרויקט שלך? מזמינה אותך למלא את הטופס, להתקשר או לשלוח הודעה, ואחזור אליך בהקדם.</p>' })
     + CONTACT_SIMPLE() + pageClose(); // בלי האזור "הבית שלכם ראוי..." בעמוד הזה (בקשת הלקוחה)
 }
@@ -564,7 +618,8 @@ ${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-col
             </div>
             <div class="ct-field"><textarea id="cf-msg" name="message" rows="2" placeholder=" "></textarea><label for="cf-msg">הודעה</label></div>
             <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שליחה</span>${ARROW_SVG}</button>
-            <p class="ct-form__note">הפרטים נשמרים אצלנו בלבד ומשמשים רק לחזרה אליכם.</p>
+            <p class="ct-form__err-msg" role="alert" hidden></p>
+            <p class="ct-form__note">${FORM_NOTE}</p>
           </form>
           <div class="ct-form__done" role="status" aria-live="polite">
             <span class="ct-tm-card__mark" aria-hidden="true">&rdquo;</span>
@@ -583,14 +638,14 @@ ${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-col
 }
 
 // =========================================================
-// 7b. לקוחות מספרים — ההמלצות המלאות (assets/testimonials.js)
+// 7b. לקוחות מספרים - ההמלצות המלאות (assets/testimonials.js)
 // =========================================================
 function storyHtml(text) {
   return text.trim().split(/\n\s*\n/).map(par => `<p>${par.split('\n').map(l => esc(l.trim())).join('<br>')}</p>`).join('');
 }
 function buildTestimonials() {
   const byId = new Map(ALL_PROJECTS.map(p => [p.id, p]));
-  // לכרטיסים בלי פרויקט מקושר — תמונות מעבודות אחרות של חיה (להחלפה בתמונות של הבית עצמו כשיהיו)
+  // לכרטיסים בלי פרויקט מקושר - תמונות מעבודות אחרות של חיה (להחלפה בתמונות של הבית עצמו כשיהיו)
   const FALLBACK = ['images/hero/hero-1.webp', 'images/living-room.jpg', 'images/hero/hero-3.webp', 'images/bedroom.jpg', 'images/hero/hero-5.webp', 'images/proj-1.jpg', 'images/hero/hero-6.jpg', 'images/proj-3.jpg', 'images/hero/hero-2.jpg'];
   let fb = 0;
   const items = TESTIMONIALS.map(t => {
@@ -616,8 +671,8 @@ function buildTestimonials() {
         </div>
       </article>`;
   }).filter(Boolean).map((html, i) => html.replace('<article class="ct-tcard"', `<article class="ct-tcard" style="--o:${i}"`)); // --o: הסדר המקורי (לנייד, טור אחד)
-  return head('לקוחות מספרים | חיה טאלר', 'ההמלצות המלאות של לקוחות חיה טאלר — במילים שלהם, כמו שנכתבו.', 'testimonials.html') + pageOpen()
-    + ph({ kicker: 'לקוחות מספרים', big: 'KIND<br><span>WORDS</span>', lead: '<p>ההמלצות המלאות, במילים של הלקוחות עצמם — כמו שנכתבו לחיה.</p>' })
+  return head('המלצות על מעצבת הפנים חיה טאלר | לקוחות מספרים', 'ההמלצות המלאות של לקוחות חיה טאלר, מעצבת פנים בירושלים, במילים שלהם, כמו שנכתבו.', 'testimonials.html') + pageOpen()
+    + ph({ kicker: 'לקוחות מספרים', big: 'KIND<br><span>WORDS</span>', lead: '<p>ההמלצות המלאות, במילים של הלקוחות עצמם - כמו שנכתבו לחיה.</p>' })
     + `  <section class="ct-wrap ct-sec">
     <div class="ct-tcards">
       <div class="ct-tcards__col">
@@ -632,9 +687,9 @@ ${items.filter((x, i) => i % 2 === 1).join('\n')}
 }
 
 // =========================================================
-// 8. PRIVACY + ACCESSIBILITY (placeholders — the legal text must be supplied before launch)
+// 8. QUESTIONNAIRE (העמודים המשפטיים נבנים בסוף הקובץ)
 // =========================================================
-// עמוד השאלון / הטופס — זמני, יעוצב בהמשך יחד עם הלקוחה
+// עמוד השאלון / הטופס - זמני, יעוצב בהמשך יחד עם הלקוחה
 function buildQuestionnaire() {
   const Q = data('questionnaire.json');
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -646,7 +701,7 @@ function buildQuestionnaire() {
     if (q.type === 'radio') {
       const opts = q.opts.map((o, i) => { const [t, pts] = Array.isArray(o) ? o : [o, 0];
         return `<label class="ct-q__opt"><input type="radio" name="${q.name}" value="${esc(t)}"${pts ? ` data-p="${pts}"` : ''}${i === 0 ? req : ''}><span>${t}</span></label>`; }).join('');
-      const other = q.other ? `<label class="ct-q__opt ct-q__opt--other"><input type="radio" name="${q.name}" value="__other"><span>אחר:</span><input class="ct-q__othertext" type="text" name="${q.name}__other" aria-label="אחר — פרטו" placeholder="פרטו כאן"></label>` : '';
+      const other = q.other ? `<label class="ct-q__opt ct-q__opt--other"><input type="radio" name="${q.name}" value="__other"><span>אחר:</span><input class="ct-q__othertext" type="text" name="${q.name}__other" aria-label="אחר - פרטו" placeholder="פרטו כאן"></label>` : '';
       const long = q.opts.some((o) => (Array.isArray(o) ? o[0] : o).length > 26);
       return `<fieldset class="ct-q__item" data-q="${q.name}"${q.req ? ' data-req' : ''}>${head('legend')}<div class="ct-q__opts${long ? ' ct-q__opts--col' : ''}">${opts}${other}</div>${err}</fieldset>`;
     }
@@ -667,7 +722,7 @@ function buildQuestionnaire() {
         </header>
         ${pt.qs.map(field).join('\n        ')}
       </section>`).join('\n');
-  return head('שאלון התאמה | חיה טאלר', 'שאלון ההתאמה של חיה טאלר — אדריכלות ועיצוב פנים. כמה תשובות קצרות שיעזרו לנו להבין אתכם ואת הפרויקט שלכם לעומק.', 'questionnaire.html') + pageOpen()
+  return head('שאלון התאמה | חיה טאלר', 'שאלון ההתאמה של חיה טאלר - אדריכלות ועיצוב פנים. כמה תשובות קצרות שיעזרו לנו להבין אתכם ואת הפרויקט שלכם לעומק.', 'questionnaire.html') + pageOpen()
     + `  <div class="ct-q__progress" aria-hidden="true"><span></span></div>
   <section class="ct-qhero" id="top">
     <img class="ct-qhero__bg" src="https://taler-arc.com/wp-content/uploads/2024/07/מטבח.webp" alt="" aria-hidden="true">
@@ -684,7 +739,8 @@ function buildQuestionnaire() {
 ${parts}
       <div class="ct-q__submit">
         <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שליחת השאלון</span>${ARROW}</button>
-        <p class="ct-q__privacy">הפרטים נשמרים אצלנו בלבד ומשמשים רק לחזרה אליכם.</p>
+        <p class="ct-form__err-msg" role="alert" hidden></p>
+        <p class="ct-q__privacy">${FORM_NOTE}</p>
       </div>
     </form>
     <div class="ct-q__done" role="status" aria-live="polite" hidden>
@@ -697,61 +753,6 @@ ${parts}
   <script src="assets/questionnaire.js?v=${ASSET_V}"></script>
 ` + pageClose();
 }
-function buildLegal(title, desc) {
-  return head(`${title} | חיה טאלר`, desc, '') + pageOpen()
-    + ph({ he: title })
-    + `  <section class="ct-wrap ct-sec">
-    <div class="ct-article ct-body">
-      <p>הנוסח המלא של ${title} יתפרסם כאן בקרוב.</p>
-      <p>לכל שאלה בנושא אפשר לפנות אלינו: <a class="ct-home-link" href="mailto:${S.email}">${S.email}</a> או בטלפון <a class="ct-home-link" href="tel:${S.phoneIntl}">${S.phone}</a>.</p>
-    </div>
-  </section>
-` + pageClose();
-}
-
-// הצהרת נגישות — לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013 ות"י 5568
-// לפני עלייה לאוויר: לעדכן את התאריך ואת רשימת המגבלות אחרי בדיקת נגישות מלאה
-function buildAccessibility() {
-  const title = 'הצהרת נגישות';
-  const contact = `<a class="ct-home-link" href="tel:${S.phoneIntl}">${S.phone}</a> · <a class="ct-home-link" href="mailto:${S.email}">${S.email}</a>`;
-  return head(`${title} | חיה טאלר`, 'הצהרת הנגישות של אתר חיה טאלר — אדריכלות ועיצוב פנים: ההתאמות שבוצעו באתר, תפריט הנגישות ופרטי רכזת הנגישות.', '') + pageOpen()
-    + ph({ he: title })
-    + `  <section class="ct-wrap ct-sec">
-    <div class="ct-article ct-body">
-      <p>חשוב לנו שכל אחד ואחת יוכלו לגלוש באתר בנוחות, לקרוא את התכנים ולפנות אלינו — כולל אנשים עם מוגבלות. השקענו בהנגשת האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
-      <h2>מה עשינו באתר</h2>
-      <ul>
-        <li>האתר בנוי במבנה סמנטי, עם כותרות מסודרות, אזורי ניווט מסומנים ושפת עמוד מוגדרת (עברית, מימין לשמאל).</li>
-        <li>אפשר לנווט באתר כולו במקלדת: מקש Tab לתנועה בין הקישורים והכפתורים, Enter להפעלה ו-Esc לסגירת תפריטים. רכיב שנמצא בפוקוס מסומן במסגרת ברורה.</li>
-        <li>בתחילת כל עמוד יש קישור "דלג לתוכן הראשי", שמופיע עם הלחיצה הראשונה על Tab.</li>
-        <li>לתמונות התוכן יש טקסט חלופי, ותמונות קישוטיות מוסתרות מקוראי מסך.</li>
-        <li>לכפתורים ולקישורים שמוצג בהם רק סמל יש תיאור טקסטואלי לקוראי מסך.</li>
-        <li>האתר מותאם לתצוגה בנייד, בטאבלט ובמחשב, ותומך בהגדלת התצוגה של הדפדפן עד 200%.</li>
-        <li>מי שהגדיר במערכת ההפעלה "הפחתת תנועה" יקבל את האתר בלי אנימציות.</li>
-      </ul>
-      <h2>תפריט הנגישות</h2>
-      <p>בפינה השמאלית התחתונה של כל עמוד יש כפתור נגישות. הוא פותח תפריט עם ההתאמות האלה:</p>
-      <ul>
-        <li>הגדלת טקסט, בשתי דרגות.</li>
-        <li>ניגודיות גבוהה.</li>
-        <li>תצוגה בגווני אפור.</li>
-        <li>הדגשת קישורים.</li>
-        <li>גופן קריא ופשוט.</li>
-        <li>עצירת אנימציות וגלילה חלקה.</li>
-        <li>סמן עכבר גדול.</li>
-      </ul>
-      <p>ההגדרות נשמרות בדפדפן שלכם ונשארות פעילות בכל עמודי האתר ובביקורים הבאים. כפתור "איפוס הגדרות" מחזיר את התצוגה הרגילה.</p>
-      <h2>מגבלות ידועות</h2>
-      <p>אנחנו ממשיכים לבדוק ולשפר את נגישות האתר. ייתכן שחלק מהתכנים עדיין אינם נגישים במלואם, למשל תמונות מסוימות בגלריות הפרויקטים, תכנים שמגיעים ממקורות חיצוניים ומסמכים ישנים. אם נתקלתם בקושי כזה, נשמח שתספרו לנו ונטפל בו.</p>
-      <h2>רכזת הנגישות ופניות בנושא</h2>
-      <p>נתקלתם בבעיה, או שיש לכם הצעה לשיפור? נשמח לשמוע. רכזת הנגישות: חיה טאלר.<br>${contact}</p>
-      <p>כדי שנוכל לטפל בפנייה, כדאי לציין את כתובת העמוד, מה ניסיתם לעשות ובאיזה דפדפן ומכשיר השתמשתם. נחזור אליכם בהקדם.</p>
-      <p>ההצהרה עודכנה בדצמבר 2026.</p>
-    </div>
-  </section>
-` + pageClose();
-}
-
 // ---------- write ----------
 // תמונות קלות: כל <img> מקבל גרסת WebP מ-images/opt (נוצרות ב-build/opt-images.py), והדפדפן בוחר רוחב לפי המסך.
 // SIZES = הרוחב שבו התמונה מוצגת, באחוזי מסך: [נייד, מחשב]. הראשון שמתאים למחלקה של התמונה או של האלמנט שעוטף אותה.
@@ -773,25 +774,249 @@ const optimize = (html) => html.replace(/(<(?!img)[a-z][^<>]*>\s*)?(<img\b[^>]*>
   const set = o.w.length > 1 ? ` srcset="${o.w.map((w) => `${file(w)} ${w}w`).join(', ')}" sizes="(max-width:1099px) ${m}vw, ${d}vw"` : '';
   return parent + tag.replace(/\ssrc="[^"]+"/, () => ` src="${file(base)}"${set}`);
 });
-const out = (f, html) => fs.writeFileSync(path.join(ROOT, f), process.env.RAW_IMAGES ? html : optimize(html), 'utf8');
-out('index.html', buildHome());
-out('projects.html', buildProjects());
-S.projects.forEach((p, i) => out(projUrl(p), buildProject(p, i)));
+// הפקה נכתבת ישר ל-dist/ (העמודים בשורש נשארים גרסת התצוגה המקדימה)
+const DIST = path.join(ROOT, 'dist');
+const OUTDIR = PROD ? DIST : ROOT;
+if (PROD) { fs.rmSync(DIST, { recursive: true, force: true }); fs.mkdirSync(DIST, { recursive: true }); }
+const out = (f, html) => fs.writeFileSync(path.join(OUTDIR, f), process.env.RAW_IMAGES ? html : optimize(html), 'utf8');
+// כל עמוד נבנה דרך page(): קובע את הכתובת, תמונת השיתוף והנתונים המובנים לפני הבנייה, ורושם אותו ל-sitemap
+const SITEMAP = [];
+const page = (f, build, extra = {}) => {
+  PAGE = { file: f, ...extra };
+  out(f, build());
+  if (!PAGE.noindex) SITEMAP.push({ f, date: PAGE.date });
+};
+
+// ---------- עמודים משפטיים ----------
+const UPDATED = '22 בדצמבר 2026';
+const CONTACT_LINKS = () => `<a class="ct-home-link" href="tel:${S.phoneIntl}">${S.phone}</a> · <a class="ct-home-link" href="mailto:${S.email}">${S.email}</a>`;
+const legalPage = (title, desc, inner) => head(`${title} | חיה טאלר`, desc, '') + pageOpen()
+  + ph({ he: title })
+  + `  <section class="ct-wrap ct-sec">
+    <div class="ct-article ct-body">
+${inner}
+    </div>
+  </section>
+` + pageClose();
+
+function buildPrivacy() {
+  return legalPage('מדיניות פרטיות', 'מדיניות הפרטיות של אתר חיה טאלר, אדריכלות ועיצוב פנים: איזה מידע נאסף בטפסים, למה, אצל מי הוא נשמר ואיך מבקשים לעיין בו או למחוק אותו.', `
+      <p>האתר taler-arc.com שייך לחיה טאלר, עוסקת מורשית, שעוסקת באדריכלות ועיצוב פנים בירושלים (להלן "חיה טאלר" או "אנחנו"). המדיניות הזו מסבירה איזה מידע נאסף באתר, למה, אצל מי הוא נשמר ומה הזכויות שלכם לגביו. היא נכתבה בהתאם לחוק הגנת הפרטיות, התשמ"א-1981, והתקנות שלו.</p>
+      <h2>איזה מידע נאסף</h2>
+      <p>האתר לא מבקש להירשם, ואפשר לגלוש בו בלי למסור שום פרט. מידע אישי נאסף רק כשאתם ממלאים אחד מהטפסים באתר:</p>
+      <ul>
+        <li><strong>טופס יצירת קשר:</strong> שם, טלפון, מייל וההודעה שכתבתם.</li>
+        <li><strong>שאלון ההתאמה:</strong> פרטי קשר, פרטים על הפרויקט (סוג, מיקום, היקף ותקציב), וגם תשובות על ההעדפות שלכם ועל הדרך שבה אתם אוהבים לעבוד ולקבל החלטות.</li>
+        <li><strong>טופס "רוצה להציץ קודם?" בעמוד הפרוגרמה:</strong> שם, טלפון, מייל ושאלה, אם כתבתם.</li>
+        <li><strong>ההרשמה לסדרת הסרטונים:</strong> כתובת מייל, ואם סימנתם זאת, גם ההסכמה לקבל טיפים ועדכונים.</li>
+      </ul>
+      <p>אין חובה חוקית למסור את הפרטים. השדות המסומנים בכוכבית נדרשים כדי שנוכל לחזור אליכם, ובלעדיהם לא נוכל לטפל בפנייה.</p>
+      <h2>למה אנחנו משתמשים במידע</h2>
+      <ul>
+        <li>כדי לחזור אליכם, לענות על הפנייה ולתאם פגישת היכרות.</li>
+        <li>בשאלון ההתאמה: כדי להבין את הפרויקט, להעריך אם השירות של חיה מתאים לו ולהכין הצעה מותאמת. התשובות על אופן העבודה וקבלת ההחלטות משמשות רק לבדיקת ההתאמה הזו.</li>
+        <li>בסדרת הסרטונים: כדי לשלוח אליכם את הפרקים שביקשתם.</li>
+        <li>מיילים שיווקיים (טיפים, עדכונים והצעות) נשלחים רק למי שסימן הסכמה נפרדת לכך. בכל מייל כזה יש קישור להסרה, ואפשר גם לבקש הסרה בכל דרך אחרת. זאת בהתאם לסעיף 30א לחוק התקשורת.</li>
+      </ul>
+      <p>איננו מוכרים את המידע ואיננו מעבירים אותו לאחרים לצורכי שיווק שלהם.</p>
+      <h2>ספקי השירות שלנו</h2>
+      <p>כדי להפעיל את האתר ואת הטפסים אנחנו נעזרים בספקים חיצוניים. המידע נשמר אצלם רק לצורך מתן השירות לנו:</p>
+      <ul>
+        <li><strong>Cloudflare:</strong> אחסון האתר והעברת הטפסים.</li>
+        <li><strong>Resend:</strong> שליחת הפניות אל חיה במייל.</li>
+        <li><strong>Supabase:</strong> מערכת הדיוור, שבה נשמרים פרטי הנרשמים לסדרת הסרטונים ולעדכונים.</li>
+        <li><strong>Google Fonts:</strong> טעינת אחד הגופנים באתר. בזמן הגלישה הדפדפן פונה לשרתי Google, ולכן Google מקבלת את כתובת ה-IP שלכם.</li>
+      </ul>
+      <p>חלק מהספקים מאחסנים מידע בשרתים מחוץ לישראל, בעיקר בארצות הברית ובאירופה. ההעברה נעשית בהתאם לתקנות הגנת הפרטיות (העברת מידע אל מאגרי מידע שמחוץ לגבולות המדינה), התשס"א-2001.</p>
+      <h2>עוגיות ומידע שנשמר בדפדפן</h2>
+      <p>באתר אין עוגיות מעקב, אין כלי סטטיסטיקה ואין פרסום מותאם אישית. בדפדפן שלכם בלבד (localStorage) נשמרים שני דברים:</p>
+      <ul>
+        <li>ההגדרות שבחרתם בתפריט הנגישות.</li>
+        <li>טיוטת התשובות לשאלון ההתאמה, בלי פרטי הקשר, כדי שתוכלו להמשיך מאותה נקודה. הטיוטה נמחקת אחרי השליחה או בלחיצה על "להתחיל מחדש".</li>
+      </ul>
+      <p>המידע הזה לא נשלח אלינו. אפשר למחוק אותו בכל עת דרך הגדרות הדפדפן.</p>
+      <h2>כמה זמן נשמר המידע</h2>
+      <p>פניות ושאלונים נשמרים כל עוד הם דרושים לטיפול בפנייה, ועד שנתיים לכל היותר אם לא נוצרה התקשרות. פרטים של לקוחות נשמרים כל עוד מתקיימת ההתקשרות ולפי מה שהחוק מחייב, למשל לעניין ספרי חשבונות. פרטי הנרשמים לדיוור נשמרים עד שמבקשים להסיר אותם.</p>
+      <h2>אבטחת מידע</h2>
+      <p>האתר מוגש בחיבור מוצפן (HTTPS), והגישה למידע שמתקבל מוגבלת לחיה טאלר. אנחנו נוקטים אמצעים סבירים להגנה על המידע, אבל אין מערכת שמוגנת לחלוטין.</p>
+      <h2>הזכויות שלכם</h2>
+      <p>לפי חוק הגנת הפרטיות, אתם רשאים לעיין במידע שנשמר עליכם, לבקש לתקן מידע שגוי ולבקש למחוק מידע או להסיר אתכם מרשימת הדיוור. הפנייה נעשית במייל או בטלפון, ונענה לה תוך 30 יום:<br>${CONTACT_LINKS()}</p>
+      <h2>קטינים</h2>
+      <p>האתר והשירותים מיועדים למבוגרים. אם מלאו לכם פחות מ-18, אנא אל תמסרו פרטים בטפסים בלי הסכמה של הורה.</p>
+      <h2>שינויים במדיניות</h2>
+      <p>המדיניות עשויה להתעדכן מעת לעת, והנוסח המחייב הוא זה שמופיע בעמוד הזה.<br>עודכנה לאחרונה ב-${UPDATED}.</p>`);
+}
+
+function buildTerms() {
+  return legalPage('תקנון ותנאי שימוש', 'תנאי השימוש באתר חיה טאלר ותנאי הרכישה של הפרוגרמה הדיגיטלית למעצבות: אספקה, רישיון שימוש, ביטול והחזר.', `
+      <p>האתר taler-arc.com שייך לחיה טאלר, עוסקת מורשית, שעוסקת באדריכלות ועיצוב פנים (להלן "חיה טאלר"). השימוש באתר וכל רכישה דרכו כפופים לתנאים האלה. התנאים מנוסחים בלשון נקבה מטעמי נוחות, ומיועדים לכל המגדרים.</p>
+      <h2>1. תוכן האתר וזכויות יוצרים</h2>
+      <p>כל התכנים באתר שייכים לחיה טאלר, או שנעשה בהם שימוש ברשות בעליהם. זה כולל צילומי הפרויקטים, ההדמיות, השרטוטים, הטקסטים, העיצוב והלוגו. אין להעתיק, לפרסם או להשתמש בהם בלי אישור בכתב, מלבד שיתוף קישור לעמוד.</p>
+      <h2>2. שירותי התכנון והעיצוב</h2>
+      <p>המידע באתר על השירותים, על התהליך ועל הפרויקטים הוא מידע כללי, ואינו הצעה מחייבת. כל התקשרות לתכנון, לעיצוב או לליווי נעשית בהסכם נפרד בכתב, ובו ההיקף, המחיר והתנאים. המאמרים והטיפים באתר אינם תחליף לייעוץ מקצועי שמותאם לנכס שלכן.</p>
+      <h2>3. הפרוגרמה הדיגיטלית למעצבות</h2>
+      <p><strong>מה נרכש:</strong> שאלון פרוגרמה דיגיטלי ללקוחות, שבנוי ב-Google Forms, כמפורט בעמוד הפרוגרמה. מצורפים אליו מדריך ליצירת עותק אישי והסבר להוספת הלוגו והמיתוג של המשרד. לשימוש בו צריך חשבון Google.</p>
+      <p><strong>מחיר ותשלום:</strong> המחיר מופיע בעמוד הפרוגרמה בשקלים, וכולל מע"מ. לאחר התשלום תישלח חשבונית.</p>
+      <p><strong>אספקה:</strong> הקישור לפרוגרמה ולמדריכים נשלח במייל או בוואטסאפ, בתוך 2 ימי עסקים מקבלת התשלום. אם הקישור לא הגיע, אפשר לפנות אלינו ונטפל בזה מיד.</p>
+      <p><strong>רישיון שימוש:</strong> הרוכשת מקבלת רישיון אישי, לתמיד, להשתמש בפרוגרמה עם כל הלקוחות שלה ולהתאים אותה למשרד שלה. אין למכור, להעביר, לשתף או לפרסם את הפרוגרמה, או עותק שלה, למעצבות או לגורמים אחרים.</p>
+      <p><strong>הטבות ומבצעים:</strong> הטבה שמפורסמת בעמוד, למשל מתנה לרוכשות הראשונות, תקפה לפי התנאים שמופיעים בעמוד בזמן הרכישה, וכל עוד היא מופיעה בו.</p>
+      <h2>4. ביטול עסקה והחזר כספי</h2>
+      <ul>
+        <li>אפשר לבטל את הרכישה בתוך 14 יום מיום העסקה, כל עוד הקישור לפרוגרמה עוד לא נמסר. במקרה כזה יוחזר התשלום, בניכוי דמי ביטול של 5% מהמחיר או 100 ₪, הנמוך מביניהם.</li>
+        <li>הפרוגרמה היא מידע דיגיטלי. לכן, לפי סעיף 14ג(ד) לחוק הגנת הצרכן, התשמ"א-1981, אחרי שהקישור נמסר לא ניתן לבטל את העסקה.</li>
+        <li>אם יש תקלה בפרוגרמה שמונעת להשתמש בה, נתקן אותה. אם לא נצליח לתקן, יוחזר התשלום במלואו.</li>
+        <li>מעבר לכך, חיה טאלר רשאית לשקול החזר במקרים מיוחדים, לפי שיקול דעתה.</li>
+        <li>הודעת ביטול נמסרת במייל או בטלפון, והתשלום מוחזר בתוך 14 יום מקבלת ההודעה.</li>
+      </ul>
+      <h2>5. אחריות</h2>
+      <p>אנחנו משתדלים שהמידע באתר יהיה מדויק ועדכני, אבל ייתכנו בו טעויות. חיה טאלר אינה אחראית לנזק שנגרם מהסתמכות על מידע כללי באתר, בלי התאמה מקצועית לנכס מסוים. קישורים לאתרים אחרים ניתנים לנוחות בלבד, ואין לנו אחריות לתוכן שלהם.</p>
+      <h2>6. פרטיות</h2>
+      <p>השימוש במידע שנמסר בטפסים מוסבר ב<a class="ct-home-link" href="privacy.html">מדיניות הפרטיות</a>.</p>
+      <h2>7. דין וסמכות שיפוט</h2>
+      <p>על התנאים האלה ועל כל שימוש באתר חל הדין הישראלי. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בירושלים.</p>
+      <h2>8. יצירת קשר</h2>
+      <p>לכל שאלה, בקשה או הודעת ביטול:<br>${CONTACT_LINKS()}</p>
+      <p>התקנון עודכן לאחרונה ב-${UPDATED}.</p>`);
+}
+
+// הצהרת נגישות: לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013 (תקנה 35), ות"י 5568
+function buildAccessibility() {
+  return legalPage('הצהרת נגישות', 'הצהרת הנגישות של אתר חיה טאלר, אדריכלות ועיצוב פנים: ההתאמות שבוצעו באתר, תפריט הנגישות, השירות הפיזי ופרטי רכזת הנגישות.', `
+      <p>חשוב לנו שכל אחד ואחת יוכלו לגלוש באתר בנוחות, לקרוא את התכנים ולפנות אלינו, כולל אנשים עם מוגבלות. האתר הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568, שמבוסס על הנחיות WCAG 2.0. <strong>האתר עומד בדרישות התקן ברמה AA.</strong></p>
+      <p>בעלת האתר: חיה טאלר, עוסקת מורשית, אדריכלות ועיצוב פנים.</p>
+      <h2>ההתאמות שבוצעו באתר</h2>
+      <ul>
+        <li>מבנה סמנטי: כותרות מסודרות, אזורי ניווט מסומנים ושפת עמוד מוגדרת (עברית, מימין לשמאל). קטעים באנגלית מסומנים כאנגלית לקוראי מסך.</li>
+        <li>ניווט מלא במקלדת: Tab לתנועה בין הקישורים והכפתורים, Enter להפעלה ו-Esc לסגירת תפריטים. רכיב שנמצא בפוקוס מסומן במסגרת ברורה.</li>
+        <li>בתחילת כל עמוד יש קישור "דלג לתוכן הראשי", שמופיע עם הלחיצה הראשונה על Tab.</li>
+        <li>לתמונות התוכן יש טקסט חלופי, ותמונות קישוטיות מוסתרות מקוראי מסך.</li>
+        <li>לכפתורים ולקישורים שמוצג בהם רק סמל יש תיאור טקסטואלי.</li>
+        <li>ניגודיות הצבעים של הטקסט עומדת ביחס הנדרש ברמה AA.</li>
+        <li>לכל שדה בטפסים יש תווית, והודעות השגיאה מוקראות לקוראי מסך.</li>
+        <li>האתר מותאם לתצוגה בנייד, בטאבלט ובמחשב, ותומך בהגדלת התצוגה של הדפדפן עד 200%.</li>
+        <li>מי שהגדיר במערכת ההפעלה "הפחתת תנועה" יקבל את האתר בלי אנימציות. הסרטונים באתר שקטים, ואפשר לעצור אותם.</li>
+      </ul>
+      <h2>תפריט הנגישות</h2>
+      <p>בפינה השמאלית התחתונה של כל עמוד יש כפתור נגישות. הוא פותח תפריט עם ההתאמות האלה:</p>
+      <ul>
+        <li>הגדלת טקסט, בשתי דרגות.</li>
+        <li>ניגודיות גבוהה.</li>
+        <li>תצוגה בגווני אפור.</li>
+        <li>הדגשת קישורים.</li>
+        <li>גופן קריא ופשוט.</li>
+        <li>עצירת אנימציות, סרטונים וגלילה חלקה.</li>
+        <li>סמן עכבר גדול.</li>
+      </ul>
+      <p>ההגדרות נשמרות בדפדפן שלכם ונשארות פעילות בכל עמודי האתר ובביקורים הבאים. כפתור "איפוס הגדרות" מחזיר את התצוגה הרגילה.</p>
+      <h2>תאימות</h2>
+      <p>האתר נבדק בגרסאות העדכניות של Chrome, Edge, Firefox ו-Safari, במחשב ובנייד (Android ו-iOS), ועם קורא המסך NVDA.</p>
+      <h2>שירות פיזי</h2>
+      <p>חיה טאלר אינה מקבלת קהל במשרד או בסטודיו. פגישות מתקיימות בבית הלקוחות, באתר הפרויקט או בשיחת וידאו. אם אתם צריכים התאמה כלשהי לפגישה, ספרו לנו כשאתם מתאמים אותה, ונדאג לה.</p>
+      <h2>נקודות לתשומת לב</h2>
+      <p>תכנים שמגיעים ממקורות חיצוניים, למשל טופס Google של הפרוגרמה או אתרים שאליהם יש קישור, נמצאים באחריות הגורמים שמפעילים אותם. אם נתקלתם בקושי באחד מהם, או בכל מקום אחר באתר, ספרו לנו ונמסור לכם את המידע בדרך נגישה.</p>
+      <h2>רכזת הנגישות ופניות בנושא</h2>
+      <p>רכזת הנגישות: חיה טאלר.<br>${CONTACT_LINKS()}</p>
+      <p>כדי שנוכל לטפל בפנייה, כדאי לציין את כתובת העמוד, מה ניסיתם לעשות ובאיזה דפדפן ומכשיר השתמשתם. נחזור אליכם בתוך 14 יום.</p>
+      <p>ההצהרה עודכנה ב-${UPDATED}.</p>`);
+}
+
+function build404() {
+  return head('העמוד לא נמצא | חיה טאלר', 'העמוד שחיפשתם לא נמצא באתר חיה טאלר.', '') + pageOpen()
+    + ph({ he: 'העמוד לא נמצא', lead: '<p>ייתכן שהקישור שגוי, או שהעמוד עבר למקום אחר. אפשר להמשיך מכאן:</p>' })
+    + `  <section class="ct-wrap ct-sec">
+    <div class="ct-ctas">${btn('לדף הבית', 'index.html', 'ct-btn--solid')}${btn('לפרויקטים', 'projects.html')}${btn('לבלוג', 'blog.html')}${btn('ליצירת קשר', 'contact.html')}</div>
+  </section>
+` + pageClose();
+}
+
+// ---------- בנייה ----------
+page('index.html', buildHome, { ld: [{ '@type': 'WebSite', '@id': SITE_URL + '/#website', name: BRAND, alternateName: 'TALER', url: SITE_URL + '/', inLanguage: 'he', publisher: { '@id': ORG_ID } }] });
+page('projects.html', buildProjects);
+S.projects.forEach((p, i) => page(projUrl(p), () => buildProject(p, i), { date: p.date }));
 // עמודים של פרויקטים ומאמרים שנמחקו או הוסתרו בעמוד הניהול יוצאים מהאתר
 const keep = new Set([...S.projects.map(projUrl), ...S.posts.map(postUrl)]);
-for (const f of fs.readdirSync(ROOT)) if (/^(project|post)-\d+\.html$/.test(f) && !keep.has(f)) fs.unlinkSync(path.join(ROOT, f));
-out('blog.html', buildBlog());
-S.posts.forEach(p => out(postUrl(p), buildPost(p)));
-out('about.html', buildAbout());
-if (SHOW_VIZ) out('visualizations.html', buildViz());
-else if (fs.existsSync(path.join(ROOT, 'visualizations.html'))) fs.unlinkSync(path.join(ROOT, 'visualizations.html'));
-out('contact.html', buildContact());
-out('testimonials.html', buildTestimonials());
-out('questionnaire.html', buildQuestionnaire());
-// דף נחיתה למעצבות (לא מקושר מהאתר) — build/program-page.js
-out('program.html', require('./program-page.js')({ head, S, ARROW, ASSET_V }));
-// דף נחיתה למשפצים: סדרת הסרטונים (לא מקושר מהאתר) — build/series-page.js
-out('series.html', require('./series-page.js')({ head, S, ARROW, ASSET_V }));
-out('privacy.html', buildLegal('הצהרת פרטיות', 'הצהרת הפרטיות של אתר חיה טאלר — אדריכלות ועיצוב פנים.'));
-out('accessibility.html', buildAccessibility());
-console.log('built', 7 + S.projects.length + S.posts.length, 'pages');
+if (!PROD) for (const f of fs.readdirSync(ROOT)) if (/^(project|post)-\d+\.html$/.test(f) && !keep.has(f)) fs.unlinkSync(path.join(ROOT, f));
+page('blog.html', buildBlog);
+S.posts.forEach(p => page(postUrl(p), () => buildPost(p), { date: p.date }));
+page('about.html', buildAbout);
+if (SHOW_VIZ) page('visualizations.html', buildViz);
+else if (!PROD && fs.existsSync(path.join(ROOT, 'visualizations.html'))) fs.unlinkSync(path.join(ROOT, 'visualizations.html'));
+page('contact.html', buildContact);
+page('testimonials.html', buildTestimonials);
+page('questionnaire.html', buildQuestionnaire);
+// דף נחיתה למעצבות (לא מקושר מהאתר) - build/program-page.js
+page('program.html', () => require('./program-page.js')({ head, S, ARROW, ASSET_V, FORM_NOTE }));
+// דף נחיתה למשפצים: סדרת הסרטונים (לא מקושר מהאתר) - build/series-page.js
+page('series.html', () => require('./series-page.js')({ head, S, ARROW, ASSET_V, FORM_NOTE }));
+page('privacy.html', buildPrivacy);
+page('terms.html', buildTerms);
+page('accessibility.html', buildAccessibility);
+// עמוד 404: base כדי שהקבצים ייטענו גם מכתובת עמוקה שלא קיימת
+page('404.html', build404, { noindex: true, base: PROD ? '/' : '/chaya-taler/' });
+
+// ---------- sitemap.xml ----------
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${SITEMAP.map(({ f, date }) => `  <url><loc>${pageUrl(f)}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(OUTDIR, 'sitemap.xml'), sitemap);
+console.log('built', SITEMAP.length + 1, 'pages');
+
+// =========================================================
+// הפקה: תיקיית dist/ שעולה ל-Cloudflare Pages (רק מה שהאתר באמת משתמש בו)
+// =========================================================
+if (PROD) {
+  const copy = (rel) => { const src = path.join(ROOT, rel), dst = path.join(DIST, rel); if (!fs.existsSync(src) || !fs.statSync(src).isFile()) return false; fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.copyFileSync(src, dst); return true; };
+  // עמודי HTML: בלי עמוד הניהול ובלי ניסויי מסך הפתיחה. קישורים פנימיים בלי .html (כך Cloudflare מגיש אותם)
+  const pages = fs.readdirSync(DIST).filter(f => /\.html$/.test(f));
+  const refs = new Set(['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'images/og-default.jpg', 'images/logo-taler.png']);
+  const scan = (txt) => { for (const m of txt.matchAll(/(?:assets|images|fonts|videos)\/[^"'()\s,?#<>]+/g)) refs.add(m[0]); };
+  for (const f of pages) {
+    let html = fs.readFileSync(path.join(DIST, f), 'utf8');
+    scan(html);
+    html = html.replace(/href="index\.html([?#"])/g, 'href="/$1').replace(/href="([a-z0-9-]+)\.html([?#"])/g, 'href="/$1$2').replace(/href="\/"/g, 'href="/"');
+    fs.writeFileSync(path.join(DIST, f), html);
+  }
+  // קבצי CSS/JS שהעמודים טוענים מפנים לתמונות, פונטים וסרטונים נוספים
+  for (let round = 0; round < 2; round++)
+    for (const r of [...refs]) if (/\.(css|js)$/.test(r) && fs.existsSync(path.join(ROOT, r))) scan(fs.readFileSync(path.join(ROOT, r), 'utf8'));
+  const missing = [];
+  for (const r of refs) { let rel = r; try { rel = decodeURIComponent(r); } catch {} if (!copy(rel)) missing.push(rel); }
+  if (missing.length) console.log('dist: not found (ignored):', missing.filter(m => !/\$\{|\+/.test(m)).slice(0, 20).join(', '));
+
+  fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
+  // הפניות 301 מהכתובות של אתר הוורדפרס הקודם
+  const enc = (u) => { const p = new URL(u, SITE_URL).pathname; return p; };
+  const rules = [];
+  const add = (from, to) => { const p = enc(from); rules.push(`${p} ${to} 301`); if (p.endsWith('/') && p.length > 1) rules.push(`${p.slice(0, -1)} ${to} 301`); };
+  for (const p of S.posts) if (p.oldUrl) add(p.oldUrl, '/' + postUrl(p).replace(/\.html$/, ''));
+  for (const p of ALL_PROJECTS) if (p.oldUrl) add(p.oldUrl, HIDDEN_PROJECTS.has(p.id) ? '/projects' : '/' + projUrl(p).replace(/\.html$/, ''));
+  [['/אודות/', '/about'], ['/יצירת-קשר/', '/contact'], ['/מאמרים/', '/blog'], ['/בלוג/', '/blog'], ['/פרויקטים/', '/projects'], ['/pro/', '/projects'],
+   ['/הדמיות/', '/'], ['/דף-נחיתה-הדמיות/', '/'], ['/אדריכלות-ועיצוב-פנים/', '/'], ['/author/chaya/', '/about'], ['/sample-page/', '/'],
+   ['/הצהרת-נגישות/', '/accessibility'], ['/מדיניות-פרטיות/', '/privacy'], ['/feed/', '/blog']].forEach(([a, b]) => add(a, b));
+  rules.push(`${enc('/category/')}* /blog 301`, `${enc('/cat-pro/')}* /projects 301`, '/category/* /blog 301', '/cat-pro/* /projects 301', '/index.html / 301');
+  fs.writeFileSync(path.join(DIST, '_redirects'), [...new Set(rules)].join('\n') + '\n');
+
+  // כותרות אבטחה ומטמון
+  fs.writeFileSync(path.join(DIST, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/opt/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=604800
+/videos/*
+  Cache-Control: public, max-age=604800
+`);
+  console.log('dist:', pages.length, 'pages,', refs.size, 'files,', rules.length, 'redirects');
+}

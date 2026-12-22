@@ -1,4 +1,4 @@
-/* התנהגות האתר — מתוך קובץ העיצוב המקורי, עם הגנות לעמודים בלי פתיחה */
+/* התנהגות האתר - מתוך קובץ העיצוב המקורי, עם הגנות לעמודים בלי פתיחה */
 (function(){
   var root=document.documentElement, page=document.getElementById('ct-page');
   if(!page) return;
@@ -131,12 +131,19 @@
       var ok=true,first=null;
       [].forEach.call(form.querySelectorAll('.ct-field input'),function(inp){if(!check(inp)){ok=false;first=first||inp}});
       if(!ok){first.focus({preventScroll:true});return}
-      var btn=form.querySelector('button[type=submit]'); btn.classList.add('is-loading');
-      /* כאן מחברים שליחה אמיתית (Webhook / Make / אלמנטור). ראו CT_FORM_ENDPOINT */
+      var btn=form.querySelector('button[type=submit]'); if(btn.disabled) return;
+      var errBox=form.querySelector('.ct-form__err-msg'); if(errBox) errBox.hidden=true;
+      btn.classList.add('is-loading'); btn.disabled=true;
+      /* שליחה: בהפקה (Cloudflare) CT_FORM_ENDPOINT = /api/form, שמעביר את הפנייה לחיה במייל (functions/api/form.js).
+         בתצוגה המקדימה אין יעד, ומוצגת רק הודעת התודה */
       var endpoint=window.CT_FORM_ENDPOINT;
-      var finish=function(){btn.classList.remove('is-loading');wrap.style.minHeight=wrap.offsetHeight+'px';wrap.classList.add('is-sent');};
+      var finish=function(){btn.classList.remove('is-loading');btn.disabled=false;wrap.style.minHeight=wrap.offsetHeight+'px';wrap.classList.add('is-sent');};
+      var fail=function(){btn.classList.remove('is-loading');btn.disabled=false;if(errBox){errBox.textContent='השליחה לא הצליחה. נסו שוב בעוד רגע, או פנו אלינו ישירות בטלפון או בוואטסאפ.';errBox.hidden=false;}};
+      var val=function(n){var el=form.querySelector('[name="'+n+'"]');return el?el.value.trim():''};
+      var type=form.querySelector('input[name="type"]:checked');
       if(endpoint){
-        fetch(endpoint,{method:'POST',body:new FormData(form)}).then(finish,finish);
+        fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'יצירת קשר',page:location.pathname,name:val('name'),phone:val('phone'),email:val('email'),message:val('message'),type:type?type.value:''})})
+          .then(function(r){if(!r.ok) throw new Error(r.status); finish();}).catch(fail);
       } else setTimeout(finish,600);
     });
   }
@@ -310,7 +317,7 @@
     });
   }
 
-  /* כפתורים: אפקט "מגנטי" (תזוזה לכיוון העכבר) הוסר — נשאר רק מילוי הצבע במעבר עכבר */
+  /* כפתורים: אפקט "מגנטי" (תזוזה לכיוון העכבר) הוסר - נשאר רק מילוי הצבע במעבר עכבר */
 
   /* ---------- סמן מותאם ---------- */
   var dot=page.querySelector('.ct-cursor'), ring=page.querySelector('.ct-cursor-ring');

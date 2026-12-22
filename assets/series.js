@@ -96,14 +96,17 @@
       var mail = input.value.trim();
       mark(!ok(mail));
       if (!ok(mail)) { input.focus(); return; }
-      var data = { form: 'סדרת הסרטונים במתנה', submittedAt: new Date().toISOString(), email: mail, place: form.getAttribute('data-form') };
+      var mk = $('input[name="marketing"]', form);
+      var data = { form: 'סדרת הסרטונים במתנה', submittedAt: new Date().toISOString(), email: mail, place: form.getAttribute('data-form'), marketing: !!(mk && mk.checked) };
+      var errBox = $('.ct-form__err-msg', form); if (errBox) errBox.hidden = true;
       window.CT_LAST_SERIES = data;
       var finish = function () { $$('.vs-form').forEach(function (f) { f.hidden = true; f.nextElementSibling.hidden = false; }); form.nextElementSibling.focus({ preventScroll: true }); };
       if (!window.CT_FORM_ENDPOINT) { finish(); return; }
+      if (btn.disabled) return;
       btn.disabled = true;
       fetch(window.CT_FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
-        .catch(function () { btn.disabled = false; alert('משהו השתבש בשליחה. נסו שוב, או כתבו לנו בוואטסאפ.'); });
+        .catch(function () { btn.disabled = false; if (errBox) { errBox.textContent = 'השליחה לא הצליחה. נסו שוב בעוד רגע, או כתבו לנו בוואטסאפ.'; errBox.hidden = false; } });
     });
   });
 })();

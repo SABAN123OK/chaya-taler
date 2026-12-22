@@ -503,10 +503,10 @@ async function gate(msg) {
 function setup() {
   var tk = el('input', { class: 'ad-in', type: 'password', autocomplete: 'off', dir: 'ltr', id: 'tk' }), p1 = el('input', { class: 'ad-in', type: 'password', autocomplete: 'new-password', id: 'p1' }), p2 = el('input', { class: 'ad-in', type: 'password', autocomplete: 'new-password', id: 'p2' });
   var err = el('p', { class: 'ad-err', role: 'alert' });
-  var link = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('chaya-site-admin') + '&description=' + encodeURIComponent('עמוד הניהול של אתר חיה טאלר') + '&target_name=' + OWNER + '&expires_in=none&contents=write&actions=read';
+  var link = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('chaya-site-admin') + '&description=' + encodeURIComponent('עמוד הניהול של אתר חיה טאלר') + '&target_name=' + OWNER + '&expires_in=366&contents=write&actions=read';
   var go = async function (e) {
     e.preventDefault(); err.textContent = '';
-    if (p1.value.length < 8) return err.textContent = 'הסיסמה צריכה להיות באורך 8 תווים לפחות';
+    if (p1.value.length < 16) return err.textContent = 'הסיסמה צריכה להיות באורך 16 תווים לפחות. הכי פשוט: משפט של 4-5 מילים';
     if (p1.value !== p2.value) return err.textContent = 'הסיסמאות לא זהות';
     var done = busy('בודקת את המפתח…');
     try {

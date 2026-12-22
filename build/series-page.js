@@ -1,10 +1,10 @@
 // =========================================================
 // דף נחיתה למשפצים: "סדרת הסרטונים במתנה" (series.html)
-// לא בתפריט ולא מקושר מהאתר — רק מקישור שחיה מפיצה. התוכן ב-build/series-data.js
+// לא בתפריט ולא מקושר מהאתר - רק מקישור שחיה מפיצה. התוכן ב-build/series-data.js
 // הבסיס (גריד, כותרות, כפתורים, אנימציות) משותף לדף הפרוגרמה: assets/program.css + program-anim.*
 // הייחודי לדף הזה: assets/series.css + series.js · קטעי הווידאו: videos/series/
 // =========================================================
-module.exports = function buildSeries({ head, S, ARROW, ASSET_V }) {
+module.exports = function buildSeries({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
   const P = require('./series-data.js');
   const num = (i) => String(i + 1).padStart(2, '0');
   const go = (label, cls = 'ct-btn--solid') => `<a class="ct-btn ${cls}" href="#get"><span class="ct-btn__label">${label}</span>${ARROW}</a>`;
@@ -19,12 +19,14 @@ module.exports = function buildSeries({ head, S, ARROW, ASSET_V }) {
           <button class="ct-btn ${light ? 'ct-btn--light' : 'ct-btn--solid'}" type="submit"><span class="ct-btn__label">${btn}</span>${ARROW}</button>
         </div>
         <p class="vs-form__err" id="vs-err-${id}" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
-        <p class="vs-form__note">המייל ישמש לשליחת הסדרה. <a href="privacy.html">מדיניות פרטיות</a></p>
+        <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1"><span>אשמח לקבל מחיה גם טיפים ועדכונים במייל (לא חובה, אפשר להסיר בכל עת)</span></label>
+        <p class="ct-form__err-msg" role="alert" hidden></p>
+        <p class="vs-form__note">המייל ישמש לשליחת הסדרה, ולטיפים רק אם סימנתם. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="vs-done" role="status" aria-live="polite" tabindex="-1" hidden><strong>תודה!</strong><span>הפרק הראשון בדרך אליכם.</span></div>`;
 
   const miniHead = `<header class="ct-pg-head">
-  <a class="ct-pg-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב — לאתר"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
+  <a class="ct-pg-head__logo" href="index.html" aria-label="טאלר אדריכלות ועיצוב - לאתר"><img src="images/logo-taler.png" alt="TALER Architecture &amp; Design" width="353" height="154"></a>
   <a class="ct-pg-head__cta" href="#get">לקבלת הסדרה במתנה</a>
 </header>`;
   const top = head('סדרת סרטונים במתנה למשפצים ולבונים | חיה טאלר', 'סדרת סרטונים בלעדית למניעת טעויות יקרות בשיפוץ ובנייה. שלושה פרקים ממוקדים של חיה טאלר, אדריכלות ועיצוב פנים, במתנה ישר לתיבת המייל.', 'series.html')
@@ -139,7 +141,7 @@ module.exports = function buildSeries({ head, S, ARROW, ASSET_V }) {
     </div>
   </section>
 
-  <footer class="ct-pg-foot"><p>© ${new Date().getFullYear()} חיה טאלר — אדריכלות ועיצוב פנים</p><p><a href="tel:${S.phoneIntl}">${S.phone}</a> · <a href="mailto:${S.email}">${S.email}</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p></footer>
+  <footer class="ct-pg-foot"><p>© ${new Date().getFullYear()} חיה טאלר - אדריכלות ועיצוב פנים</p><p><a href="tel:${S.phoneIntl}">${S.phone}</a> · <a href="mailto:${S.email}">${S.email}</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p></footer>
 
   <div class="ct-pg-bar"><span>סדרת הסרטונים <strong>במתנה</strong></span><a href="#get">לקבלת הסדרה</a></div>
 </main>

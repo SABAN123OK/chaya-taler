@@ -35,7 +35,7 @@
     // במחשב: בראש העמוד התפריט פתוח; אחרי גלילה הוא מתחלף בכפתור המבורגר
     var compact = y > 80;
     if (!compact && desk.matches && head.classList.contains('is-open')) setOpen(false);
-    // מעבר בין תפריט פתוח למצב מקוצר — בלי אנימציה, כדי שהחלונית הצדדית לא "תקפוץ" ותחליק החוצה בגלילה הראשונה
+    // מעבר בין תפריט פתוח למצב מקוצר - בלי אנימציה, כדי שהחלונית הצדדית לא "תקפוץ" ותחליק החוצה בגלילה הראשונה
     if (compact !== head.classList.contains('is-compact')) {
       head.classList.add('is-switching');
       head.classList.toggle('is-compact', compact);
@@ -47,13 +47,13 @@
   onScroll();
 })();
 
-/* רוחב פס הגלילה — כדי ששולי מסך הפתיחה יהיו בדיוק 2.5% מרוחב המסך הנראה */
+/* רוחב פס הגלילה - כדי ששולי מסך הפתיחה יהיו בדיוק 2.5% מרוחב המסך הנראה */
 (function(){
   function setSbw(){ document.documentElement.style.setProperty('--sbw', (window.innerWidth - document.documentElement.clientWidth) + 'px'); }
   setSbw(); window.addEventListener('resize', setSbw); window.addEventListener('load', setSbw);
 })();
 
-/* לקוחות מספרים: "להמשך ההמלצה" — פותח את הטקסט המלא; הכפתור מוצג רק כשהטקסט באמת נחתך */
+/* לקוחות מספרים: "להמשך ההמלצה" - פותח את הטקסט המלא; הכפתור מוצג רק כשהטקסט באמת נחתך */
 (function(){
   var cards=document.querySelectorAll('.ct-tcard'); if(!cards.length) return;
   [].forEach.call(cards,function(card){
