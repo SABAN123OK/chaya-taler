@@ -147,7 +147,6 @@ function footer() {
         <p class="ct-foot__h">יצירת קשר</p>
         <a href="tel:${S.phoneIntl}" class="ct-foot__ph">${S.phone}</a>
         <a href="mailto:${S.email}">${S.email}</a>
-        <a href="${S.whatsapp}" target="_blank" rel="noopener">וואטסאפ</a>
       </div>
     </div>
     <div class="ct-foot__bar">
@@ -583,7 +582,7 @@ function buildViz() {
 // =========================================================
 function buildContact() {
   return head('יצירת קשר | חיה טאלר, מעצבת פנים בירושלים', `רוצים לתכנן או לעצב את הבית? צרו קשר עם חיה טאלר, מעצבת פנים בירושלים. טלפון ${S.phone}, מייל ${S.email}.`, 'contact.html') + pageOpen()
-    + ph({ kicker: 'יצירת קשר', big: "LET'S<br><span>TALK</span>", lead: '<p>רוצה לדבר איתי על הפרויקט שלך? מזמינה אותך למלא את הטופס, להתקשר או לשלוח הודעה, ואחזור אליך בהקדם.</p>' })
+    + ph({ kicker: 'יצירת קשר', big: "LET'S<br><span>TALK</span>", lead: '<p>רוצה לדבר איתי על הפרויקט שלך? מזמינה אותך למלא את הטופס, להתקשר או לכתוב לי במייל, ואחזור אליך בהקדם.</p>' })
     + CONTACT_SIMPLE() + pageClose(); // בלי האזור "הבית שלכם ראוי..." בעמוד הזה (בקשת הלקוחה)
 }
 // עמוד יצירת קשר: טופס פנייה פשוט (שם, טלפון, נושא, הודעה) + קולאז' 6 תמונות מעבודות הסטודיו
@@ -607,7 +606,6 @@ ${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-col
         <div class="ct-contact-list ct-cform__contacts">
           <a href="tel:${S.phoneIntl}"><small>טלפון</small><strong>${S.phone}</strong></a>
           <a href="mailto:${S.email}"><small>אימייל</small><strong>${S.email}</strong></a>
-          <a href="${S.whatsapp}" target="_blank" rel="noopener"><small>וואטסאפ</small><strong>שליחת הודעה</strong></a>
         </div>
         <div class="ct-form-wrap ct-cform__wrap">
           <form class="ct-form" novalidate action="#" method="post">
