@@ -1,5 +1,26 @@
 [
  {
+  "id": 1985,
+  "title": "עיצוב מרכז יום שיח סוד",
+  "type": "business",
+  "hidden": false,
+  "date": "2026-12-29",
+  "categories": [
+   "אדריכלות ועיצוב פנים"
+  ],
+  "cover": "images/opt/umy7w6hhp26c-1868.webp",
+  "intro": "עיצוב שמרחיב את הלב בכמעט אפס חומרים ועבודה",
+  "sections": [
+   {
+    "image": "images/opt/umy7w65bcp9o-1868.webp",
+    "text": "-------------------------------------------------------"
+   }
+  ],
+  "suppliersTitle": "קרדיטים לספקים",
+  "suppliers": [],
+  "quote": ""
+ },
+ {
   "id": 1984,
   "title": "שלושה עמודים וקורה, ואף אחד לא רואה אותם",
   "type": "private",
