@@ -6,7 +6,7 @@
 (function () {
 'use strict';
 var OWNER = 'SABAN123OK', REPO = 'chaya-taler', BRANCH = 'main', KEY_PATH = 'data/admin-key.json';
-var LIVE = 'https://saban123ok.github.io/chaya-taler/';
+var LIVE = 'https://taler-arc.com/';
 var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
 var app = document.getElementById('app');
 /* מצב בדיקה מקומי (localhost/admin.html?local): קורא את הקבצים מהתיקייה ולא שומר כלום */
@@ -276,7 +276,7 @@ function list() {
     rc(box);
     if (!arr.length) box.appendChild(el('div', { class: 'ad-empty', text: 'עדיין אין כאן כלום. לחצו על "הוספה".' }));
     arr.forEach(function (it, i) {
-      var url = LIVE + (isP ? 'project-' : 'post-') + it.id + '.html';
+      var url = LIVE + (isP ? 'project-' : 'post-') + it.id;
       box.appendChild(el('article', { class: 'ad-row' },
         it.cover ? el('img', { class: 'ad-row__img', src: preview(it.cover), alt: '', loading: 'lazy' }) : el('div', { class: 'ad-row__img' }),
         el('div', { class: 'ad-row__main' }, el('p', { class: 'ad-row__t' }, it.title || '(בלי כותרת)',
@@ -464,7 +464,7 @@ function editQuestionnaire() {
           fText('הסבר בראש החלק', pt, 'intro', { multi: true, rows: 2, hint: 'לא חובה' }),
           el('span', { class: 'ad-label', text: 'שאלות' }), repeater(pt.qs, qEditor, function () { return { name: '', label: '', type: 'text', req: false }; }, { name: 'שאלה', add: 'הוספת שאלה' }));
       }, function () { return { label: 'PART 0' + (Q.parts.length), title: '', intro: '', qs: [] }; }, { name: 'חלק', add: 'הוספת חלק' })));
-  shell([el('div', { class: 'ad-head' }, el('h2', { text: 'שאלון התאמה' }), el('a', { class: 'ad-btn ad-btn--sm ad-btn--ghost', href: LIVE + 'questionnaire.html', target: '_blank', rel: 'noopener', text: 'צפייה בשאלון' })),
+  shell([el('div', { class: 'ad-head' }, el('h2', { text: 'שאלון התאמה' }), el('a', { class: 'ad-btn ad-btn--sm ad-btn--ghost', href: LIVE + 'questionnaire', target: '_blank', rel: 'noopener', text: 'צפייה בשאלון' })),
     el('p', { class: 'ad-help', text: 'שימו לב: שינוי של שאלה קיימת משנה גם את מה שנשלח לחיה בתשובות הבאות.' }), form],
     el('button', { class: 'ad-btn ad-btn--gold', type: 'button', text: 'שמירה ופרסום', onclick: async function () {
       var bad = Q.parts.some(function (pt) { return pt.qs.some(function (q) { return !String(q.label).trim() || (q.type === 'radio' && !(q.opts || []).length); }); });
