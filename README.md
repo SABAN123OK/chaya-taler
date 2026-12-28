@@ -69,9 +69,8 @@
 - **הגדרת הפרויקט ב-Cloudflare:** Workers & Pages → Create → Pages → חיבור למאגר `chaya-taler`.
   - Build command: `node build/build-site.js --prod`
   - Output directory: `dist`
-- **הטפסים** נשלחים דרך `functions/api/form.js`, שמעביר כל פנייה לחיה במייל דרך Resend. נרשמות לסדרת הסרטונים נוספות גם למערכת הדיוור. משתני הסביבה מפורטים בראש הקובץ:
+- **הטפסים** נשלחים דרך `functions/api/form.js`, שמעביר כל פנייה לחיה במייל דרך Resend. מי שנרשם לסדרת הסרטונים נוסף גם לרשימה "סדרת סרטונים" ברב מסר (המערכת הישנה, טופס 2901393). אם ההוספה נכשלת, חיה מקבלת מייל להוסיף ידנית. משתני הסביבה מפורטים בראש הקובץ:
   - `RESEND_API_KEY`
   - `FORM_TO`
   - `FORM_FROM`
-  - `MAILING_*`
 - **הדומיין:** Custom domains → `taler-arc.com` וגם `www.taler-arc.com`.

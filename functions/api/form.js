@@ -1,18 +1,16 @@
 // Cloudflare Pages Function: POST /api/form
 // כל הטפסים באתר (יצירת קשר, שאלון התאמה, הצצה לפרוגרמה, סדרת הסרטונים) שולחים לכאן JSON.
-// הפנייה נשלחת לחיה במייל דרך Resend. נרשמות לסדרת הסרטונים נוספות גם למערכת הדיוור (Supabase), אם הוגדרה.
+// הפנייה נשלחת לחיה במייל דרך Resend. מי שנרשם לסדרת הסרטונים נוסף גם לרשימה "סדרת סרטונים" ברב מסר.
 //
 // משתני סביבה (Cloudflare > Workers & Pages > הפרויקט > Settings > Variables and Secrets):
 //   RESEND_API_KEY        (סוד)  מפתח API של Resend
 //   FORM_TO                      לאן נשלחות הפניות, למשל המייל של חיה. אפשר כמה כתובות מופרדות בפסיק
 //   FORM_FROM                    שולח מדומיין מאומת ב-Resend, למשל: אתר חיה טאלר <site@taler-arc.com>
 //   ALLOWED_HOSTS                (רשות) דומיינים שמהם מותר לשלוח. ברירת מחדל: taler-arc.com, www.taler-arc.com ו-*.pages.dev
-// מערכת הדיוור (רשות; בלעדיהם רק המייל לחיה נשלח):
-//   MAILING_SUPABASE_URL         כתובת פרויקט ה-Supabase של מערכת הדיוור
-//   MAILING_SUPABASE_KEY  (סוד)  מפתח service_role של אותו פרויקט
-//   MAILING_LIST_SERIES          מזהה (uuid) של הרשימה "סדרת הסרטונים"
-//   MAILING_LIST_NEWS            מזהה (uuid) של רשימת הטיפים והעדכונים (רק למי שסימנה הסכמה)
+//   RESPONDER_FORM_ID            (רשות) מזהה טופס ההרשמה ברב מסר. ברירת מחדל: "דף נחיתה - סדרת סרטונים" (לא סודי)
 
+const SERIES = 'סדרת הסרטונים במתנה';
+const RESPONDER_FORM_ID = '2901393';
 const FORMS = new Set(['יצירת קשר', 'שאלון התאמה', 'הצצה לפרוגרמה', 'סדרת הסרטונים במתנה']);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_BYTES = 60000;
@@ -44,9 +42,13 @@ function emailHtml(d) {
   return `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p>פנייה חדשה מהאתר:</p><table cellspacing="0" style="border-collapse:collapse;border:1px solid #dde3e1">${rows.join('')}</table></div>`;
 }
 
-async function sendMail(env, d) {
+function sendMail(env, d) {
   const subject = { 'יצירת קשר': 'פנייה חדשה מהאתר', 'שאלון התאמה': 'שאלון התאמה חדש', 'הצצה לפרוגרמה': 'בקשת הצצה לפרוגרמה', 'סדרת הסרטונים במתנה': 'נרשמה חדשה לסדרת הסרטונים' }[d.form];
   const who = d.name || d.family || d.email || '';
+  return send(env, d, who ? `${subject}: ${who}` : subject, emailHtml(d));
+}
+
+async function send(env, d, subject, html) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
@@ -54,30 +56,34 @@ async function sendMail(env, d) {
       from: env.FORM_FROM,
       to: env.FORM_TO.split(',').map((s) => s.trim()).filter(Boolean),
       reply_to: EMAIL_RE.test(d.email || '') ? d.email : undefined,
-      subject: who ? `${subject}: ${who}` : subject,
-      html: emailHtml(d),
+      subject,
+      html,
     }),
   });
   if (!res.ok) throw new Error('resend ' + res.status + ' ' + (await res.text()).slice(0, 300));
 }
 
-// מערכת הדיוור: create_contact_with_lists (supabase/migrations/0009 בפרויקט "מערכת דיוור שלי")
-async function addToMailing(env, d) {
-  if (!env.MAILING_SUPABASE_URL || !env.MAILING_SUPABASE_KEY || !env.MAILING_LIST_SERIES) return;
-  const lists = [env.MAILING_LIST_SERIES, ...(d.marketing && env.MAILING_LIST_NEWS ? [env.MAILING_LIST_NEWS] : [])];
-  const email = d.email.trim().toLowerCase();
-  const res = await fetch(`${env.MAILING_SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/create_contact_with_lists`, {
+// הרשמה לרשימה ברב מסר, דרך טופס ההרשמה של הרשימה. רב מסר מחזיר 200 גם בשגיאה, לכן בודקים את הדף עצמו.
+async function addToResponder(env, d) {
+  const res = await fetch('https://subscribe.responder.co.il', {
     method: 'POST',
-    headers: { apikey: env.MAILING_SUPABASE_KEY, Authorization: `Bearer ${env.MAILING_SUPABASE_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      p_contact: { name: d.name || email.split('@')[0], email, source: 'website', tags: ['chaya-taler', 'series', ...(d.marketing ? ['marketing-consent'] : [])] },
-      p_list_ids: lists,
-    }),
+    redirect: 'manual',
+    signal: AbortSignal.timeout(25000),
+    body: new URLSearchParams({ 'fields[subscribers_email]': d.email, form_id: env.RESPONDER_FORM_ID || RESPONDER_FORM_ID, encoding: 'utf-8' }),
   });
-  if (res.ok) return;
+  if (res.status >= 300 && res.status < 400) return;
   const text = await res.text();
-  if (text.includes('EMAIL_ALREADY_EXISTS')) return; // כבר רשומה. חיה מקבלת בכל זאת את המייל
-  throw new Error('mailing ' + res.status + ' ' + text.slice(0, 300));
+  if (!res.ok || /<title>[^<]*שגיאה|images\/stop\.gif/.test(text)) throw new Error('responder ' + res.status + ' ' + ((text.match(/<h3>[\s\S]*?<p>([^<]*)/) || [])[1] || ''));
+}
+
+// רץ ברקע, אחרי שהגולש כבר קיבל תשובה. נכשל? חיה מקבלת מייל להוסיף ידנית, כדי שאף נרשמת לא תלך לאיבוד.
+async function subscribe(env, d) {
+  try {
+    await addToResponder(env, d);
+  } catch (e) {
+    console.log('responder failed:', e.message);
+    await send(env, d, `להוסיף ידנית לרב מסר: ${d.email}`, `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p>הנרשמת <b>${esc(d.email)}</b> לא נוספה אוטומטית לרשימה "סדרת סרטונים" ברב מסר.</p><p>כדי שתקבל את הסדרה, צריך להוסיף אותה שם ידנית: נרשמים &gt; הוספת נרשם.</p><p style="color:#777">${esc(e.message)}</p></div>`);
+  }
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
@@ -100,7 +106,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     console.log('form mail failed:', e.message);
     return json(502, { ok: false, error: 'send' });
   }
-  if (d.form === 'סדרת הסרטונים במתנה') waitUntil(addToMailing(env, d).catch((e) => console.log('mailing failed:', e.message)));
+  if (d.form === SERIES) waitUntil(subscribe(env, d).catch((e) => console.log('alert failed:', e.message)));
   return json(200, { ok: true });
 }
 
