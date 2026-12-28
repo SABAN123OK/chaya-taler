@@ -106,7 +106,7 @@
       btn.disabled = true;
       fetch(window.CT_FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
-        .catch(function () { btn.disabled = false; if (errBox) { errBox.textContent = 'השליחה לא הצליחה. נסו שוב בעוד רגע, או כתבו לנו בוואטסאפ.'; errBox.hidden = false; } });
+        .catch(function () { btn.disabled = false; if (errBox) { errBox.textContent = 'השליחה לא הצליחה. נסו שוב בעוד רגע, או כתבו לנו במייל.'; errBox.hidden = false; } });
     });
   });
 })();

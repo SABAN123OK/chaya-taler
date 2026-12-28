@@ -138,7 +138,7 @@
          בתצוגה המקדימה אין יעד, ומוצגת רק הודעת התודה */
       var endpoint=window.CT_FORM_ENDPOINT;
       var finish=function(){btn.classList.remove('is-loading');btn.disabled=false;wrap.style.minHeight=wrap.offsetHeight+'px';wrap.classList.add('is-sent');};
-      var fail=function(){btn.classList.remove('is-loading');btn.disabled=false;if(errBox){errBox.textContent='השליחה לא הצליחה. נסו שוב בעוד רגע, או פנו אלינו ישירות בטלפון או בוואטסאפ.';errBox.hidden=false;}};
+      var fail=function(){btn.classList.remove('is-loading');btn.disabled=false;if(errBox){errBox.textContent='השליחה לא הצליחה. נסו שוב בעוד רגע, או פנו אלינו ישירות בטלפון או במייל.';errBox.hidden=false;}};
       var val=function(n){var el=form.querySelector('[name="'+n+'"]');return el?el.value.trim():''};
       var type=form.querySelector('input[name="type"]:checked');
       if(endpoint){

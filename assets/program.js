@@ -42,7 +42,7 @@
         btn.classList.add('is-loading'); btn.disabled = true;
         fetch(window.CT_FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
           .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
-          .catch(function () { btn.classList.remove('is-loading'); btn.disabled = false; if (errBox) { errBox.textContent = 'השליחה לא הצליחה. נסי שוב בעוד רגע, או כתבי לנו בוואטסאפ.'; errBox.hidden = false; } });
+          .catch(function () { btn.classList.remove('is-loading'); btn.disabled = false; if (errBox) { errBox.textContent = 'השליחה לא הצליחה. נסי שוב בעוד רגע, או כתבי לנו במייל.'; errBox.hidden = false; } });
       } else {
         finish();
       }
