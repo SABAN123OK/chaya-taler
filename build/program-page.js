@@ -4,8 +4,8 @@
 // עיצוב: assets/program.css · אנימציות: assets/program-anim.css + program-anim.js · טופס: assets/program.js
 // =========================================================
 
-// קישור התשלום: כשחיה תשלח - להדביק כאן. ריק = הכפתורים פותחים וואטסאפ עם הודעה מוכנה.
-const PROGRAM_PAY_URL = '';
+// קישור התשלום (Sumit). ריק = הכפתורים פותחים וואטסאפ עם הודעה מוכנה. המחיר שם צריך להיות זהה ל-price ב-program-data.js.
+const PROGRAM_PAY_URL = 'https://pay.sumit.co.il/oluow/1b376gn/1b376go/payment/';
 
 module.exports = function buildProgram({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
   const P = require('./program-data.js');
