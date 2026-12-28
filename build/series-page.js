@@ -4,7 +4,7 @@
 // הבסיס (גריד, כותרות, כפתורים, אנימציות) משותף לדף הפרוגרמה: assets/program.css + program-anim.*
 // הייחודי לדף הזה: assets/series.css + series.js · קטעי הווידאו: videos/series/
 // =========================================================
-module.exports = function buildSeries({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
+module.exports = function buildSeries({ head, S, ARROW, ASSET_V, HONEYPOT, YEAR }) {
   const P = require('./series-data.js');
   const num = (i) => String(i + 1).padStart(2, '0');
   const go = (label, cls = 'ct-btn--solid') => `<a class="ct-btn ${cls}" href="#get"><span class="ct-btn__label">${label}</span>${ARROW}</a>`;
@@ -19,9 +19,11 @@ module.exports = function buildSeries({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
           <button class="ct-btn ${light ? 'ct-btn--light' : 'ct-btn--solid'}" type="submit"><span class="ct-btn__label">${btn}</span>${ARROW}</button>
         </div>
         <p class="vs-form__err" id="vs-err-${id}" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
-        <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1"><span>אשמח לקבל מחיה גם טיפים ועדכונים במייל (לא חובה, אפשר להסיר בכל עת)</span></label>
+        <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1" required aria-describedby="vs-cerr-${id}"><span>אני רוצה לקבל במייל את סדרת הסרטונים, וגם טיפים, עדכונים והצעות מחיה טאלר. אפשר להסיר בכל עת. (שדה חובה)</span></label>
+        <p class="vs-form__err vs-form__cerr" id="vs-cerr-${id}" role="alert" hidden>כדי להירשם צריך לסמן את האישור</p>
+        ${HONEYPOT}
         <p class="ct-form__err-msg" role="alert" hidden></p>
-        <p class="vs-form__note">המייל ישמש לשליחת הסדרה, ולטיפים רק אם סימנתם. <a href="privacy.html">מדיניות פרטיות</a></p>
+        <p class="vs-form__note">המייל ישמש רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="vs-done" role="status" aria-live="polite" tabindex="-1" hidden><strong>תודה!</strong><span>הפרק הראשון בדרך אליכם.</span></div>`;
 
@@ -141,7 +143,7 @@ module.exports = function buildSeries({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
     </div>
   </section>
 
-  <footer class="ct-pg-foot"><p>© ${new Date().getFullYear()} חיה טאלר - אדריכלות ועיצוב פנים</p><p><a href="tel:${S.phoneIntl}">${S.phone}</a> · <a href="mailto:${S.email}">${S.email}</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p></footer>
+  <footer class="ct-pg-foot"><p>© ${YEAR} חיה טאלר - אדריכלות ועיצוב פנים</p><p><a href="tel:${S.phoneIntl}">${S.phone}</a> · <a href="mailto:${S.email}">${S.email}</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p></footer>
 
   <div class="ct-pg-bar"><span>סדרת הסרטונים <strong>במתנה</strong></span><a href="#get">לקבלת הסדרה</a></div>
 </main>

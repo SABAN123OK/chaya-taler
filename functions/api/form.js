@@ -1,19 +1,44 @@
 // Cloudflare Pages Function: POST /api/form
-// כל הטפסים באתר (יצירת קשר, שאלון התאמה, הצצה לפרוגרמה, סדרת הסרטונים) שולחים לכאן JSON.
+// כל הטפסים באתר (יצירת קשר, שאלון התאמה, סדרת הסרטונים) שולחים לכאן JSON.
 // הפנייה נשלחת לחיה במייל דרך Resend. מי שנרשם לסדרת הסרטונים נוסף גם לרשימה "סדרת סרטונים" ברב מסר.
 //
 // משתני סביבה (Cloudflare > Workers & Pages > הפרויקט > Settings > Variables and Secrets):
 //   RESEND_API_KEY        (סוד)  מפתח API של Resend
 //   FORM_TO                      לאן נשלחות הפניות, למשל המייל של חיה. אפשר כמה כתובות מופרדות בפסיק
 //   FORM_FROM                    שולח מדומיין מאומת ב-Resend, למשל: אתר חיה טאלר <site@taler-arc.com>
-//   ALLOWED_HOSTS                (רשות) דומיינים שמהם מותר לשלוח. ברירת מחדל: taler-arc.com, www.taler-arc.com ו-*.pages.dev
+//   ALLOWED_HOSTS                (רשות) דומיינים שמהם מותר לשלוח. ברירת מחדל: taler-arc.com, www.taler-arc.com וכתובות הפרויקט ב-chaya-taler.pages.dev
 //   RESPONDER_FORM_ID            (רשות) מזהה טופס ההרשמה ברב מסר. ברירת מחדל: "דף נחיתה - סדרת סרטונים" (לא סודי)
 
 const SERIES = 'סדרת הסרטונים במתנה';
 const RESPONDER_FORM_ID = '2901393';
-const FORMS = new Set(['יצירת קשר', 'שאלון התאמה', 'הצצה לפרוגרמה', 'סדרת הסרטונים במתנה']);
+const FORMS = new Set(['יצירת קשר', 'שאלון התאמה', 'סדרת הסרטונים במתנה']);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_BYTES = 60000;
+// הגנה מספאם: שדה מלכודת, זמן מילוי מינימלי, קישורים, והגבלת כמות לכל כתובת IP.
+// פנייה שנחסמת מקבלת שגיאה גלויה (עם הטלפון והמייל), כדי שפנייה אמיתית לא תיעלם בשקט.
+const MIN_MS = 2500, MAX_SENDS = 5, WINDOW_S = 600;
+const URL_RE = /https?:\/\/|www\./gi;
+const links = (s) => (String(s ?? '').match(URL_RE) || []).length;
+function looksLikeSpam(d) {
+  if (d.extra) return true;
+  if (!(typeof d.ms === 'number' && d.ms >= MIN_MS)) return true;
+  if (links(d.name) || links(d.family) || links(d.phone)) return true;
+  return links(d.message) > 3;
+}
+// עד 5 שליחות ב-10 דקות מאותה כתובת. הכתובת נשמרת מקודדת (SHA-256) במטמון של Cloudflare, ונמחקת מעצמה. תקלה במטמון לא חוסמת אף אחד.
+async function tooMany(request) {
+  try {
+    const ip = request.headers.get('CF-Connecting-IP');
+    if (!ip) return false;
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ct-form:' + ip)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const key = new Request(new URL('/api/form-limit/' + hash, request.url).href), now = Date.now();
+    const hit = await caches.default.match(key);
+    const sent = (hit ? await hit.json() : []).filter((t) => now - t < WINDOW_S * 1000);
+    if (sent.length >= MAX_SENDS) return true;
+    await caches.default.put(key, new Response(JSON.stringify([...sent, now]), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${WINDOW_S}` } }));
+  } catch (e) { console.log('rate limit skipped:', e.message); }
+  return false;
+}
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -25,7 +50,7 @@ function hostAllowed(request, env) {
   let host;
   try { host = new URL(origin).hostname; } catch { return false; }
   const list = (env.ALLOWED_HOSTS || 'taler-arc.com,www.taler-arc.com').split(',').map((h) => h.trim()).filter(Boolean);
-  return list.includes(host) || host.endsWith('.pages.dev');
+  return list.includes(host) || host === 'chaya-taler.pages.dev' || host.endsWith('.chaya-taler.pages.dev');
 }
 
 function emailHtml(d) {
@@ -43,7 +68,7 @@ function emailHtml(d) {
 }
 
 function sendMail(env, d) {
-  const subject = { 'יצירת קשר': 'פנייה חדשה מהאתר', 'שאלון התאמה': 'שאלון התאמה חדש', 'הצצה לפרוגרמה': 'בקשת הצצה לפרוגרמה', 'סדרת הסרטונים במתנה': 'נרשמה חדשה לסדרת הסרטונים' }[d.form];
+  const subject = { 'יצירת קשר': 'פנייה חדשה מהאתר', 'שאלון התאמה': 'שאלון התאמה חדש', 'סדרת הסרטונים במתנה': 'נרשמה חדשה לסדרת הסרטונים' }[d.form];
   const who = d.name || d.family || d.email || '';
   return send(env, d, who ? `${subject}: ${who}` : subject, emailHtml(d));
 }
@@ -98,7 +123,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (d.email && !EMAIL_RE.test(d.email)) return json(400, { ok: false, error: 'email' });
   if (d.form === 'סדרת הסרטונים במתנה' && !d.email) return json(400, { ok: false, error: 'email' });
   if (d.form !== 'סדרת הסרטונים במתנה' && !d.phone && !d.email) return json(400, { ok: false, error: 'contact' });
+  if (looksLikeSpam(d)) return json(400, { ok: false, error: 'spam' });
   d.marketing = d.marketing === true;
+  if (d.form === SERIES && !d.marketing) return json(400, { ok: false, error: 'consent' }); // אישור הדיוור הוא שדה חובה
+  if (await tooMany(request)) return json(429, { ok: false, error: 'rate' });
 
   try {
     await sendMail(env, d);

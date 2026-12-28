@@ -1254,3 +1254,17 @@ html body .ct-page.ct-six .ct-post__title{line-height:1.1;text-wrap:balance}
 @media (max-width:1099.98px){
   html body .ct-page.ct-six .ct-post__link{grid-template-areas:"thumb cat" "title title";align-items:center;row-gap:14px}
 }
+
+/* ---------- נייד: בלי מסך טעינה ובלי אנימציית כניסה, התוכן מופיע מיד (בקשת הלקוחה) ---------- */
+@media (max-width:767.98px){
+  .ct-motion .ct-loader{display:none}
+  .ct-motion .ct-hero .ct-slides,.ct-motion .ct-hero .ct-rise,.ct-motion .ct-hero [data-intro]{opacity:1;transform:none;filter:none;transition:none}
+  .ct-motion .ct-hero .ct-frame-line rect{stroke-dashoffset:0;transition:none}
+}
+/* כתובת מייל ארוכה בפוטר לא גולשת מחוץ למסך */
+.ct-foot__col a[href^="mailto:"]{overflow-wrap:anywhere;direction:ltr;text-align:right}
+@media (max-width:480px){html body .ct-page .ct-foot__top{grid-template-columns:minmax(0,1fr) fit-content(52%);column-gap:12px}html body .ct-page .ct-foot__col a[href^="mailto:"]{font-size:.86em}}
+/* שדה מלכודת לספאם */
+.ct-hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* כותרות שמקבלות פוקוס אחרי שליחה או מעבר שלב */
+.ct-form__done-title:focus,.ct-q__done-title:focus,.ct-q__part-title:focus{outline:none}

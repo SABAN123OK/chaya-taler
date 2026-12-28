@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://taler-arc.com/#business","name":"חיה טאלר - אדריכלות ועיצוב פנים","alternateName":["חיה טאלר","TALER Architecture & Design"],"description":"חיה טאלר, מעצבת פנים והנדסאית אדריכלות בירושלים: תכנון דירות ובתים, עיצוב פנים, תכנון מטבחים, הדמיות וליווי שיפוץ עד הגימור.","url":"https://taler-arc.com/","logo":"https://taler-arc.com/images/logo-taler.png","image":"https://taler-arc.com/images/og-default.jpg","telephone":"+972527632772","email":"chaya2772@gmail.com","priceRange":"₪₪₪","address":{"@type":"PostalAddress","addressLocality":"ירושלים","addressCountry":"IL"},"areaServed":[{"@type":"City","name":"ירושלים"},{"@type":"AdministrativeArea","name":"אזור ירושלים"}],"knowsAbout":["עיצוב פנים","אדריכלות","תכנון מטבחים","תכנון דירות","שיפוץ דירות","הדמיות אדריכליות"],"founder":{"@type":"Person","name":"חיה טאלר","jobTitle":"מעצבת פנים והנדסאית אדריכלות"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://taler-arc.com/#business","name":"חיה טאלר - אדריכלות ועיצוב פנים","alternateName":["חיה טאלר","TALER Architecture & Design"],"description":"חיה טאלר, מעצבת פנים והנדסאית אדריכלות בירושלים: תכנון דירות ובתים, עיצוב פנים, תכנון מטבחים וליווי שיפוץ עד הגימור.","url":"https://taler-arc.com/","logo":"https://taler-arc.com/images/logo-taler.png","image":"https://taler-arc.com/images/og-default.jpg","telephone":"+972527632772","email":"chaya2772@gmail.com","priceRange":"₪₪₪","address":{"@type":"PostalAddress","addressLocality":"ירושלים","addressCountry":"IL"},"areaServed":[{"@type":"City","name":"ירושלים"},{"@type":"AdministrativeArea","name":"אזור ירושלים"}],"knowsAbout":["עיצוב פנים","אדריכלות","תכנון מטבחים","תכנון דירות","שיפוץ דירות"],"founder":{"@type":"Person","name":"חיה טאלר","jobTitle":"מעצבת פנים והנדסאית אדריכלות"}}]}</script>
 <script>(function(d){try{var s=JSON.parse(localStorage.getItem('ct-a11y')||'{}')||{};if(s.text)d.classList.add('a11y-t'+s.text);['contrast','gray','links','font','motion','cursor'].forEach(function(k){if(s[k])d.classList.add('a11y-'+k)})}catch(e){}})(document.documentElement);</script>
 <script>
 /* מפעיל אנימציות רק אם JS רץ ואין העדפת "הפחתת תנועה". ‎?static בכתובת = בלי אנימציות (לייבוא לפיגמה). אם משהו נכשל - אחרי 5 שניות הכל מוצג */
@@ -29,12 +29,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400&display=swap"><!-- Kanit Regular: כל הכותרות הענקיות באנגלית -->
 <link rel="preload" href="fonts/Plinko_Fs-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20fc2d4d">
-<link rel="stylesheet" href="assets/pages.css?v=20fc2d4d">
-<link rel="stylesheet" href="assets/a11y.css?v=20fc2d4d">
-<link rel="stylesheet" href="assets/program.css?v=20fc2d4d">
-<link rel="stylesheet" href="assets/program-anim.css?v=20fc2d4d">
-<link rel="stylesheet" href="assets/series.css?v=20fc2d4d">
+<link rel="stylesheet" href="assets/site.css?v=1f5d1ad0">
+<link rel="stylesheet" href="assets/pages.css?v=1f5d1ad0">
+<link rel="stylesheet" href="assets/a11y.css?v=1f5d1ad0">
+<link rel="stylesheet" href="assets/program.css?v=1f5d1ad0">
+<link rel="stylesheet" href="assets/program-anim.css?v=1f5d1ad0">
+<link rel="stylesheet" href="assets/series.css?v=1f5d1ad0">
 </head>
 <body style="margin:0">
 <a class="ct-skip" href="#ct-page">דלג לתוכן הראשי</a>
@@ -96,15 +96,17 @@
           <button class="ct-btn ct-btn--light" type="submit"><span class="ct-btn__label">שלחו לנו את הסרטונים במתנה</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         </div>
         <p class="vs-form__err" id="vs-err-gift" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
-        <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1"><span>אשמח לקבל מחיה גם טיפים ועדכונים במייל (לא חובה, אפשר להסיר בכל עת)</span></label>
+        <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1" required aria-describedby="vs-cerr-gift"><span>אני רוצה לקבל במייל את סדרת הסרטונים, וגם טיפים, עדכונים והצעות מחיה טאלר. אפשר להסיר בכל עת. (שדה חובה)</span></label>
+        <p class="vs-form__err vs-form__cerr" id="vs-cerr-gift" role="alert" hidden>כדי להירשם צריך לסמן את האישור</p>
+        <div class="ct-hp" aria-hidden="true"><label>נא להשאיר ריק<input type="text" name="ct_extra" tabindex="-1" autocomplete="off"></label></div>
         <p class="ct-form__err-msg" role="alert" hidden></p>
-        <p class="vs-form__note">המייל ישמש לשליחת הסדרה, ולטיפים רק אם סימנתם. <a href="privacy.html">מדיניות פרטיות</a></p>
+        <p class="vs-form__note">המייל ישמש רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="vs-done" role="status" aria-live="polite" tabindex="-1" hidden><strong>תודה!</strong><span>הפרק הראשון בדרך אליכם.</span></div>
       </div>
       <div class="vs-inbox" aria-hidden="true">
         <div class="vs-inbox__head"><strong>דואר נכנס</strong><span class="vs-inbox__to" dir="ltr"></span></div>
-        <ul><li class="vs-mail" style="--i:0"><span class="vs-mail__pic"><img src="videos/series/ch1.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></span><span class="vs-mail__txt"><strong>חיה טאלר</strong><span>פרק 1: תכנון ופרקטיקה</span></span><span class="vs-mail__when">ראשון</span></li><li class="vs-mail" style="--i:1"><span class="vs-mail__pic"><img src="videos/series/chairs.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></span><span class="vs-mail__txt"><strong>חיה טאלר</strong><span>פרק 2: עיצוב וחומרים</span></span><span class="vs-mail__when">כמה ימים אחרי</span></li><li class="vs-mail" style="--i:2"><span class="vs-mail__pic"><img src="videos/series/ch3.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></span><span class="vs-mail__txt"><strong>חיה טאלר</strong><span>פרק 3: ביצוע וניהול שטח</span></span><span class="vs-mail__when">כמה ימים אחרי</span></li></ul>
+        <ul><li class="vs-mail" style="--i:0"><span class="vs-mail__pic"><img src="images/opt/47d7fc3392-576.webp" srcset="images/opt/47d7fc3392-480.webp 480w, images/opt/47d7fc3392-576.webp 576w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></span><span class="vs-mail__txt"><strong>חיה טאלר</strong><span>פרק 1: תכנון ופרקטיקה</span></span><span class="vs-mail__when">ראשון</span></li><li class="vs-mail" style="--i:1"><span class="vs-mail__pic"><img src="images/opt/36ec802a8c-576.webp" srcset="images/opt/36ec802a8c-480.webp 480w, images/opt/36ec802a8c-576.webp 576w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></span><span class="vs-mail__txt"><strong>חיה טאלר</strong><span>פרק 2: עיצוב וחומרים</span></span><span class="vs-mail__when">כמה ימים אחרי</span></li><li class="vs-mail" style="--i:2"><span class="vs-mail__pic"><img src="images/opt/241045bb3d-576.webp" srcset="images/opt/241045bb3d-480.webp 480w, images/opt/241045bb3d-576.webp 576w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></span><span class="vs-mail__txt"><strong>חיה טאלר</strong><span>פרק 3: ביצוע וניהול שטח</span></span><span class="vs-mail__when">כמה ימים אחרי</span></li></ul>
       </div>
     </div>
   </section>
@@ -118,9 +120,9 @@
     <div class="vs-feed__view">
       <div class="vs-feed__phone" aria-hidden="true"><div class="vs-phone "><div class="vs-phone__screen"><div class="vs-segs"><i></i><i></i><i></i></div><div class="vs-track"><div class="vs-slide"><video class="vs-v " muted loop playsinline preload="none" disablepictureinpicture poster="videos/series/ch1.jpg" data-src="videos/series/ch1.mp4" aria-hidden="true" tabindex="-1"></video><p class="vs-slide__cap" aria-hidden="true"><span>פרק 1</span>תכנון ופרקטיקה</p></div><div class="vs-slide"><video class="vs-v vs-v--whole" muted loop playsinline preload="none" disablepictureinpicture poster="videos/series/reel-slider.jpg" data-src="videos/series/reel-slider.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="vs-slide"><video class="vs-v " muted loop playsinline preload="none" disablepictureinpicture poster="videos/series/ch3.jpg" data-src="videos/series/ch3.mp4" aria-hidden="true" tabindex="-1"></video><p class="vs-slide__cap" aria-hidden="true"><span>פרק 3</span>ביצוע וניהול שטח</p></div></div></div></div></div>
       <ol class="vs-chaps">
-        <li class="vs-chap is-on"><div class="vs-chap__a"><span class="vs-chap__no" aria-hidden="true">01</span><h3>תכנון ופרקטיקה</h3></div><p class="vs-chap__b ct-body">איך מונעים כשלים במערכות המיזוג, החשמל והאינסטלציה, ואיך מוודאים שראש המיטה לא יסתיר את השקעים.</p><img class="vs-chap__pic" src="videos/series/ch1.jpg" alt="" loading="lazy"></li>
-        <li class="vs-chap"><div class="vs-chap__a"><span class="vs-chap__no" aria-hidden="true">02</span><h3>עיצוב וחומרים</h3></div><p class="vs-chap__b ct-body">איך בוחרים צבעים, אריחים ותאורה בטעם יוקרתי שלא יחלוף עם הטרנד הבא, ואיך חוסכים עשרות אלפי שקלים בקניית החומרים.</p><img class="vs-chap__pic" src="videos/series/reel-slider.jpg" alt="" loading="lazy"></li>
-        <li class="vs-chap"><div class="vs-chap__a"><span class="vs-chap__no" aria-hidden="true">03</span><h3>ביצוע וניהול שטח</h3></div><p class="vs-chap__b ct-body">איך מונעים עיכובים של הקבלן, איך נמנעים מתוספות תשלום מופרכות ואיך שומרים על שקט נפשי לכל אורך הדרך.</p><img class="vs-chap__pic" src="videos/series/ch3.jpg" alt="" loading="lazy"></li>
+        <li class="vs-chap is-on"><div class="vs-chap__a"><span class="vs-chap__no" aria-hidden="true">01</span><h3>תכנון ופרקטיקה</h3></div><p class="vs-chap__b ct-body">איך מונעים כשלים במערכות המיזוג, החשמל והאינסטלציה, ואיך מוודאים שראש המיטה לא יסתיר את השקעים.</p><img class="vs-chap__pic" src="images/opt/47d7fc3392-576.webp" srcset="images/opt/47d7fc3392-480.webp 480w, images/opt/47d7fc3392-576.webp 576w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></li>
+        <li class="vs-chap"><div class="vs-chap__a"><span class="vs-chap__no" aria-hidden="true">02</span><h3>עיצוב וחומרים</h3></div><p class="vs-chap__b ct-body">איך בוחרים צבעים, אריחים ותאורה בטעם יוקרתי שלא יחלוף עם הטרנד הבא, ואיך חוסכים עשרות אלפי שקלים בקניית החומרים.</p><img class="vs-chap__pic" src="images/opt/9a8e188e69-576.webp" srcset="images/opt/9a8e188e69-480.webp 480w, images/opt/9a8e188e69-576.webp 576w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></li>
+        <li class="vs-chap"><div class="vs-chap__a"><span class="vs-chap__no" aria-hidden="true">03</span><h3>ביצוע וניהול שטח</h3></div><p class="vs-chap__b ct-body">איך מונעים עיכובים של הקבלן, איך נמנעים מתוספות תשלום מופרכות ואיך שומרים על שקט נפשי לכל אורך הדרך.</p><img class="vs-chap__pic" src="images/opt/241045bb3d-576.webp" srcset="images/opt/241045bb3d-480.webp 480w, images/opt/241045bb3d-576.webp 576w" sizes="(max-width:1099px) 75vw, 95vw" alt="" loading="lazy"></li>
       </ol>
       <div class="vs-nav" role="group" aria-label="מעבר בין הפרקים"><button type="button" data-ch="0" aria-current="true"><i></i><span>תכנון ופרקטיקה</span></button><button type="button" data-ch="1"><i></i><span>עיצוב וחומרים</span></button><button type="button" data-ch="2"><i></i><span>ביצוע וניהול שטח</span></button></div>
     </div>
@@ -160,23 +162,25 @@
           <button class="ct-btn ct-btn--light" type="submit"><span class="ct-btn__label">שלחו לנו את הסרטונים במתנה</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         </div>
         <p class="vs-form__err" id="vs-err-close" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
-        <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1"><span>אשמח לקבל מחיה גם טיפים ועדכונים במייל (לא חובה, אפשר להסיר בכל עת)</span></label>
+        <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1" required aria-describedby="vs-cerr-close"><span>אני רוצה לקבל במייל את סדרת הסרטונים, וגם טיפים, עדכונים והצעות מחיה טאלר. אפשר להסיר בכל עת. (שדה חובה)</span></label>
+        <p class="vs-form__err vs-form__cerr" id="vs-cerr-close" role="alert" hidden>כדי להירשם צריך לסמן את האישור</p>
+        <div class="ct-hp" aria-hidden="true"><label>נא להשאיר ריק<input type="text" name="ct_extra" tabindex="-1" autocomplete="off"></label></div>
         <p class="ct-form__err-msg" role="alert" hidden></p>
-        <p class="vs-form__note">המייל ישמש לשליחת הסדרה, ולטיפים רק אם סימנתם. <a href="privacy.html">מדיניות פרטיות</a></p>
+        <p class="vs-form__note">המייל ישמש רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="vs-done" role="status" aria-live="polite" tabindex="-1" hidden><strong>תודה!</strong><span>הפרק הראשון בדרך אליכם.</span></div>
     </div>
   </section>
 
-  <footer class="ct-pg-foot"><p>© 2026 חיה טאלר - אדריכלות ועיצוב פנים</p><p><a href="tel:+972527632772">052-763-2772</a> · <a href="mailto:chaya2772@gmail.com">chaya2772@gmail.com</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p></footer>
+  <footer class="ct-pg-foot"><p>© 2027 חיה טאלר - אדריכלות ועיצוב פנים</p><p><a href="tel:+972527632772">052-763-2772</a> · <a href="mailto:chaya2772@gmail.com">chaya2772@gmail.com</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p></footer>
 
   <div class="ct-pg-bar"><span>סדרת הסרטונים <strong>במתנה</strong></span><a href="#get">לקבלת הסדרה</a></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=20fc2d4d"></script>
-<script src="assets/program.js?v=20fc2d4d"></script>
-<script src="assets/program-anim.js?v=20fc2d4d"></script>
-<script src="assets/series.js?v=20fc2d4d"></script>
-<script src="assets/a11y.js?v=20fc2d4d"></script>
+<script src="assets/site.js?v=1f5d1ad0"></script>
+<script src="assets/program.js?v=1f5d1ad0"></script>
+<script src="assets/program-anim.js?v=1f5d1ad0"></script>
+<script src="assets/series.js?v=1f5d1ad0"></script>
+<script src="assets/a11y.js?v=1f5d1ad0"></script>
 </body>
 </html>

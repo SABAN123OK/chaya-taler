@@ -86,7 +86,11 @@
   var ok = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }, to = $('.vs-inbox__to');
   $$('.vs-form').forEach(function (form) {
     var input = $('input', form), err = $('.vs-form__err', form), btn = $('button', form);
-    var mark = function (bad) { form.classList.toggle('is-error', bad); err.hidden = !bad; if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); };
+    var mk = $('input[name="marketing"]', form), cerr = $('.vs-form__cerr', form);
+    // אישור הדיוור הוא שדה חובה: בלי הסימון הטופס לא נשלח
+    var markC = function (bad) { cerr.hidden = !bad; if (bad) mk.setAttribute('aria-invalid', 'true'); else mk.removeAttribute('aria-invalid'); };
+    mk.addEventListener('change', function () { if (mk.checked) markC(false); });
+    var mark = function (bad) { form.classList.toggle('is-error', bad);  err.hidden = !bad; if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); };
     input.addEventListener('input', function () {
       if (!err.hidden && ok(input.value.trim())) mark(false);
       if (form.getAttribute('data-form') === 'gift') to.textContent = input.value.trim(); // הכתובת מופיעה גם בתיבת הדואר שלצד הטופס
@@ -94,10 +98,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var mail = input.value.trim();
-      mark(!ok(mail));
+      mark(!ok(mail)); markC(!mk.checked);
       if (!ok(mail)) { input.focus(); return; }
-      var mk = $('input[name="marketing"]', form);
-      var data = { form: 'סדרת הסרטונים במתנה', submittedAt: new Date().toISOString(), email: mail, place: form.getAttribute('data-form'), marketing: !!(mk && mk.checked) };
+      if (!mk.checked) { mk.focus(); return; }
+      var data = { form: 'סדרת הסרטונים במתנה', submittedAt: new Date().toISOString(), email: mail, place: form.getAttribute('data-form'), marketing: mk.checked, extra: $('[name="ct_extra"]', form).value, ms: Math.round(performance.now()) };
       var errBox = $('.ct-form__err-msg', form); if (errBox) errBox.hidden = true;
       window.CT_LAST_SERIES = data;
       var finish = function () { $$('.vs-form').forEach(function (f) { f.hidden = true; f.nextElementSibling.hidden = false; }); form.nextElementSibling.focus({ preventScroll: true }); };

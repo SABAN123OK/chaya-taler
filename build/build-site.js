@@ -44,16 +44,20 @@ const metaDesc = (t) => { const s = String(t || '').replace(/<[^>]+>/g, ' ').rep
 const ORG_ID = SITE_URL + '/#business';
 const ORG = {
   '@type': 'ProfessionalService', '@id': ORG_ID, name: BRAND, alternateName: ['חיה טאלר', 'TALER Architecture & Design'],
-  description: 'חיה טאלר, מעצבת פנים והנדסאית אדריכלות בירושלים: תכנון דירות ובתים, עיצוב פנים, תכנון מטבחים, הדמיות וליווי שיפוץ עד הגימור.',
+  description: 'חיה טאלר, מעצבת פנים והנדסאית אדריכלות בירושלים: תכנון דירות ובתים, עיצוב פנים, תכנון מטבחים וליווי שיפוץ עד הגימור.',
   url: SITE_URL + '/', logo: SITE_URL + '/images/logo-taler.png', image: SITE_URL + '/images/og-default.jpg',
   telephone: '', email: '', priceRange: '₪₪₪',
   address: { '@type': 'PostalAddress', addressLocality: 'ירושלים', addressCountry: 'IL' },
   areaServed: [{ '@type': 'City', name: 'ירושלים' }, { '@type': 'AdministrativeArea', name: 'אזור ירושלים' }],
-  knowsAbout: ['עיצוב פנים', 'אדריכלות', 'תכנון מטבחים', 'תכנון דירות', 'שיפוץ דירות', 'הדמיות אדריכליות'],
+  knowsAbout: ['עיצוב פנים', 'אדריכלות', 'תכנון מטבחים', 'תכנון דירות', 'שיפוץ דירות'],
   founder: { '@type': 'Person', name: 'חיה טאלר', jobTitle: 'מעצבת פנים והנדסאית אדריכלות' },
 };
 // שורת הפרטיות מתחת לכל טופס (לפי סעיף 11 לחוק הגנת הפרטיות)
 const FORM_NOTE = 'הפרטים משמשים רק כדי לחזור אליכם, ונשמרים אצל חיה טאלר ואצל ספקי השירות שלה (שליחת מיילים ואחסון). אפשר לבקש לעיין בהם או למחוק אותם. <a href="privacy.html">מדיניות פרטיות</a>';
+// שדה מלכודת לספאם: מוסתר מאנשים ומקוראי מסך, ורובוטים ממלאים אותו. הבדיקה ב-functions/api/form.js
+const HONEYPOT = '<div class="ct-hp" aria-hidden="true"><label>נא להשאיר ריק<input type="text" name="ct_extra" tabindex="-1" autocomplete="off"></label></div>';
+// השנה בשורת הזכויות בפוטר (לבקשת הלקוחה: 2027 לכל הפחות)
+const YEAR = Math.max(2027, new Date().getFullYear());
 const crumbsLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, f], i) => ({ '@type': 'ListItem', position: i + 1, name, item: pageUrl(f) })) });
 
 // ---------- shared chrome ----------
@@ -150,7 +154,7 @@ function footer() {
       </div>
     </div>
     <div class="ct-foot__bar">
-      <p>© ${new Date().getFullYear()} חיה טאלר - אדריכלות ועיצוב פנים. כל הזכויות שמורות.</p>
+      <p>© ${YEAR} חיה טאלר - אדריכלות ועיצוב פנים. כל הזכויות שמורות.</p>
       <p class="ct-foot__links"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a></p>
       <p class="ct-foot__credit">Made by Studio Saban</p>
       <button class="ct-foot__up" type="button" aria-label="חזרה לראש העמוד"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 40V2M1 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -239,6 +243,8 @@ function buildHome() {
     <div class="ct-logoanim"><span class="ct-logoanim__word" style="height:${pct(LETTERS_H / LOGO_H)}"><img src="images/logo-taler.png" alt=""></span><span class="ct-logoanim__tag" style="top:${pct(LETTERS_H / LOGO_H)}"><img src="images/logo-taler.png" alt="" style="margin-top:-${pct(LETTERS_H / LOGO_W)}"></span><span class="ct-logoanim__shine"></span></div>
   </div>`;
   b = b.replace(/<div class="ct-loader" aria-hidden="true">[\s\S]*?<\/div>/, loader);
+  // אזור ההמלצות: הביטוי "מעצבת פנים" (בקשת הלקוחה)
+  b = b.replace('data-reveal="kicker">מה אומרים עלינו<', 'data-reveal="kicker">מה אומרים על חיה טאלר, מעצבת פנים<');
   // projects: 4 newest
   const [p1, p2, p3, p4] = S.projects;
   const projGrid = `<div class="ct-projs__grid">
@@ -285,12 +291,14 @@ function buildHome() {
   // hero: six photos (images/hero), no slide counter, no scroll hint
   // [file, object-position in the mobile frame, object-position of the full-size photo (desktop: blur + sharp window share it so they stay aligned)]
   // מתחילים בתמונה רחבה - בחלון (צד ימין של התמונה) רואים את הנושא שלה. בתמונות לאורך החלון מראה רק רצועה.
+  // ראשונה: מטבח עם אי, קשת ותנורים (התמונה שהלקוחה ביקשה בכניסה לאתר, דצמבר 2026)
   // מתוך התיקייה "תמונות למסך הפתיחה": ספה_1 (כמו בפיגמה), קיר כוח סלון 3, 3, קליניקה סופי, כתביה, מיטה copy
   const HERO = [
+    ['hero-7.webp', '62% 50%', '50% 50%'],
     ['hero-1.webp', '72% 55%', '50% 55%'], ['hero-2.jpg', '74% 50%', '50% 50%'], ['hero-3.webp', '55% 55%', '50% 50%'],
     ['hero-5.webp', '62% 50%', '50% 50%'], ['hero-6.jpg', '55% 50%', '50% 50%'],
   ];
-  const slides = (layer) => HERO.map(([f, posFrame, posFull], i) => `<img class="ct-slide" src="images/hero/${f}" alt="${layer === 'sharp' && i === 0 ? 'עיצוב פנים של חיה טאלר' : ''}" style="object-position:${layer === 'frame' ? posFrame : posFull}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('\n      ');
+  const slides = (layer) => HERO.map(([f, posFrame, posFull], i) => `<img class="ct-slide${i ? '' : ' is-active'}" src="images/hero/${f}" alt="${layer === 'sharp' && i === 0 ? 'עיצוב פנים של חיה טאלר' : ''}" style="object-position:${layer === 'frame' ? posFrame : posFull}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('\n      ');
   for (const layer of ['blur', 'sharp', 'frame'])
     b = b.replace(new RegExp(`(<div class="ct-slides ct-slides--${layer}" aria-hidden="true">)[\\s\\S]*?(</div>)`), `$1\n      ${slides(layer)}\n    $2`);
   b = b.replace(/\s*<div class="ct-counter"[\s\S]*?<\/span><span>03<\/span><\/div>/, '');
@@ -362,14 +370,16 @@ const IMG_SIZES = (() => { try { return require('./img-sizes.json'); } catch { r
 const isPortrait = (src) => { const d = IMG_SIZES[src]; return !!d && d[1] / d[0] > 1.15; };
 const sizeAttr = (src) => { const d = IMG_SIZES[src]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
 // כיתובי התמונות: שבירות השורה הידניות מהאתר הישן (כל 2-3 מילים) הופכות לטקסט רציף; פסקאות נשמרות
+// תיאורי התמונות לפי כתובת התמונה (build/img-alts.json). תמונה חדשה בלי תיאור מקבלת את שם הפרויקט
+const IMG_ALTS = (() => { try { return require('./img-alts.json'); } catch { return {}; } })();
 const flow = (html) => html.replace(/<br\s*\/?>\s*/gi, ' ').replace(/ +(<\/p>|$)/g, '$1');
 function storyRows(sections, title = '') {
   const rows = [];
-  let k = 0; const alt = () => title ? `${title} - צילום ${++k}` : ''; // טקסט חלופי לצילומי הפרויקט (נגישות)
+  let k = 0; const alt = (src) => { k++; return IMG_ALTS[src] || (title ? `${title} - צילום ${k}` : ''); }; // טקסט חלופי לצילומי הפרויקט (נגישות)
   for (const b of sections) {
     const text = (b.text || '').trim();
-    if (b.image && text) rows.push({ portrait: isPortrait(b.image), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.image, alt(), sizeAttr(b.image))}</figure><div class="ct-row__text ct-body">${flow(b.text)}</div></div>` });
-    else if (b.image) rows.push({ portrait: isPortrait(b.image), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.image, alt(), sizeAttr(b.image))}</figure></div>` });
+    if (b.image && text) rows.push({ portrait: isPortrait(b.image), html: `<div class="ct-row" data-reveal="fade"><figure class="ct-row__img">${img(b.image, alt(b.image), sizeAttr(b.image))}</figure><div class="ct-row__text ct-body">${flow(b.text)}</div></div>` });
+    else if (b.image) rows.push({ portrait: isPortrait(b.image), html: `<div class="ct-row ct-row--solo" data-reveal="fade"><figure class="ct-row__img">${img(b.image, alt(b.image), sizeAttr(b.image))}</figure></div>` });
     else if (text) rows.push({ portrait: false, html: `<div class="ct-row ct-row--text" data-reveal="fade"><div class="ct-row__text ct-body">${flow(b.text)}</div></div>` });
   }
   // שתי תמונות צרות ברצף - זוג אחד (במחשב: זו ליד זו; בנייד: אחת מתחת לשנייה כרגיל)
@@ -393,7 +403,7 @@ function creditsHtml(p) {
 const introLines = (p) => String(p.intro || '').split('\n').map(l => l.trim()).filter(Boolean);
 function buildProject(p, i) {
   const prev = S.projects[(i - 1 + S.projects.length) % S.projects.length], next = S.projects[(i + 1) % S.projects.length];
-  const desc = metaDesc(introLines(p).join(' ')) || metaDesc(`${p.title}: פרויקט עיצוב פנים של חיה טאלר, מעצבת פנים בירושלים.`);
+  const desc = metaDesc(p.metaDescription) || metaDesc(introLines(p).join(' ')) || metaDesc(`${p.title}: פרויקט עיצוב פנים של חיה טאלר, מעצבת פנים בירושלים.`);
   Object.assign(PAGE, { image: p.cover, ogTitle: p.title, ld: [crumbsLd([['ראשי', 'index.html'], ['פרויקטים', 'projects.html'], [p.title, projUrl(p)]])] });
   return head(`${p.seoTitle || p.title} | עיצוב פנים חיה טאלר`, desc, 'projects.html') + pageOpen()
     + ph({ crumbs: `<nav aria-label="פירורי לחם"><a href="index.html">ראשי</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><a href="projects.html">פרויקטים</a><span class="ct-crumbs__sep" aria-hidden="true">/</span><span aria-current="page">${p.title}</span></nav>`, he: p.title })
@@ -419,7 +429,7 @@ function buildProject(p, i) {
 // 4. BLOG + posts
 // =========================================================
 function buildBlog() {
-  return head('בלוג עיצוב פנים ותכנון הבית | חיה טאלר', 'מאמרים וטיפים של מעצבת הפנים חיה טאלר: תכנון מטבח, תאורה, שקעים ומתגים, דירות קטנות, בחירת קבלן והדמיות.', 'blog.html') + pageOpen('ct-six')
+  return head('בלוג עיצוב פנים ותכנון הבית | חיה טאלר', 'מאמרים וטיפים של מעצבת הפנים חיה טאלר: תכנון מטבח, תאורה, שקעים ומתגים, דירות קטנות ובחירת קבלן.', 'blog.html') + pageOpen('ct-six')
     + ph({ kicker: 'ידע ששווה <span class="ct-blog__gold">זהב</span>', big: 'THE<br><span>JOURNAL</span>', lead: '<p>טיפים, תובנות וסיפורים מהשטח - כדי שהשיפוץ או הבנייה שלכם יתוכננו נכון מההתחלה.</p>' })
     + `  <section class="ct-blog ct-blog--page">
     <ol class="ct-blog__list" data-reveal="fade">
@@ -452,7 +462,7 @@ function buildPost(p) {
   const related = S.posts.filter(x => x.id !== p.id && x.categories.some(c => p.categories.includes(c))).slice(0, 3);
   Object.assign(PAGE, { image: p.cover, type: 'article', ogTitle: p.title, ld: [
     { '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: p.date, image: ogImage(p.cover), inLanguage: 'he',
-      author: { '@type': 'Person', name: p.author || 'חיה טאלר' }, publisher: { '@id': ORG_ID }, mainEntityOfPage: pageUrl(postUrl(p)) },
+      author: { '@type': 'Person', name: p.author || 'חיה טאלר', url: pageUrl('about.html') }, publisher: { '@id': ORG_ID }, mainEntityOfPage: pageUrl(postUrl(p)) },
     crumbsLd([['ראשי', 'index.html'], ['בלוג', 'blog.html'], [p.title, postUrl(p)]])] });
   return head(`${p.seoTitle || p.title} | חיה טאלר`, metaDesc(p.metaDescription || p.excerpt), 'blog.html') + pageOpen()
     + postHero(p)
@@ -611,10 +621,11 @@ ${COLLAGE.map(([src, alt], i) => `        <figure class="ct-collage__item ct-col
           <form class="ct-form" novalidate action="#" method="post">
             <div class="ct-cform__row">
               <div class="ct-field"><input id="cf-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="cf-name">שם מלא *</label><span class="ct-field__err">נשמח לדעת איך לפנות אליכם</span></div>
-              <div class="ct-field"><input id="cf-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required pattern="[0-9+\\-\\s]{9,15}"><label for="cf-phone">טלפון *</label><span class="ct-field__err">נא להזין מספר טלפון תקין</span></div>
+              <div class="ct-field"><input id="cf-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required pattern="[0-9+\\-\\s\\(\\)]{9,16}"><label for="cf-phone">טלפון *</label><span class="ct-field__err">נא להזין מספר טלפון תקין</span></div>
               <div class="ct-field"><input id="cf-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="cf-email">אימייל *</label><span class="ct-field__err">נא להזין כתובת אימייל תקינה</span></div>
             </div>
             <div class="ct-field"><textarea id="cf-msg" name="message" rows="2" placeholder=" "></textarea><label for="cf-msg">הודעה</label></div>
+            ${HONEYPOT}
             <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שליחה</span>${ARROW_SVG}</button>
             <p class="ct-form__err-msg" role="alert" hidden></p>
             <p class="ct-form__note">${FORM_NOTE}</p>
@@ -695,7 +706,7 @@ function buildQuestionnaire() {
   const field = (q) => {
     const id = 'q-' + q.name, req = q.req ? ' required' : '';
     const head = (tag) => `<${tag} class="ct-q__label"${tag === 'label' ? ` for="${id}"` : ''}>${q.label}${q.req ? ' ' + star : ''}</${tag}>${q.note ? `<p class="ct-q__note">${q.note}</p>` : ''}`;
-    const err = `<p class="ct-q__err" role="alert">${q.type === 'email' ? 'נא להזין כתובת אימייל תקינה' : q.type === 'tel' ? 'נא להזין מספר טלפון תקין' : 'זו שאלת חובה'}</p>`;
+    const err = `<p class="ct-q__err" id="err-${q.name}" role="alert">${q.type === 'email' ? 'נא להזין כתובת אימייל תקינה' : q.type === 'tel' ? 'נא להזין מספר טלפון תקין' : 'זו שאלת חובה'}</p>`;
     if (q.type === 'radio') {
       const opts = q.opts.map((o, i) => { const [t, pts] = Array.isArray(o) ? o : [o, 0];
         return `<label class="ct-q__opt"><input type="radio" name="${q.name}" value="${esc(t)}"${pts ? ` data-p="${pts}"` : ''}${i === 0 ? req : ''}><span>${t}</span></label>`; }).join('');
@@ -736,6 +747,7 @@ function buildQuestionnaire() {
     <form class="ct-q__form" novalidate>
 ${parts}
       <div class="ct-q__submit">
+        ${HONEYPOT}
         <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שליחת השאלון</span>${ARROW}</button>
         <p class="ct-form__err-msg" role="alert" hidden></p>
         <p class="ct-q__privacy">${FORM_NOTE}</p>
@@ -786,7 +798,7 @@ const page = (f, build, extra = {}) => {
 };
 
 // ---------- עמודים משפטיים ----------
-const UPDATED = '22 בדצמבר 2026';
+const UPDATED = '29 בדצמבר 2026';
 const CONTACT_LINKS = () => `<a class="ct-home-link" href="tel:${S.phoneIntl}">${S.phone}</a> · <a class="ct-home-link" href="mailto:${S.email}">${S.email}</a>`;
 const legalPage = (title, desc, inner) => head(`${title} | חיה טאלר`, desc, '') + pageOpen()
   + ph({ he: title })
@@ -805,16 +817,18 @@ function buildPrivacy() {
       <ul>
         <li><strong>טופס יצירת קשר:</strong> שם, טלפון, מייל וההודעה שכתבתם.</li>
         <li><strong>שאלון ההתאמה:</strong> פרטי קשר, פרטים על הפרויקט (סוג, מיקום, היקף ותקציב), וגם תשובות על ההעדפות שלכם ועל הדרך שבה אתם אוהבים לעבוד ולקבל החלטות.</li>
-        <li><strong>טופס "רוצה להציץ קודם?" בעמוד הפרוגרמה:</strong> שם, טלפון, מייל ושאלה, אם כתבתם.</li>
-        <li><strong>ההרשמה לסדרת הסרטונים:</strong> כתובת מייל, ואם סימנתם זאת, גם ההסכמה לקבל טיפים ועדכונים.</li>
+        <li><strong>ההרשמה לסדרת הסרטונים:</strong> כתובת מייל, וההסכמה לקבל את הסדרה, טיפים, עדכונים והצעות.</li>
+        <li><strong>רכישת הפרוגרמה:</strong> פרטי הקשר, פרטי התשלום ופרטי החשבונית נמסרים בדף התשלום של Sumit, ולא באתר עצמו. פרטי כרטיס האשראי לא מגיעים אלינו.</li>
+        <li><strong>פנייה בוואטסאפ:</strong> מספר הטלפון, השם שמופיע בפרופיל ומה שכתבתם בהודעה.</li>
       </ul>
       <p>אין חובה חוקית למסור את הפרטים. השדות המסומנים בכוכבית נדרשים כדי שנוכל לחזור אליכם, ובלעדיהם לא נוכל לטפל בפנייה.</p>
       <h2>למה אנחנו משתמשים במידע</h2>
       <ul>
         <li>כדי לחזור אליכם, לענות על הפנייה ולתאם פגישת היכרות.</li>
-        <li>בשאלון ההתאמה: כדי להבין את הפרויקט, להעריך אם השירות של חיה מתאים לו ולהכין הצעה מותאמת. התשובות על אופן העבודה וקבלת ההחלטות משמשות רק לבדיקת ההתאמה הזו.</li>
-        <li>בסדרת הסרטונים: כדי לשלוח אליכם את הפרקים שביקשתם.</li>
-        <li>מיילים שיווקיים (טיפים, עדכונים והצעות) נשלחים רק למי שסימן הסכמה נפרדת לכך. בכל מייל כזה יש קישור להסרה, ואפשר גם לבקש הסרה בכל דרך אחרת. זאת בהתאם לסעיף 30א לחוק התקשורת.</li>
+        <li>בשאלון ההתאמה: כדי להבין את הפרויקט, להעריך אם השירות של חיה מתאים לו ולהכין הצעה מותאמת. התשובות על אופן העבודה וקבלת ההחלטות משמשות רק לבדיקת ההתאמה הזו. חלק מהתשובות מקבלות ניקוד אוטומטי, שעוזר לחיה להעריך את ההתאמה ואת היקף הפרויקט. ההחלטה עצמה נעשית תמיד על ידי חיה, ולא באופן אוטומטי.</li>
+        <li>בסדרת הסרטונים: כדי לשלוח אליכם את הפרקים שביקשתם, וגם טיפים, עדכונים והצעות, לפי ההסכמה שסימנתם בטופס.</li>
+        <li>ברכישת הפרוגרמה: כדי לגבות את התשלום, להפיק חשבונית, לשלוח את הקישור ולתת שירות.</li>
+        <li>מיילים שיווקיים (טיפים, עדכונים והצעות) נשלחים רק למי שסימן הסכמה לכך. בטופס ההרשמה לסדרת הסרטונים ההסכמה היא תנאי להרשמה, ואפשר להסיר את עצמכם אחרי כן בכל עת. בכל מייל כזה יש קישור להסרה, ואפשר גם לבקש הסרה בכל דרך אחרת. זאת בהתאם לסעיף 30א לחוק התקשורת.</li>
       </ul>
       <p>איננו מוכרים את המידע ואיננו מעבירים אותו לאחרים לצורכי שיווק שלהם.</p>
       <h2>ספקי השירות שלנו</h2>
@@ -823,6 +837,9 @@ function buildPrivacy() {
         <li><strong>Cloudflare:</strong> אחסון האתר והעברת הטפסים.</li>
         <li><strong>Resend:</strong> שליחת הפניות אל חיה במייל.</li>
         <li><strong>רב מסר:</strong> מערכת הדיוור, שבה נשמרים פרטי הנרשמים לסדרת הסרטונים ולעדכונים.</li>
+        <li><strong>Sumit:</strong> דף התשלום, הסליקה והחשבוניות של הפרוגרמה.</li>
+        <li><strong>WhatsApp (Meta):</strong> אם בחרתם לפנות אלינו דרכו.</li>
+        <li><strong>jsDelivr:</strong> טעינת רכיב הגלילה החלקה באתר. הדפדפן פונה לשרתי jsDelivr, ולכן הם מקבלים את כתובת ה-IP שלכם.</li>
         <li><strong>Google Fonts:</strong> טעינת אחד הגופנים באתר. בזמן הגלישה הדפדפן פונה לשרתי Google, ולכן Google מקבלת את כתובת ה-IP שלכם.</li>
       </ul>
       <p>חלק מהספקים מאחסנים מידע בשרתים מחוץ לישראל, בעיקר בארצות הברית ובאירופה. ההעברה נעשית בהתאם לתקנות הגנת הפרטיות (העברת מידע אל מאגרי מידע שמחוץ לגבולות המדינה), התשס"א-2001.</p>
@@ -836,7 +853,7 @@ function buildPrivacy() {
       <h2>כמה זמן נשמר המידע</h2>
       <p>פניות ושאלונים נשמרים כל עוד הם דרושים לטיפול בפנייה, ועד שנתיים לכל היותר אם לא נוצרה התקשרות. פרטים של לקוחות נשמרים כל עוד מתקיימת ההתקשרות ולפי מה שהחוק מחייב, למשל לעניין ספרי חשבונות. פרטי הנרשמים לדיוור נשמרים עד שמבקשים להסיר אותם.</p>
       <h2>אבטחת מידע</h2>
-      <p>האתר מוגש בחיבור מוצפן (HTTPS), והגישה למידע שמתקבל מוגבלת לחיה טאלר. אנחנו נוקטים אמצעים סבירים להגנה על המידע, אבל אין מערכת שמוגנת לחלוטין.</p>
+      <p>האתר מוגש בחיבור מוצפן (HTTPS), והגישה למידע שמתקבל מוגבלת לחיה טאלר. כדי למנוע ספאם, כתובת ה-IP של מי ששולח טופס נבדקת באופן אוטומטי ונשמרת בצורה מקודדת לכמה דקות בלבד. אנחנו נוקטים אמצעים סבירים להגנה על המידע, אבל אין מערכת שמוגנת לחלוטין.</p>
       <h2>הזכויות שלכם</h2>
       <p>לפי חוק הגנת הפרטיות, אתם רשאים לעיין במידע שנשמר עליכם, לבקש לתקן מידע שגוי ולבקש למחוק מידע או להסיר אתכם מרשימת הדיוור. הפנייה נעשית במייל או בטלפון, ונענה לה תוך 30 יום:<br>${CONTACT_LINKS()}</p>
       <h2>קטינים</h2>
@@ -855,14 +872,15 @@ function buildTerms() {
       <h2>3. הפרוגרמה הדיגיטלית למעצבות</h2>
       <p><strong>מה נרכש:</strong> שאלון פרוגרמה דיגיטלי ללקוחות, שבנוי ב-Google Forms, כמפורט בעמוד הפרוגרמה. מצורפים אליו מדריך ליצירת עותק אישי והסבר להוספת הלוגו והמיתוג של המשרד. לשימוש בו צריך חשבון Google.</p>
       <p><strong>מחיר ותשלום:</strong> המחיר מופיע בעמוד הפרוגרמה בשקלים, וכולל מע"מ. לאחר התשלום תישלח חשבונית.</p>
-      <p><strong>אספקה:</strong> הקישור לפרוגרמה ולמדריכים נשלח במייל או בוואטסאפ, בתוך 2 ימי עסקים מקבלת התשלום. אם הקישור לא הגיע, אפשר לפנות אלינו ונטפל בזה מיד.</p>
+      <p><strong>אספקה:</strong> הקישור לפרוגרמה ולמדריכים נשלח במייל, בתוך 24 שעות מקבלת התשלום. אם הקישור לא הגיע, אפשר לפנות אלינו ונטפל בזה מיד.</p>
       <p><strong>רישיון שימוש:</strong> הרוכשת מקבלת רישיון אישי, לתמיד, להשתמש בפרוגרמה עם כל הלקוחות שלה ולהתאים אותה למשרד שלה. אין למכור, להעביר, לשתף או לפרסם את הפרוגרמה, או עותק שלה, למעצבות או לגורמים אחרים.</p>
       <p><strong>הטבות ומבצעים:</strong> הטבה שמפורסמת בעמוד, למשל מתנה לרוכשות הראשונות, תקפה לפי התנאים שמופיעים בעמוד בזמן הרכישה, וכל עוד היא מופיעה בו.</p>
-      <h2>4. ביטול עסקה והחזר כספי</h2>
+      <h2 id="cancel">4. ביטול עסקה והחזר כספי</h2>
       <ul>
-        <li>אפשר לבטל את הרכישה בתוך 14 יום מיום העסקה, כל עוד הקישור לפרוגרמה עוד לא נמסר. במקרה כזה יוחזר התשלום, בניכוי דמי ביטול של 5% מהמחיר או 100 ₪, הנמוך מביניהם.</li>
+        <li>אפשר לבטל את הרכישה בתוך 14 יום מיום העסקה או מיום קבלת מסמך הגילוי עם פרטי העסקה, המאוחר מביניהם, כל עוד הקישור לפרוגרמה עוד לא נמסר. במקרה כזה יוחזר התשלום, בניכוי דמי ביטול של 5% מהמחיר או 100 ₪, הנמוך מביניהם.</li>
         <li>הפרוגרמה היא מידע דיגיטלי. לכן, לפי סעיף 14ג(ד) לחוק הגנת הצרכן, התשמ"א-1981, אחרי שהקישור נמסר לא ניתן לבטל את העסקה.</li>
-        <li>אם יש תקלה בפרוגרמה שמונעת להשתמש בה, נתקן אותה. אם לא נצליח לתקן, יוחזר התשלום במלואו.</li>
+        <li>אם יש פגם בפרוגרמה, אם היא לא תואמת לתיאור שבעמוד, או אם היא לא נמסרה במועד, אפשר לבטל את הרכישה ולקבל החזר מלא, בלי דמי ביטול. אפשר גם לבחור שנתקן את התקלה במקום לבטל.</li>
+        <li>אזרחיות ותיקות, אנשים עם מוגבלות ועולות חדשות רשאים לבטל בתוך ארבעה חודשים, אם ההתקשרות כללה שיחה איתנו (גם בהודעות), לפי התנאים שבחוק הגנת הצרכן.</li>
         <li>מעבר לכך, חיה טאלר רשאית לשקול החזר במקרים מיוחדים, לפי שיקול דעתה.</li>
         <li>הודעת ביטול נמסרת במייל או בטלפון, והתשלום מוחזר בתוך 14 יום מקבלת ההודעה.</li>
       </ul>
@@ -871,7 +889,7 @@ function buildTerms() {
       <h2>6. פרטיות</h2>
       <p>השימוש במידע שנמסר בטפסים מוסבר ב<a class="ct-home-link" href="privacy.html">מדיניות הפרטיות</a>.</p>
       <h2>7. דין וסמכות שיפוט</h2>
-      <p>על התנאים האלה ועל כל שימוש באתר חל הדין הישראלי. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בירושלים.</p>
+      <p>על התנאים האלה ועל כל שימוש באתר חל הדין הישראלי. סמכות השיפוט נתונה לבתי המשפט המוסמכים בירושלים, ואין באמור כדי לגרוע מזכותם של צרכנים לפנות לכל בית משפט אחר שמוסמך לפי דין.</p>
       <h2>8. יצירת קשר</h2>
       <p>לכל שאלה, בקשה או הודעת ביטול:<br>${CONTACT_LINKS()}</p>
       <p>התקנון עודכן לאחרונה ב-${UPDATED}.</p>`);
@@ -907,7 +925,7 @@ function buildAccessibility() {
       </ul>
       <p>ההגדרות נשמרות בדפדפן שלכם ונשארות פעילות בכל עמודי האתר ובביקורים הבאים. כפתור "איפוס הגדרות" מחזיר את התצוגה הרגילה.</p>
       <h2>תאימות</h2>
-      <p>האתר נבדק בגרסאות העדכניות של Chrome, Edge, Firefox ו-Safari, במחשב ובנייד (Android ו-iOS), ועם קורא המסך NVDA.</p>
+      <p>האתר נבנה לפי תקני האינטרנט המקובלים, ומיועד לגרסאות העדכניות של הדפדפנים הנפוצים, במחשב ובנייד. אם משהו לא עובד אצלכם, ספרו לנו ונטפל בזה.</p>
       <h2>שירות פיזי</h2>
       <p>חיה טאלר אינה מקבלת קהל במשרד או בסטודיו. פגישות מתקיימות בבית הלקוחות, באתר הפרויקט או בשיחת וידאו. אם אתם צריכים התאמה כלשהי לפגישה, ספרו לנו כשאתם מתאמים אותה, ונדאג לה.</p>
       <h2>נקודות לתשומת לב</h2>
@@ -943,9 +961,9 @@ page('contact.html', buildContact);
 page('testimonials.html', buildTestimonials);
 page('questionnaire.html', buildQuestionnaire);
 // דף נחיתה למעצבות (לא מקושר מהאתר) - build/program-page.js
-page('program.html', () => require('./program-page.js')({ head, S, ARROW, ASSET_V, FORM_NOTE }));
+page('program.html', () => require('./program-page.js')({ head, S, ARROW, ASSET_V, FORM_NOTE, HONEYPOT, YEAR }));
 // דף נחיתה למשפצים: סדרת הסרטונים (לא מקושר מהאתר) - build/series-page.js
-page('series.html', () => require('./series-page.js')({ head, S, ARROW, ASSET_V, FORM_NOTE }));
+page('series.html', () => require('./series-page.js')({ head, S, ARROW, ASSET_V, FORM_NOTE, HONEYPOT, YEAR }));
 page('privacy.html', buildPrivacy);
 page('terms.html', buildTerms);
 page('accessibility.html', buildAccessibility);
@@ -994,6 +1012,12 @@ if (PROD) {
   [['/אודות/', '/about'], ['/יצירת-קשר/', '/contact'], ['/מאמרים/', '/blog'], ['/בלוג/', '/blog'], ['/פרויקטים/', '/projects'], ['/pro/', '/projects'],
    ['/הדמיות/', '/'], ['/דף-נחיתה-הדמיות/', '/'], ['/אדריכלות-ועיצוב-פנים/', '/'], ['/author/chaya/', '/about'], ['/sample-page/', '/'],
    ['/הצהרת-נגישות/', '/accessibility'], ['/מדיניות-פרטיות/', '/privacy'], ['/feed/', '/blog']].forEach(([a, b]) => add(a, b));
+  rules.push('/wp-sitemap.xml /sitemap.xml 301', '/sitemap_index.xml /sitemap.xml 301');
+  // תמונות מהאתר הישן שיש להן גרסה חדשה (גוגל תמונות, קישורים ישנים)
+  for (const [src, o] of Object.entries(OPT)) {
+    const f = `images/opt/${o.id}-${o.w[o.w.length - 1]}.webp`;
+    if (/^https:\/\/(www\.)?taler-arc\.com\/wp-content\//.test(src) && fs.existsSync(path.join(DIST, f))) rules.push(`${new URL(src).pathname} /${f} 301`);
+  }
   rules.push(`${enc('/category/')}* /blog 301`, `${enc('/cat-pro/')}* /projects 301`, '/category/* /blog 301', '/cat-pro/* /projects 301', '/index.html / 301');
   fs.writeFileSync(path.join(DIST, '_redirects'), [...new Set(rules)].join('\n') + '\n');
 
@@ -1011,9 +1035,7 @@ if (PROD) {
   Cache-Control: public, max-age=31536000, immutable
 /images/opt/*
   Cache-Control: public, max-age=31536000, immutable
-/images/*
-  Cache-Control: public, max-age=604800
-/videos/*
+${[...refs].filter((r) => /^images\//.test(r) && !/^images\/opt\//.test(r) && fs.existsSync(path.join(DIST, r))).map((r) => `/${r}\n  Cache-Control: public, max-age=604800\n`).join('')}/videos/*
   Cache-Control: public, max-age=604800
 `);
   console.log('dist:', pages.length, 'pages,', refs.size, 'files,', rules.length, 'redirects');

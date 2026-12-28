@@ -7,7 +7,7 @@
 // קישור התשלום (Sumit). ריק = הכפתורים פותחים וואטסאפ עם הודעה מוכנה. המחיר שם צריך להיות זהה ל-price ב-program-data.js.
 const PROGRAM_PAY_URL = 'https://pay.sumit.co.il/oluow/1b376gn/1b376go/payment/';
 
-module.exports = function buildProgram({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
+module.exports = function buildProgram({ head, S, ARROW, ASSET_V, YEAR }) {
   const P = require('./program-data.js');
   const wa = (t) => S.whatsapp + '?text=' + encodeURIComponent(t);
   const payUrl = PROGRAM_PAY_URL || wa('היי חיה, אני רוצה לרכוש את ' + P.name);
@@ -60,7 +60,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
     <div class="ct-pg-hero__shade" aria-hidden="true"></div>
     <div class="ct-pg-hero__text">
       <h1 class="ct-pg-hero__title">${P.hero.title.join('<br>')}</h1>
-      <div class="ct-pg-hero__btns">${buy('לרכישת הפרוגרמה', 'ct-btn--light')}<a class="ct-pg__textlink ct-pg__textlink--light" href="#sol">רוצה להציץ קודם?</a></div>
+      <div class="ct-pg-hero__btns">${buy('לרכישת הפרוגרמה', 'ct-btn--light')}<a class="ct-pg__textlink ct-pg__textlink--light" href="#sol">לראות איך זה נראה מבפנים</a></div>
     </div>
     <!-- מוקאפ אייפד מצולם; המסך החי מולבש עליו בזווית ע"י assets/program-demo.js -->
     <div class="ct-pg-ipad"><img src="images/program/ipad.webp" alt="" width="1860" height="1305">${tablet(2, 'ct-pg-tab--hero')}</div>
@@ -204,27 +204,6 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
     </ul>
   </section>
 
-  <!-- הצצה -->
-  <section class="ct-pg-sec ct-pg-peek" id="peek">
-    <div class="ct-pg-peek__text" data-a>
-      <h2 class="ct-pg__h2">${P.peek.title}</h2>
-      <p class="ct-body">${P.peek.text}</p>
-      <form class="ct-pg-form" novalidate>
-        <div class="ct-pg-form__f"><label for="pg-name">שם <span>*</span></label><input id="pg-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="ct-pg-form__f"><label for="pg-phone">טלפון <span>*</span></label><input id="pg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
-        <div class="ct-pg-form__f"><label for="pg-email">מייל <span>*</span></label><input id="pg-email" name="email" type="email" autocomplete="email" dir="ltr" required></div>
-        <div class="ct-pg-form__f ct-pg-form__f--wide"><label for="pg-q">יש לי שאלה על הפרוגרמה</label><textarea id="pg-q" name="question" rows="2"></textarea></div>
-        <p class="ct-pg-form__err" role="alert" hidden>נא למלא שם, טלפון ומייל תקינים</p>
-        <button class="ct-btn ct-btn--solid" type="submit"><span class="ct-btn__label">שלחי לי קישור הצצה</span>${ARROW}</button>
-        <p class="ct-form__err-msg" role="alert" hidden></p>
-        <p class="ct-pg-form__note">${FORM_NOTE}</p>
-      </form>
-      <div class="ct-pg-form__done" role="status" aria-live="polite" hidden><h3>תודה!</h3><p class="ct-body">קיבלתי את הפרטים - קישור ההצצה בדרך אלייך.</p></div>
-      <p class="ct-pg-peek__links"><a class="ct-pg__textlink" href="${payUrl}"${payAttrs}>לרכישה ישירה</a><a class="ct-pg__textlink" href="${askUrl}" target="_blank" rel="noopener">לכל שאלה נוספת - אנחנו כאן</a></p>
-    </div>
-    <div class="ct-pg-peek__tab" data-a>${tablet(1, 'ct-pg-tab--peek')}</div>
-  </section>
-
   <!-- סגירה: תמונה על כל הכרטיס עם גוון כהה -->
   <section class="ct-pg-close">
     <img class="ct-pg-close__bg" src="${P.photos.close}" alt="" aria-hidden="true" loading="lazy">
@@ -238,7 +217,7 @@ module.exports = function buildProgram({ head, S, ARROW, ASSET_V, FORM_NOTE }) {
     </div>
   </section>
 
-  <footer class="ct-pg-foot"><p>© ${new Date().getFullYear()} חיה טאלר - אדריכלות ועיצוב פנים</p><p><a href="tel:${S.phoneIntl}">${S.phone}</a> · <a href="mailto:${S.email}">${S.email}</a></p></footer>
+  <footer class="ct-pg-foot"><p>© ${YEAR} חיה טאלר - אדריכלות ועיצוב פנים</p><p><a href="tel:${S.phoneIntl}">${S.phone}</a> · <a href="mailto:${S.email}">${S.email}</a></p><p><a href="terms.html">תקנון</a> · <a href="terms.html#cancel">ביטול עסקה</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p></footer>
 
   <!-- פס רכישה צמוד בנייד -->
   <div class="ct-pg-bar"><span>${P.name} · <strong>${P.price} ₪</strong></span><a href="${payUrl}"${payAttrs}>לרכישה</a></div>

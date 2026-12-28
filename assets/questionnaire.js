@@ -37,7 +37,14 @@
     return true;
   };
   var check = function (list) {
-    return list.filter(function (item) { var ok = isValid(item); item.classList.toggle('is-error', !ok); return !ok; });
+    return list.filter(function (item) { var ok = isValid(item); item.classList.toggle('is-error', !ok); mark(item, !ok); return !ok; });
+  };
+  // לקוראי מסך: השדה מסומן כשגוי ומחובר להודעת השגיאה שלו
+  var mark = function (item, bad) {
+    [].forEach.call(item.querySelectorAll('input:not(.ct-q__othertext),textarea'), function (el) {
+      if (bad) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'err-' + item.getAttribute('data-q')); }
+      else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+    });
   };
   // גלילה: דרך Lenis (הגלילה החלקה של האתר) אם קיים - אחרת הוא "מחזיר" את הדף למקום הקודם
   var stickyOffset = function () {
@@ -101,7 +108,10 @@
     save();
     // מעבר שלב: קופצים לתחילת המסך החדש (מתחת למחוון הצמוד)
     if (scroll) goTo(steps[i].getBoundingClientRect().top + scrollY - stickyOffset(), true);
+    if (scroll) focusOn(steps[i].querySelector('.ct-q__part-title'));
   };
+  // הפוקוס עובר לכותרת, כדי שמי שגולש במקלדת או בקורא מסך ימשיך מהמקום הנכון
+  var focusOn = function (el) { if (el) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } };
   var stepItems = function (i) { return [].slice.call(steps[i].querySelectorAll('.ct-q__item')); };
 
   form.addEventListener('click', function (e) {
@@ -121,7 +131,7 @@
     try {
       var data = { step: current, v: {} };
       [].forEach.call(form.elements, function (el) {
-        if (!el.name || NO_SAVE[el.name]) return; // פרטי קשר לא נשמרים בדפדפן (פרטיות)
+        if (!el.name || el.name === 'ct_extra' || NO_SAVE[el.name]) return; // פרטי קשר לא נשמרים בדפדפן (פרטיות)
         if (el.type === 'radio') { if (el.checked) data.v[el.name] = el.value; }
         else if (el.value) data.v[el.name] = el.value;
       });
@@ -144,16 +154,16 @@
     return Math.min(Math.max(+data.step || 0, 0), steps.length - 1);
   };
   var hadSaved = false;
-  try { hadSaved = !!localStorage.getItem(KEY); } catch (err) {}
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); hadSaved = !!sv && (+sv.step > 0 || Object.keys(sv.v || {}).length > 0); } catch (err) {}
   show(restore(), false);
   if (hadSaved) {
     var note = document.createElement('p');
     note.className = 'ct-q__restored';
-    note.innerHTML = 'המשכנו מהמקום שבו עצרתם - התשובות שלכם נשמרו. <button type="button" class="ct-q__reset">להתחיל מחדש</button>';
+    note.innerHTML = 'המשכנו מהמקום שבו עצרתם - התשובות שלכם נשמרו. את פרטי הקשר בשלב הראשון צריך למלא שוב, כי מטעמי פרטיות הם לא נשמרים. <button type="button" class="ct-q__reset">להתחיל מחדש</button>';
     form.insertBefore(note, steps[0]);
     note.querySelector('.ct-q__reset').addEventListener('click', function () {
       try { localStorage.removeItem(KEY); } catch (err) {}
-      form.reset(); items.forEach(function (it) { it.classList.remove('is-error'); });
+      form.reset(); items.forEach(function (it) { it.classList.remove('is-error'); mark(it, false); });
       note.remove(); show(0, true); progress();
     });
   }
@@ -164,12 +174,12 @@
   });
   form.addEventListener('input', function (e) {
     var item = e.target.closest('.ct-q__item');
-    if (item && item.classList.contains('is-error') && isValid(item)) item.classList.remove('is-error');
+    if (item && item.classList.contains('is-error') && isValid(item)) { item.classList.remove('is-error'); mark(item, false); }
     progress(); save();
   });
   form.addEventListener('change', function (e) {
     var item = e.target.closest('.ct-q__item');
-    if (item && item.classList.contains('is-error') && isValid(item)) item.classList.remove('is-error');
+    if (item && item.classList.contains('is-error') && isValid(item)) { item.classList.remove('is-error'); mark(item, false); }
     progress(); save();
   });
   // Enter בשדה טקסט לא שולח את הטופס באמצע - עובר לשלב הבא
@@ -201,7 +211,8 @@
     });
     var payload = { form: 'שאלון התאמה', submittedAt: new Date().toISOString(), points: points, answers: answers,
       email: valueOf(form.querySelector('[data-q="email"]')), phone: valueOf(form.querySelector('[data-q="phone"]')),
-      family: valueOf(form.querySelector('[data-q="family"]')) };
+      family: valueOf(form.querySelector('[data-q="family"]')),
+      extra: form.querySelector('[name="ct_extra"]').value, ms: Math.round(performance.now()) };
     window.CT_LAST_SUBMISSION = payload;
 
     var btn = submitBox.querySelector('button[type="submit"]');
@@ -210,6 +221,7 @@
       form.hidden = true; done.hidden = false;
       if (bar) bar.style.transform = 'scaleX(1)';
       goTo(done.getBoundingClientRect().top + scrollY - 160, true);
+      focusOn(done.querySelector('.ct-q__done-title'));
     };
     var errBox = submitBox.querySelector('.ct-form__err-msg');
     if (errBox) errBox.hidden = true;

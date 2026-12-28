@@ -58,7 +58,7 @@ html body .ct-head .ct-head__nav a[aria-current="page"],
 html body .ct-page :is(.ct-tm__kicker,.ct-tm__count,.ct-tm__cur,.ct-man__eyebrow,.ct-xp__no,.ct-post__cat,.ct-foot__h,.ct-step__label,
   .ct-tcard__more-label,.ct-tcard__proj,.ct-q__reset,.ct-q__part-label,.ct-home-link,.ct-aside__h,.ct-pg-after__end,.ct-pg__textlink,.ct-ab__kicker),
 html body .ct-page a > small,html body .ct-page nav span[aria-current="page"]{color:var(--green-t) !important}
-html body .ct-page :is(.ct-xp__row.is-active .ct-xp__no,.ct-blog__gold,.ct-credits__t,.ct-pg-after__list .ct-pg__no,.ct-q__stepper-no){color:var(--gold-t) !important}
+html body .ct-page :is(.ct-xp__row.is-active .ct-xp__no,.ct-blog__gold,.ct-credits__t,.ct-pg-after__list .ct-pg__no,.ct-q__stepper-no,.ct-proj__no,.ct-post__no,.ct-man__no,.ct-pg__no){color:var(--gold-t) !important}
 html body .ct-page :is(.ct-tcard__who,.ct-pg-rev__card figcaption){color:var(--gold-t2) !important}
 html body .ct-page :is(.ct-foot__bar p,.ct-foot__credit,.ct-form__note,.ct-form label,.ct-q__stepper-name){color:var(--gray-t) !important}
 html body .ct-page .vs-chap__no{color:#b08b3c !important}
@@ -100,6 +100,9 @@ html.a11y-cursor .ct-cursor,html.a11y-cursor .ct-cursor-ring{display:none !impor
 html body .ct-page .ct-form__note a,html body .ct-page .ct-q__privacy a,.ct-pg-form__note a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 .ct-pg-form__note{grid-column:1 / -1;margin:0;font-size:var(--fs-5,16px);line-height:1.4;color:var(--gray-t)}
 .vs-form__opt{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;font-size:var(--fs-5,16px);line-height:1.4;color:rgba(255,255,255,.92);cursor:pointer}
+html body .ct-page.ct-pg .ct-pg__textlink.ct-pg__textlink--light{color:#fff !important}
+html body .ct-page .ct-hero .ct-kicker{color:var(--green-t) !important}
+.ct-page .ct-pg-stamp{background:var(--gold-t);box-shadow:0 0 0 4px var(--gold-t),inset 0 0 0 1px rgba(255,255,255,.75),0 0 0 5px rgba(255,255,255,.55)}
 .vs-form__opt input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold)}
 
 /* ---------- הדגמת הפרוגרמה: אזור לחיצה נוח במגע בלי לשנות את המראה ---------- */

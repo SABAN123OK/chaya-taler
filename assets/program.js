@@ -1,55 +1,6 @@
-/* דף הפרוגרמה (program.html): טופס "רוצה להציץ קודם?" + פס רכישה צמוד בנייד.
-   שליחת הטופס: כרגע אין יעד - בשלב Lovable יוגדר window.CT_FORM_ENDPOINT (POST של JSON).
-   עד אז מוצגת הודעת תודה, והנתונים נשמרים ב-window.CT_LAST_PEEK לבדיקה. */
+/* דף הפרוגרמה (program.html): קישורי עוגן, פס רכישה צמוד בנייד, יתרונות ושאלות נפוצות. */
 (function () {
-  /* ---------- טופס הצצה ---------- */
-  var form = document.querySelector('.ct-pg-form');
-  if (form) {
-    var err = form.querySelector('.ct-pg-form__err');
-    var done = document.querySelector('.ct-pg-form__done');
-    var val = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
-    var rules = {
-      name: function (v) { return v.length > 1; },
-      phone: function (v) { return /^[0-9+\-\s()]{9,16}$/.test(v) && v.replace(/\D/g, '').length >= 9; },
-      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-    };
-    var check = function () {
-      var bad = [];
-      Object.keys(rules).forEach(function (n) {
-        var ok = rules[n](val(n));
-        form.querySelector('[name="' + n + '"]').closest('.ct-pg-form__f').classList.toggle('is-error', !ok);
-        if (!ok) bad.push(n);
-      });
-      return bad;
-    };
-    form.addEventListener('input', function (e) {
-      var f = e.target.closest('.ct-pg-form__f');
-      if (f && f.classList.contains('is-error') && rules[e.target.name] && rules[e.target.name](e.target.value.trim())) f.classList.remove('is-error');
-    });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var bad = check();
-      err.hidden = !bad.length;
-      if (bad.length) { form.querySelector('[name="' + bad[0] + '"]').focus(); return; }
-      var payload = { form: 'הצצה לפרוגרמה', submittedAt: new Date().toISOString(), name: val('name'), phone: val('phone'), email: val('email'), question: val('question') };
-      window.CT_LAST_PEEK = payload;
-      var btn = form.querySelector('button[type="submit"]');
-      var finish = function () { form.hidden = true; done.hidden = false; };
-      var errBox = form.querySelector('.ct-form__err-msg');
-      if (errBox) errBox.hidden = true;
-      if (window.CT_FORM_ENDPOINT) {
-        if (btn.disabled) return;
-        btn.classList.add('is-loading'); btn.disabled = true;
-        fetch(window.CT_FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
-          .catch(function () { btn.classList.remove('is-loading'); btn.disabled = false; if (errBox) { errBox.textContent = 'השליחה לא הצליחה. נסי שוב בעוד רגע, או כתבי לנו במייל.'; errBox.hidden = false; } });
-      } else {
-        finish();
-      }
-    });
-  }
-
-  /* ---------- קישורי עוגן (#price, #peek) דרך Lenis ---------- */
+  /* ---------- קישורי עוגן (#price, #sol) דרך Lenis ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var t = document.querySelector(a.getAttribute('href'));

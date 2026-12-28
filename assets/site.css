@@ -432,7 +432,7 @@ html.lenis,html.lenis body{height:auto}
   .ct-badge__ring text{font-size:17px}
   .ct-badge__arrow{width:30px}
   .ct-foot{padding:0 clamp(20px,6vw,64px);max-width:860px;margin-inline:auto}
-  .ct-foot__top{grid-template-columns:1fr 1fr;gap:36px 20px;padding:56px 0 40px}
+  .ct-foot__top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 20px;padding:56px 0 40px}
   .ct-foot__brand{grid-column:1 / -1}
   .ct-foot__word{font-size:38px;letter-spacing:.28em}
   .ct-foot__tag{font-size:13px}
@@ -979,4 +979,6 @@ html.lenis,html.lenis body{height:auto}
 @media (prefers-reduced-motion:reduce){
   .ct-slide{transition:opacity 1.2s ease!important;transform:none!important}
   .ct-grain,.ct-gold::after,.ct-scroll i::after{animation:none}
+  /* "הפחתת תנועה": בלי אנימציות ומעברים בכל האתר (התמונות הצפות קופאות במקומן, ב-pages.css) */
+  *:not(.ct-cta__float),*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }

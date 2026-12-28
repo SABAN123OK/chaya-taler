@@ -17,7 +17,7 @@
   }
   function next(){if(root.classList.contains('a11y-motion')) return; /* "עצירת אנימציות" בתפריט הנגישות עוצרת גם את הסליידר */ cur=(cur+1)%total;show(cur)}
   if(total) show(0);
-  function startTimer(){if(!total) return;clearInterval(timer);timer=setInterval(next,6000)}
+  function startTimer(){if(!total||!motion) return; /* "הפחתת תנועה" במערכת ההפעלה: בלי סליידר אוטומטי */clearInterval(timer);timer=setInterval(next,6000)}
   document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(timer):startTimer()});
 
   /* ---------- המלצות: סליידר + חלון חד מיושר לרקע ---------- */
@@ -98,7 +98,7 @@
       },350);
       xpRestart();
     };
-    var xpRestart=function(){clearInterval(xpT);xpT=setInterval(function(){if(!xpHover&&!document.hidden) xpShow((xpCur+1)%xpRows.length)},7000)};
+    var xpRestart=function(){clearInterval(xpT);if(!motion) return;xpT=setInterval(function(){if(!xpHover&&!document.hidden&&!root.classList.contains('a11y-motion')) xpShow((xpCur+1)%xpRows.length)},7000)};
     xpRows.forEach(function(r,i){
       var b=r.querySelector('.ct-xp__btn');
       b.addEventListener('click',function(){xpShow(i)});
@@ -114,13 +114,22 @@
   var form=page.querySelector('.ct-form');
   if(form){
     var wrap=form.parentElement;
+    /* הודעות השגיאה: ריקות עד שיש שגיאה, ואז מוקראות (role=alert) ומחוברות לשדה */
+    [].forEach.call(form.querySelectorAll('.ct-field__err'),function(er){
+      var inp=er.parentElement.querySelector('input,textarea'); if(!inp) return;
+      er.id=inp.id+'-err'; er.setAttribute('role','alert'); er.setAttribute('data-msg',er.textContent); er.textContent='';
+    });
     var check=function(inp){
       var f=inp.closest('.ct-field'); if(!f) return true;
       var v=inp.value.trim(), ok=true;
       if(inp.required&&!v) ok=false;
-      else if(inp.type==='tel'&&v) ok=/^[0-9+\-\s]{9,15}$/.test(v)&&v.replace(/\D/g,'').length>=9;
-      else if(inp.type==='email'&&v) ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      f.classList.toggle('is-error',!ok); return ok;
+      else if(inp.type==='tel'&&v) ok=/^[0-9+\-\s()]{9,16}$/.test(v)&&v.replace(/\D/g,'').length>=9;
+      else if(inp.type==='email'&&v) ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      f.classList.toggle('is-error',!ok);
+      var er=f.querySelector('.ct-field__err');
+      if(er){var msg=ok?'':er.getAttribute('data-msg'); if(er.textContent!==msg) er.textContent=msg;}
+      if(ok){inp.removeAttribute('aria-invalid');inp.removeAttribute('aria-describedby')} else {inp.setAttribute('aria-invalid','true');if(er) inp.setAttribute('aria-describedby',er.id)}
+      return ok;
     };
     [].forEach.call(form.querySelectorAll('input,textarea'),function(inp){
       inp.addEventListener('blur',function(){if(inp.value) check(inp)});
@@ -137,12 +146,12 @@
       /* שליחה: בהפקה (Cloudflare) CT_FORM_ENDPOINT = /api/form, שמעביר את הפנייה לחיה במייל (functions/api/form.js).
          בתצוגה המקדימה אין יעד, ומוצגת רק הודעת התודה */
       var endpoint=window.CT_FORM_ENDPOINT;
-      var finish=function(){btn.classList.remove('is-loading');btn.disabled=false;wrap.style.minHeight=wrap.offsetHeight+'px';wrap.classList.add('is-sent');};
+      var finish=function(){btn.classList.remove('is-loading');btn.disabled=false;wrap.style.minHeight=wrap.offsetHeight+'px';wrap.classList.add('is-sent');var t=wrap.querySelector('.ct-form__done-title');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}};
       var fail=function(){btn.classList.remove('is-loading');btn.disabled=false;if(errBox){errBox.textContent='השליחה לא הצליחה. נסו שוב בעוד רגע, או פנו אלינו ישירות בטלפון או במייל.';errBox.hidden=false;}};
       var val=function(n){var el=form.querySelector('[name="'+n+'"]');return el?el.value.trim():''};
       var type=form.querySelector('input[name="type"]:checked');
       if(endpoint){
-        fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'יצירת קשר',page:location.pathname,name:val('name'),phone:val('phone'),email:val('email'),message:val('message'),type:type?type.value:''})})
+        fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'יצירת קשר',page:location.pathname,name:val('name'),phone:val('phone'),email:val('email'),message:val('message'),type:type?type.value:'',extra:val('ct_extra'),ms:Math.round(performance.now())})})
           .then(function(r){if(!r.ok) throw new Error(r.status); finish();}).catch(fail);
       } else setTimeout(finish,600);
     });
@@ -167,7 +176,9 @@
     setTimeout(function(){page.classList.add('is-loaded');startTimer()},Math.max(0,2150-(Date.now()-t0)));
   }
   if(!motion){page.classList.add('is-loaded');startTimer();window.__ctOk=true;return}
-  if(!first||first.complete) ready(); else {first.addEventListener('load',ready);first.addEventListener('error',ready)}
+  /* נייד: בלי מסך טעינה ובלי השהיה - התוכן מופיע מיד (assets/pages.css) */
+  if(matchMedia('(max-width:767.98px)').matches){loaded=true;page.classList.add('is-loaded');startTimer()}
+  else if(!first||first.complete) ready(); else {first.addEventListener('load',ready);first.addEventListener('error',ready)}
   setTimeout(ready,2600);
 
   /* ---------- פיצול אותיות ---------- */
