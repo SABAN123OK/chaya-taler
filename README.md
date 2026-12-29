@@ -23,7 +23,10 @@
 לחיצה כפולה על **`open-site.bat`** (בתיקייה "חיה טאלר", ליד new-site). הוא מפעיל שרת מקומי בחלון קטן וממוזער ופותח את האתר בדפדפן בכתובת http://localhost:5175/index.html. לסגירה — סוגרים את החלון הממוזער. אם האתר כבר פועל, הלחיצה פשוט פותחת אותו שוב.
 
 ## מבנה
-- **`admin.html` — עמוד הניהול** (מוגן בסיסמה): עריכה, הוספה, מחיקה וסידור של פרויקטים, מאמרים, המלצות (כולל הציטוטים בדף הבית) ושאלות שאלון ההתאמה. כל שמירה נשמרת ישירות במאגר ב-GitHub, ו-GitHub Actions (`.github/workflows/build-site.yml`) בונה מחדש את העמודים. האתר מתעדכן תוך כ-2 דקות. ההרשאה היא מפתח גישה של GitHub שנשמר מוצפן בסיסמת הניהול ב-`data/admin-key.json` (ההגדרה נעשית פעם אחת במסך "הגדרה ראשונה"). בדיקה מקומית בלי לשמור כלום: `http://localhost:5175/admin.html?local`.
+- **`admin.html` — פאנל הניהול** (`taler-arc.com/admin`): דשבורד (פניות וכניסות לאתר), פניות, עמודים, פרויקטים, בלוג, המלצות, שאלון ומדיה. הממשק ב-`assets/admin.js` ו-`assets/admin.css`, השרת ב-`functions/api/admin/`, `functions/api/hit.js` ו-`server/db.js`. כל שמירת תוכן נשמרת במאגר ב-GitHub דרך השרת, והאתר נבנה מחדש. הפניות והכניסות נשמרות ב-Cloudflare D1.
+  - **הגדרות ב-Cloudflare** (פרויקט chaya-taler, Settings): binding של D1 בשם `DB`, וסודות `ADMIN_PASSWORD` (14 תווים לפחות) ו-`GITHUB_TOKEN` (רק למאגר הזה, Contents: Read and write). הטבלאות נוצרות לבד.
+  - **בדיקה במחשב, בלי לגעת באתר החי:** `node build/build-site.js --prod && node build/admin-dev.js`, ואז http://localhost:5180/admin
+  - רשימת העמודים והמדיה (`assets/admin-index.json`) נוצרת בבנייה עם `--prod`.
 - `data/` — **כל התוכן** ("מסד הנתונים"): `projects.json`, `posts.json`, `testimonials.json`, `questionnaire.json`, `site.json` (פרטי קשר). נערך מעמוד הניהול. תמונות שמעלים שם נשמרות ב-`images/opt/u…-<רוחב>.webp`.
 - `assets/site.css`, `assets/site.js` — העיצוב וההתנהגות מקובץ העיצוב המקורי.
 - `assets/pages.css` — עמודים פנימיים, כותרת עליונה ותפריט נייד. `assets/nav.js` — התפריט.
@@ -52,7 +55,7 @@
 
 ## מצב האתר
 **באוויר ב-https://taler-arc.com מ-28.12.2026** (Cloudflare Pages, פרויקט `chaya-taler`). כל push ל-main, וגם כל שמירה בעמוד הניהול, מעדכנים את האתר החי.
-- **עמוד הניהול** נשאר ב-https://saban123ok.github.io/chaya-taler/admin.html ולא עולה לדומיין.
+- **פאנל הניהול** ב-https://taler-arc.com/admin (לא מאונדקס בגוגל). הכתובת הישנה ב-github.io מפנה אליו.
 - **ה-DNS** מנוהל ב-Cloudflare. הדומיין רשום ב-Vangus, ושם גם תיבות המייל של הדומיין (MX: c5.vangus.io). לא לבטל את האחסון לפני שמגבים אותן.
 - **חזרה לאתר הישן:** להחזיר ב-Cloudflare רשומת A של taler-arc.com ל-35.246.200.101.
 
@@ -64,7 +67,7 @@
 
 - **הבנייה:** `node build/build-site.js --prod` בונה את גרסת ההפקה לתיקייה `dist/`.
   - **מה נכנס:** קנוניקל ל-taler-arc.com, sitemap, robots פתוח, הפניות 301 מכתובות הוורדפרס (`_redirects`), כותרות אבטחה ומטמון (`_headers`), עמוד 404, וטפסים שנשלחים ל-`/api/form`.
-  - **מה לא נכנס:** עמוד הניהול, ניסויי `hero-*`, תיקיות `build/` ו-`design/`, וקבצים שאף עמוד לא משתמש בהם.
+  - **מה לא נכנס:** ניסויי `hero-*`, תיקיות `build/` ו-`design/`, וקבצים שאף עמוד לא משתמש בהם.
 - **בלי `--prod`:** נבנית התצוגה המקדימה ל-GitHub Pages, עם noindex. עמוד הניהול נשאר שם.
 - **הגדרת הפרויקט ב-Cloudflare:** Workers & Pages → Create → Pages → חיבור למאגר `chaya-taler`.
   - Build command: `node build/build-site.js --prod`

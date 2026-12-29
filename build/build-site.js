@@ -101,7 +101,7 @@ ${PROD && !PAGE.noindex ? '' : '<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-${PROD ? "<script>window.CT_FORM_ENDPOINT='/api/form'</script>\n" : ''}${A11Y_EARLY}
+${PROD ? "<script>window.CT_FORM_ENDPOINT='/api/form';addEventListener('load',function(){try{navigator.sendBeacon('/api/hit',location.pathname)}catch(e){}})</script>\n" : ''}${A11Y_EARLY}
 ${MOTION_A11Y}
 <link rel="preload" href="fonts/Plinko_Fs-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -834,7 +834,7 @@ function buildPrivacy() {
       <h2>ספקי השירות שלנו</h2>
       <p>כדי להפעיל את האתר ואת הטפסים אנחנו נעזרים בספקים חיצוניים. המידע נשמר אצלם רק לצורך מתן השירות לנו:</p>
       <ul>
-        <li><strong>Cloudflare:</strong> אחסון האתר והעברת הטפסים.</li>
+        <li><strong>Cloudflare:</strong> אחסון האתר, העברת הטפסים, ושמירת הפניות וספירת הכניסות במערכת הניהול של האתר.</li>
         <li><strong>Resend:</strong> שליחת הפניות אל חיה במייל.</li>
         <li><strong>רב מסר:</strong> מערכת הדיוור, שבה נשמרים פרטי הנרשמים לסדרת הסרטונים ולעדכונים.</li>
         <li><strong>Sumit:</strong> דף התשלום, הסליקה והחשבוניות של הפרוגרמה.</li>
@@ -844,7 +844,7 @@ function buildPrivacy() {
       </ul>
       <p>חלק מהספקים מאחסנים מידע בשרתים מחוץ לישראל, בעיקר בארצות הברית ובאירופה. ההעברה נעשית בהתאם לתקנות הגנת הפרטיות (העברת מידע אל מאגרי מידע שמחוץ לגבולות המדינה), התשס"א-2001.</p>
       <h2>עוגיות ומידע שנשמר בדפדפן</h2>
-      <p>באתר אין עוגיות מעקב, אין כלי סטטיסטיקה ואין פרסום מותאם אישית. בדפדפן שלכם בלבד (localStorage) נשמרים שני דברים:</p>
+      <p>באתר אין עוגיות מעקב ואין פרסום מותאם אישית. אנחנו סופרים כניסות לעמודים בספירה כללית, בלי עוגיות ובלי לשמור את כתובת ה-IP: כדי לא לספור אותו גולש פעמיים נוצר ממנה ומסוג הדפדפן קוד שמתחלף כל יום ונמחק תוך זמן קצר. בדפדפן שלכם בלבד (localStorage) נשמרים שני דברים:</p>
       <ul>
         <li>ההגדרות שבחרתם בתפריט הנגישות.</li>
         <li>טיוטת התשובות לשאלון ההתאמה, בלי פרטי הקשר, כדי שתוכלו להמשיך מאותה נקודה. הטיוטה נמחקת אחרי השליחה או בלחיצה על "להתחיל מחדש".</li>
@@ -853,7 +853,7 @@ function buildPrivacy() {
       <h2>כמה זמן נשמר המידע</h2>
       <p>פניות ושאלונים נשמרים כל עוד הם דרושים לטיפול בפנייה, ועד שנתיים לכל היותר אם לא נוצרה התקשרות. פרטים של לקוחות נשמרים כל עוד מתקיימת ההתקשרות ולפי מה שהחוק מחייב, למשל לעניין ספרי חשבונות. פרטי הנרשמים לדיוור נשמרים עד שמבקשים להסיר אותם.</p>
       <h2>אבטחת מידע</h2>
-      <p>האתר מוגש בחיבור מוצפן (HTTPS), והגישה למידע שמתקבל מוגבלת לחיה טאלר. כדי למנוע ספאם, כתובת ה-IP של מי ששולח טופס נבדקת באופן אוטומטי ונשמרת בצורה מקודדת לכמה דקות בלבד. אנחנו נוקטים אמצעים סבירים להגנה על המידע, אבל אין מערכת שמוגנת לחלוטין.</p>
+      <p>האתר מוגש בחיבור מוצפן (HTTPS), והגישה למידע שמתקבל מוגבלת לחיה טאלר ולמי שמתחזק עבורה את האתר. כדי למנוע ספאם, כתובת ה-IP של מי ששולח טופס נבדקת באופן אוטומטי ונשמרת בצורה מקודדת לכמה דקות בלבד. אנחנו נוקטים אמצעים סבירים להגנה על המידע, אבל אין מערכת שמוגנת לחלוטין.</p>
       <h2>הזכויות שלכם</h2>
       <p>לפי חוק הגנת הפרטיות, אתם רשאים לעיין במידע שנשמר עליכם, לבקש לתקן מידע שגוי ולבקש למחוק מידע או להסיר אתכם מרשימת הדיוור. הפנייה נעשית במייל או בטלפון, ונענה לה תוך 30 יום:<br>${CONTACT_LINKS()}</p>
       <h2>קטינים</h2>
@@ -979,6 +979,44 @@ ${SITEMAP.map(({ f, date }) => `  <url><loc>${pageUrl(f)}</loc>${date ? `<lastmo
 fs.writeFileSync(path.join(OUTDIR, 'sitemap.xml'), sitemap);
 console.log('built', SITEMAP.length + 1, 'pages');
 
+// ---------- פאנל הניהול (taler-arc.com/admin): העמוד, ורשימת העמודים והמדיה שבאתר (assets/admin-index.json) ----------
+function adminFiles(pages, refs) {
+  const byId = new Map(Object.entries(OPT).map(([src, o]) => [o.id, { src, o }]));
+  const media = new Map(), idx = [];
+  const kb = (rel) => { try { return Math.max(1, Math.round(fs.statSync(path.join(ROOT, rel)).size / 1024)); } catch { return 0; } };
+  const addMedia = (rel, page) => {
+    try { rel = decodeURIComponent(rel); } catch {}
+    const m = rel.match(/^images\/opt\/(.+)-\d+\.webp$/), hit = m && byId.get(m[1]);
+    const key = hit ? hit.src : rel;
+    if (!media.has(key)) {
+      if (!hit && (!/^(images|videos)\/.+\.(jpe?g|png|webp|gif|svg|mp4)$/i.test(rel) || !fs.existsSync(path.join(ROOT, rel)))) return;
+      const w = hit && hit.o.w, big = hit ? `images/opt/${hit.o.id}-${w[w.length - 1]}.webp` : rel;
+      media.set(key, { src: key, file: big, thumb: hit ? `images/opt/${hit.o.id}-${w[0]}.webp` : rel, video: /\.mp4$/i.test(rel) || undefined, size: hit ? hit.o.size : undefined, kb: kb(big), pages: [] });
+    }
+    const e = media.get(key);
+    if (page && !e.pages.includes(page)) e.pages.push(page);
+  };
+  const find = (txt) => [...txt.matchAll(/(?:images|videos)\/[^"'()\s,?#<>\\]+/g)].map((m) => m[0]);
+  for (const f of pages) {
+    if (f === '404.html') continue;
+    const html = fs.readFileSync(path.join(DIST, f), 'utf8'), slug = f === 'index.html' ? '' : f.replace(/\.html$/, '');
+    const title = ((html.match(/<title>([^<]*)/) || [])[1] || slug).replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    idx.push({ slug, title });
+    const body = html.slice(html.indexOf('<body'));
+    for (const r of find(body)) addMedia(r, slug || 'index');
+  }
+  for (const r of refs) if (/^(images|videos)\//.test(r)) addMedia(r);
+  // תמונות של פרויקטים מוסתרים: מוצגות רק בפאנל, ולכן מועתקות בגודל קטן
+  const text = ['projects', 'posts', 'testimonials'].map((k) => fs.readFileSync(path.join(ROOT, 'data', k + '.json'), 'utf8')).join('\n');
+  for (const [src, o] of Object.entries(OPT)) if (media.has(src) || text.includes(JSON.stringify(src).slice(1, -1))) for (const w of new Set([o.w[0], o.w.includes(960) ? 960 : o.w[o.w.length - 1]])) refs.add(`images/opt/${o.id}-${w}.webp`);
+  for (const m of media.values()) { refs.add(m.thumb); refs.add(m.file); }
+  fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(DIST, 'assets', 'admin-index.json'), JSON.stringify({ pages: idx, media: [...media.values()] }));
+  const v = require('crypto').createHash('md5').update(['admin.css', 'admin.js'].map((f) => fs.readFileSync(path.join(ROOT, 'assets', f))).join('')).digest('hex').slice(0, 8);
+  fs.writeFileSync(path.join(DIST, 'admin.html'), fs.readFileSync(path.join(ROOT, 'admin.html'), 'utf8').replace(/\?v=\w+/g, '?v=' + v));
+  ['assets/admin.css', 'assets/admin.js', 'fonts/Plinko_Fs-Medium.woff2', 'fonts/Plinko_Fs-Bold.woff2'].forEach((f) => refs.add(f));
+}
+
 // =========================================================
 // הפקה: תיקיית dist/ שעולה ל-Cloudflare Pages (רק מה שהאתר באמת משתמש בו)
 // =========================================================
@@ -997,6 +1035,7 @@ if (PROD) {
   // קבצי CSS/JS שהעמודים טוענים מפנים לתמונות, פונטים וסרטונים נוספים
   for (let round = 0; round < 2; round++)
     for (const r of [...refs]) if (/\.(css|js)$/.test(r) && fs.existsSync(path.join(ROOT, r))) scan(fs.readFileSync(path.join(ROOT, r), 'utf8'));
+  adminFiles(pages, refs);
   const missing = [];
   for (const r of refs) { let rel = r; try { rel = decodeURIComponent(r); } catch {} if (!copy(rel)) missing.push(rel); }
   if (missing.length) console.log('dist: not found (ignored):', missing.filter(m => !/\$\{|\+/.test(m)).slice(0, 20).join(', '));
@@ -1029,6 +1068,11 @@ if (PROD) {
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+/admin
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/assets/admin-index.json
+  X-Robots-Tag: noindex, nofollow
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*

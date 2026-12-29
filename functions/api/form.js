@@ -7,7 +7,10 @@
 //   FORM_TO                      לאן נשלחות הפניות, למשל המייל של חיה. אפשר כמה כתובות מופרדות בפסיק
 //   FORM_FROM                    שולח מדומיין מאומת ב-Resend, למשל: אתר חיה טאלר <site@taler-arc.com>
 //   ALLOWED_HOSTS                (רשות) דומיינים שמהם מותר לשלוח. ברירת מחדל: taler-arc.com, www.taler-arc.com וכתובות הפרויקט ב-chaya-taler.pages.dev
+//   DB                           (רשות, D1) הפנייה נשמרת גם בפאנל הניהול. בלי DB הכל עובד כרגיל, רק במייל
 //   RESPONDER_FORM_ID            (רשות) מזהה טופס ההרשמה ברב מסר. ברירת מחדל: "דף נחיתה - סדרת סרטונים" (לא סודי)
+
+import { db } from '../../server/db.js';
 
 const SERIES = 'סדרת הסרטונים במתנה';
 const RESPONDER_FORM_ID = '2901393';
@@ -111,6 +114,18 @@ async function subscribe(env, d) {
   }
 }
 
+// שמירה לפאנל הניהול. תקלה כאן לא פוגעת בשליחת המייל ולא במה שהגולש רואה.
+async function store(env, d, mailed) {
+  try {
+    const DB = await db(env);
+    if (!DB) return;
+    const answers = Array.isArray(d.answers) ? d.answers.slice(0, 80).map((a) => ({ q: clip(a && a.q, 200), a: clip(a && a.a, 2000) })) : undefined;
+    const data = { type: d.type || undefined, question: d.question || undefined, answers, points: typeof d.points === 'number' ? d.points : undefined, marketing: d.form === SERIES ? d.marketing : undefined };
+    await DB.prepare('INSERT INTO inquiries (at, form, name, phone, email, message, page, data, status, mailed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(Date.now(), d.form, [d.name, d.family].filter(Boolean).join(' '), d.phone || '', d.email || '', d.message || '', d.page || '', JSON.stringify(data), d.form === SERIES ? 'done' : 'new', mailed ? 1 : 0).run();
+  } catch (e) { console.log('store failed:', e.message); }
+}
+
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!hostAllowed(request, env)) return json(403, { ok: false, error: 'origin' });
   if (!env.RESEND_API_KEY || !env.FORM_TO || !env.FORM_FROM) return json(500, { ok: false, error: 'not configured' });
@@ -132,8 +147,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
     await sendMail(env, d);
   } catch (e) {
     console.log('form mail failed:', e.message);
+    waitUntil(store(env, d, false));
     return json(502, { ok: false, error: 'send' });
   }
+  waitUntil(store(env, d, true));
   if (d.form === SERIES) waitUntil(subscribe(env, d).catch((e) => console.log('alert failed:', e.message)));
   return json(200, { ok: true });
 }
