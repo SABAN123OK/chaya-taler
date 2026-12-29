@@ -1,10 +1,11 @@
-# מפיק את תמונות החתימה למייל (images/signature/v3) מקובץ ה-SVG של החתימה.
+# מפיק את תמונות החתימה למייל (images/signature/v4) מקובץ ה-SVG של החתימה.
 # הרצה: python build/signature-gifs.py "<נתיב ל-SVG>"   (דורש playwright + Pillow + Chrome)
 import io, os, re, sys
+import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'images', 'signature', 'v3')   # חתימה חדשה = תיקייה חדשה, כי מיילים שנשלחו ממשיכים לטעון את הישנה
+OUT = os.path.join(ROOT, 'images', 'signature', 'v4')   # חתימה חדשה = תיקייה חדשה, כי מיילים שנשלחו ממשיכים לטעון את הישנה
 svg = open(sys.argv[1], encoding='utf-8').read()
 svg = svg[svg.index('<svg'):]
 W, H, D = 564, 94, 2                       # גודל תצוגה, ופי כמה מצלמים (מסכים חדים)
@@ -55,9 +56,14 @@ for name, box in CUTS.items():
     c = tuple(v * D for v in box)
     seq = [full] + frames                  # הפריים הראשון שלם: תוכנות שלא מריצות GIF מציגות אותו
     parts = [f.crop(c) for f in seq]
-    pal = parts[0].quantize(64, method=Image.Quantize.MEDIANCUT, dither=0)
-    pp = pal.getpalette(); w = max(range(len(pp) // 3), key=lambda i: sum(pp[i * 3:i * 3 + 3])); pp[w * 3:w * 3 + 3] = [255] * 3; pal.putpalette(pp)   # רקע לבן מלא
-    parts = [x.quantize(palette=pal, dither=0) for x in parts]
+    # התאמת צבע מדויקת: צבע 0 הוא לבן מלא, אחרת הרקע יוצא אפרפר
+    q = parts[0].quantize(63, method=Image.Quantize.MEDIANCUT, dither=0)
+    pal = np.array([255] * 3 + q.getpalette()[:63 * 3]).reshape(-1, 3)
+    def exact(im):
+        a = np.asarray(im).astype(int); u, inv = np.unique(a.reshape(-1, 3), axis=0, return_inverse=True)
+        k = ((u[:, None] - pal[None]) ** 2).sum(-1).argmin(1); k[u.min(1) >= 250] = 0
+        o = Image.fromarray(k[inv.reshape(-1)].reshape(a.shape[:2]).astype('uint8'), 'P'); o.putpalette(pal.reshape(-1).tolist()); return o
+    parts = [exact(x) for x in parts]
     dur = [20] + [int(1000 / FPS)] * (len(frames) - 1) + [6000]
     kw = {'loop': 2} if name == 'logo' else {}   # הלוגו מתנגן 3 פעמים, הפרטים פעם אחת ונשארים
     parts[0].save(os.path.join(OUT, name + '.gif'), save_all=True, append_images=parts[1:], duration=dur, disposal=1, optimize=False, **kw)
