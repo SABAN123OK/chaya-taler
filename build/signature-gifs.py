@@ -1,17 +1,17 @@
-# מפיק את תמונות החתימה למייל (images/signature) מקובץ ה-SVG של החתימה.
+# מפיק את תמונות החתימה למייל (images/signature/v2) מקובץ ה-SVG של החתימה.
 # הרצה: python build/signature-gifs.py "<נתיב ל-SVG>"   (דורש playwright + Pillow + Chrome)
 import io, os, re, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'images', 'signature')
+OUT = os.path.join(ROOT, 'images', 'signature', 'v2')   # חתימה חדשה = תיקייה חדשה, כי מיילים שנשלחו ממשיכים לטעון את הישנה
 svg = open(sys.argv[1], encoding='utf-8').read()
 svg = svg[svg.index('<svg'):]
 W, H, D = 564, 94, 2                       # גודל תצוגה, ופי כמה מצלמים (מסכים חדים)
 CUTS = {                                   # x0, y0, x1, y1 בפיקסלים של תצוגה
   'logo': (0, 0, 236, 94), 'name': (236, 0, 564, 22), 'role': (236, 22, 564, 45),
-  'mail': (236, 45, 451, 69), 'phone': (451, 45, 564, 69),
-  'gift': (236, 69, 405, 94), 'projects': (405, 69, 479, 94), 'site': (479, 69, 564, 94)}
+  'mail': (236, 45, 449, 69), 'phone': (449, 45, 564, 69),
+  'gift': (236, 69, 408, 94), 'projects': (408, 69, 481, 94), 'site': (481, 69, 564, 94)}
 JS = r'''
 const svg=document.querySelector('svg'),NS='http://www.w3.org/2000/svg';
 svg.setAttribute('viewBox','50 78 909.68 151.61');svg.setAttribute('width',564);svg.setAttribute('height',94);svg.style.display='block';
@@ -24,10 +24,13 @@ const cols=[[50,125],[108,181],[186,248],[249,309],[316,395]];
 const byCol=cols.map(()=>[]);letters.forEach(e=>{const b=e.getBBox(),x=b.x+b.width/2;let k=0,m=1e9;cols.forEach((c,i)=>{const d=Math.abs(x-(c[0]+c[1])/2);if(d<m){m=d;k=i}});byCol[k].push(e)});
 const clips=byCol.map((e,i)=>wrap(e,i)),clipArc=wrap([arc2],9),len=arc1.getTotalLength();
 const rows=[[],[],[],[],[],[],[]],g2=[...G[1].children],g3=[...G[2].children];
-const put=(e)=>{const b=e.getBBox(),x=b.x+b.width/2,y=b.y+b.height/2;const k=y<114?0:y<150?1:y<190?(x>778?2:3):(x>823?4:x>703?5:6);rows[k].push(e)};
+const put=(e)=>{const b=e.getBBox(),x=b.x+b.width/2,y=b.y+b.height/2;const k=y<114?0:y<150?1:y<190?(x>778?2:3):(x>824?4:x>706?5:6);rows[k].push(e)};
 [...g2,...g3].forEach(put);
 const groups=rows.map(r=>{const g=document.createElementNS(NS,'g');r[0].before(g);g.append(...r);return g});
 const cl=x=>Math.min(1,Math.max(0,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+// כל השורות נצמדות בדיוק לאותו קו מימין
+const RIGHT=951.5,edge=ks=>Math.max(...ks.map(k=>{const b=groups[k].getBBox();return b.x+b.width}));
+[[0],[1],[2,3],[4,5,6]].forEach(ks=>{const d=RIGHT-edge(ks);ks.forEach(k=>groups[k].setAttribute('transform','translate('+d+' 0)'))});
 window.counts=[byCol.map(b=>b.length),rows.map(r=>r.length)];
 window.setT=t=>{
   clips.forEach((f,i)=>{const p=ez((t-.05-i*.13)/.75);f(40,193-105*p,360,105*p+3)});   // כל אות נבנית שלמה מלמטה למעלה
