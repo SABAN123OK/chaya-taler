@@ -131,8 +131,9 @@ export async function onRequest({ request, env, params }) {
     }
     return json(404, { error: 'route' });
   } catch (e) {
+    // לא 502: קלאודפלייר מחליף תשובות 502 בעמוד שגיאה משלו, והפאנל לא מקבל את הסיבה
     console.log('admin failed:', e.message);
     if (e instanceof SyntaxError) return json(400, { error: 'json' });
-    return json(502, { error: e.gh ? 'github' : 'server', status: e.gh });
+    return json(424, { error: e.gh ? 'github' : 'server', status: e.gh });
   }
 }
