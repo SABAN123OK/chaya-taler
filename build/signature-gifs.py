@@ -1,10 +1,10 @@
-# מפיק את תמונות החתימה למייל (images/signature/v2) מקובץ ה-SVG של החתימה.
+# מפיק את תמונות החתימה למייל (images/signature/v3) מקובץ ה-SVG של החתימה.
 # הרצה: python build/signature-gifs.py "<נתיב ל-SVG>"   (דורש playwright + Pillow + Chrome)
 import io, os, re, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'images', 'signature', 'v2')   # חתימה חדשה = תיקייה חדשה, כי מיילים שנשלחו ממשיכים לטעון את הישנה
+OUT = os.path.join(ROOT, 'images', 'signature', 'v3')   # חתימה חדשה = תיקייה חדשה, כי מיילים שנשלחו ממשיכים לטעון את הישנה
 svg = open(sys.argv[1], encoding='utf-8').read()
 svg = svg[svg.index('<svg'):]
 W, H, D = 564, 94, 2                       # גודל תצוגה, ופי כמה מצלמים (מסכים חדים)
@@ -56,6 +56,7 @@ for name, box in CUTS.items():
     seq = [full] + frames                  # הפריים הראשון שלם: תוכנות שלא מריצות GIF מציגות אותו
     parts = [f.crop(c) for f in seq]
     pal = parts[0].quantize(64, method=Image.Quantize.MEDIANCUT, dither=0)
+    pp = pal.getpalette(); w = max(range(len(pp) // 3), key=lambda i: sum(pp[i * 3:i * 3 + 3])); pp[w * 3:w * 3 + 3] = [255] * 3; pal.putpalette(pp)   # רקע לבן מלא
     parts = [x.quantize(palette=pal, dither=0) for x in parts]
     dur = [20] + [int(1000 / FPS)] * (len(frames) - 1) + [6000]
     kw = {'loop': 2} if name == 'logo' else {}   # הלוגו מתנגן 3 פעמים, הפרטים פעם אחת ונשארים
