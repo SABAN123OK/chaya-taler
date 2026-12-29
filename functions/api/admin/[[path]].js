@@ -14,10 +14,14 @@ const WRITE = (p) => READ.test(p) || /^images\/opt\/u[a-z0-9]{6,20}-\d{2,4}\.web
 const SHA = /^[a-f0-9]{40}$/;
 const MAX_BLOB = 12e6;
 
+const ghToken = (env) => String(env.GITHUB_TOKEN || '').trim();
+// מה לא בסדר במפתח שהודבק, בלי לחשוף ממנו כלום
+const tokenState = (t) => !t ? 'missing' : !t.startsWith('github_pat_') ? 'not-a-token' : !/^github_pat_\w{82}$/.test(t) ? 'incomplete' : 'ok';
+
 async function gh(env, path, opt = {}) {
   const r = await fetch(REPO + path, {
     method: opt.method || 'GET',
-    headers: { Accept: opt.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'site-admin', Authorization: 'Bearer ' + env.GITHUB_TOKEN, ...(opt.body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { Accept: opt.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'site-admin', Authorization: 'Bearer ' + ghToken(env), ...(opt.body ? { 'Content-Type': 'application/json' } : {}) },
     body: opt.body ? (typeof opt.body === 'string' ? opt.body : JSON.stringify(opt.body)) : undefined,
   });
   if (!r.ok) throw Object.assign(new Error(`GitHub ${r.status} ${opt.method || 'GET'} ${path.split('?')[0]}`), { gh: r.status });
@@ -97,7 +101,7 @@ export async function onRequest({ request, env, params }) {
     if (!ok) return json(401, { error: 'login' });
 
     if (route === 'logout' && m === 'POST') { await DB.prepare('DELETE FROM sessions WHERE hash = ?').bind(hash).run(); return json(200, { ok: true }, cookie('', 0)); }
-    if (route === 'me' && m === 'GET') return json(200, { name: env.ADMIN_NAME || 'חיה', github: !!env.GITHUB_TOKEN });
+    if (route === 'me' && m === 'GET') return json(200, { name: env.ADMIN_NAME || 'חיה', github: tokenState(ghToken(env)) });
     if (route === 'home' && m === 'GET') return await home(DB);
     if (route === 'inquiries') {
       const id = Number(parts[1]);
