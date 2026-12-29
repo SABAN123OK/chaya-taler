@@ -37,7 +37,7 @@ a{color:var(--green-d)}
 .ad-me__a,.ad-inq__a{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--green-d);color:#fff;font-weight:500}
 .ad-me__out{margin-inline-start:auto;border:0;background:none;cursor:pointer;color:var(--gray);padding:8px;border-radius:8px}.ad-me__out:hover{background:#f7f6f3}
 .ad-mob{display:none}
-.ad-main{width:100%;max-width:1240px;margin:0 auto;padding:38px 40px 130px}
+.ad-main{width:100%;max-width:1640px;margin:0 auto;padding:34px 28px 130px}
 .ad-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 10px}
 .ad-head h1{font:700 32px/1.2 "Plinko FS",sans-serif;color:var(--ink);margin:0;margin-inline-end:auto}
 .ad-help{color:#686b69;margin:0 0 22px;font-size:16px}
@@ -176,7 +176,7 @@ textarea.ad-in{min-height:110px;resize:vertical;line-height:1.6}
 
 /* סרגל שמירה */
 .ad-bar{position:fixed;inset:auto 260px 0 0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.05)}
-.ad-bar__in{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ad-bar__in{max-width:1640px;margin:0 auto;padding:12px 28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ad-bar__msg{margin-inline-end:auto;color:var(--gray)}
 
 /* הודעות */
