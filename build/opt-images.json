@@ -3679,27 +3679,7 @@
   ],
   "was": 275
  },
- "images/hero/room-2400.webp": {
-  "id": "c5f25a977e",
-  "w": [
-   480,
-   960,
-   1440,
-   1920
-  ],
-  "size": [
-   2400,
-   1349
-  ],
-  "kb": [
-   10,
-   30,
-   55,
-   82
-  ],
-  "was": 165
- },
- "images/kitchen-arches.jpg": {
+  "images/kitchen-arches.jpg": {
   "id": "bec24ba678",
   "w": [
    480,
