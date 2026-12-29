@@ -1036,6 +1036,8 @@ if (PROD) {
   for (let round = 0; round < 2; round++)
     for (const r of [...refs]) if (/\.(css|js)$/.test(r) && fs.existsSync(path.join(ROOT, r))) scan(fs.readFileSync(path.join(ROOT, r), 'utf8'));
   adminFiles(pages, refs);
+  // עמוד החתימה למייל (לא מקושר מהאתר). התמונות שלו נטענות בתוך מיילים, ולכן לא מוחקים אותן
+  copy('signature.html'); scan(fs.readFileSync(path.join(ROOT, 'signature.html'), 'utf8'));
   const missing = [];
   for (const r of refs) { let rel = r; try { rel = decodeURIComponent(r); } catch {} if (!copy(rel)) missing.push(rel); }
   if (missing.length) console.log('dist: not found (ignored):', missing.filter(m => !/\$\{|\+/.test(m)).slice(0, 20).join(', '));
