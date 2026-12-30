@@ -3679,7 +3679,7 @@
   ],
   "was": 275
  },
-  "images/kitchen-arches.jpg": {
+ "images/kitchen-arches.jpg": {
   "id": "bec24ba678",
   "w": [
    480,
@@ -3926,6 +3926,134 @@
   "size": [
    4963,
    3509
+  ]
+ },
+ "images/opt/umyalyg9dfn4-1920.webp": {
+  "id": "umyalyg9dfn4",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
+  ]
+ },
+ "images/opt/umyalzd0qwd5-960.webp": {
+  "id": "umyalzd0qwd5",
+  "w": [
+   480,
+   960
+  ],
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ "images/opt/umyalzsa0odr-1920.webp": {
+  "id": "umyalzsa0odr",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umyam04dilzb-1920.webp": {
+  "id": "umyam04dilzb",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umyam0irrsdc-1920.webp": {
+  "id": "umyam0irrsdc",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
+  ]
+ },
+ "images/opt/umyam0u10x30-1920.webp": {
+  "id": "umyam0u10x30",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umyam14f97ox-1920.webp": {
+  "id": "umyam14f97ox",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
+  ]
+ },
+ "images/opt/umyam1fgp642-1920.webp": {
+  "id": "umyam1fgp642",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
+  ]
+ },
+ "images/opt/umyam1pal75f-1920.webp": {
+  "id": "umyam1pal75f",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
+  ]
+ },
+ "images/opt/umyam1x8edeq-1920.webp": {
+  "id": "umyam1x8edeq",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
   ]
  }
 }
