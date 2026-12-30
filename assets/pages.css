@@ -196,7 +196,9 @@ html body .ct-page .ct-hero .ct-slides--blur{filter:blur(16px) saturate(.5)}
 .ct-page .ct-foot__bar p{line-height:1.3}
 .ct-page .ct-foot__links{gap:24px}
 .ct-page .ct-foot__links a{font-size:18px}
-.ct-page .ct-foot__credit{margin-inline-start:auto;direction:ltr}
+.ct-page .ct-foot__credit{margin-inline-start:auto;display:flex;flex-wrap:wrap;gap:6px 24px}
+.ct-page .ct-foot__credit a{color:inherit;text-decoration:none;transition:color .35s ease}
+.ct-page .ct-foot__credit a:hover,.ct-page .ct-foot__credit a:focus-visible{color:var(--green);text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1099.98px){.ct-page .ct-foot__credit{margin-inline-start:0}}
 
 /* אזור "הבית שלכם ראוי לגימור הטוב ביותר": בלי מסגרת פנימית */

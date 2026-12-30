@@ -156,7 +156,7 @@ function footer() {
     <div class="ct-foot__bar">
       <p>© ${YEAR} חיה טאלר - אדריכלות ועיצוב פנים. כל הזכויות שמורות.</p>
       <p class="ct-foot__links"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a></p>
-      <p class="ct-foot__credit">Made by Studio Saban</p>
+      <p class="ct-foot__credit"><span dir="ltr">Made by Studio Saban</span><a href="https://rs-fight.com/" target="_blank" rel="noopener" aria-label="אסטרטגיה וקופי - נפתח בלשונית חדשה">אסטרטגיה וקופי</a></p>
       <button class="ct-foot__up" type="button" aria-label="חזרה לראש העמוד"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 40V2M1 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
     </div>
   </footer>
@@ -430,7 +430,7 @@ function buildProject(p, i) {
 // =========================================================
 function buildBlog() {
   return head('בלוג עיצוב פנים ותכנון הבית | חיה טאלר', 'מאמרים וטיפים של מעצבת הפנים חיה טאלר: תכנון מטבח, תאורה, שקעים ומתגים, דירות קטנות ובחירת קבלן.', 'blog.html') + pageOpen('ct-six')
-    + ph({ kicker: 'ידע ששווה <span class="ct-blog__gold">זהב</span>', big: 'THE<br><span>JOURNAL</span>', lead: '<p>טיפים, תובנות וסיפורים מהשטח - כדי שהשיפוץ או הבנייה שלכם יתוכננו נכון מההתחלה.</p>' })
+    + ph({ kicker: 'ידע ששווה <span class="ct-blog__gold">עצירה</span>', big: 'THE<br><span>JOURNAL</span>', lead: '<p>טיפים, תובנות וסיפורים מהשטח - כדי שהשיפוץ או הבנייה שלכם יתוכננו נכון מההתחלה.</p>' })
     + `  <section class="ct-blog ct-blog--page">
     <ol class="ct-blog__list" data-reveal="fade">
 ${S.posts.map(postRow).join('\n')}
