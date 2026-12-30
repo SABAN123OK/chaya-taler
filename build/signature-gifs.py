@@ -1,11 +1,11 @@
-# מפיק את תמונות החתימה למייל (images/signature/v4) מקובץ ה-SVG של החתימה.
-# הרצה: python build/signature-gifs.py "<נתיב ל-SVG>"   (דורש playwright + Pillow + Chrome)
+# מפיק את תמונות החתימה למייל (images/signature/<תיקייה>) מקובץ ה-SVG של החתימה.
+# הרצה: python build/signature-gifs.py "<נתיב ל-SVG>" <תיקייה>   (חיה: v4, המעצבת: designer-v1. דורש playwright + Pillow + Chrome)
 import io, os, re, sys
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'images', 'signature', 'v4')   # חתימה חדשה = תיקייה חדשה, כי מיילים שנשלחו ממשיכים לטעון את הישנה
+OUT = os.path.join(ROOT, 'images', 'signature', sys.argv[2])   # חתימה חדשה = תיקייה חדשה, כי מיילים שנשלחו ממשיכים לטעון את הישנה
 svg = open(sys.argv[1], encoding='utf-8').read()
 svg = svg[svg.index('<svg'):]
 W, H, D = 564, 94, 2                       # גודל תצוגה, ופי כמה מצלמים (מסכים חדים)
@@ -24,9 +24,9 @@ const wrap=(els,i)=>{const c=document.createElementNS(NS,'clipPath'),r=document.
 const cols=[[50,125],[108,181],[186,248],[249,309],[316,395]];
 const byCol=cols.map(()=>[]);letters.forEach(e=>{const b=e.getBBox(),x=b.x+b.width/2;let k=0,m=1e9;cols.forEach((c,i)=>{const d=Math.abs(x-(c[0]+c[1])/2);if(d<m){m=d;k=i}});byCol[k].push(e)});
 const clips=byCol.map((e,i)=>wrap(e,i)),clipArc=wrap([arc2],9),len=arc1.getTotalLength();
-const rows=[[],[],[],[],[],[],[]],g2=[...G[1].children],g3=[...G[2].children];
+const rows=[[],[],[],[],[],[],[]];
 const put=(e)=>{const b=e.getBBox(),x=b.x+b.width/2,y=b.y+b.height/2;const k=y<114?0:y<150?1:y<190?(x>778?2:3):(x>824?4:x>706?5:6);rows[k].push(e)};
-[...g2,...g3].forEach(put);
+[...svg.querySelectorAll('path,polygon,polyline,line,rect')].filter(e=>!G[0].contains(e)&&!defs.contains(e)).forEach(put);
 const groups=rows.map(r=>{const g=document.createElementNS(NS,'g');r[0].before(g);g.append(...r);return g});
 const cl=x=>Math.min(1,Math.max(0,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
 // כל השורות נצמדות בדיוק לאותו קו מימין
