@@ -288,16 +288,11 @@ function buildHome() {
   b = b.replace('https://wa.me/972500000000', S.whatsapp);
   // hero lead: line break after "נפגשים"
   b = b.replace('מהפנט נפגשים בתכנון', 'מהפנט נפגשים<br>בתכנון');
-  // hero: four photos, no slide counter, no scroll hint
-  // [src, object-position in the mobile frame, object-position of the full-size photo (desktop: blur + sharp window share it so they stay aligned)]
-  // ראשונה: מטבח עם אי, קשת וכיסאות כחולים (הלקוחה ביקשה להשאיר). השאר נבחרו ממאגר האתר (31.12.2026) כי הקודמות היו קטנות (1200-1400) ונראו מטושטשות.
-  // תמונה חדשה כאן: רוחב 1750 ומעלה, ונושא מעניין בצד ימין - שם נמצא החלון.
-  const HERO = [
-    ['images/hero/hero-7.webp', '62% 50%', '50% 50%'],
-    ['https://taler-arc.com/wp-content/uploads/2023/05/צילום-מסך-2024-09-25-210817.png', '28% 50%', '50% 50%'],
-    ['images/opt/umy7w6hhp26c-1868.webp', '76% 50%', '50% 50%'],
-    ['https://taler-arc.com/wp-content/uploads/2025/09/סלון-שולחן-scaled.jpg', '0% 50%', '50% 50%'],
-  ];
+  // hero: photos from data/home.json (edited in the admin panel: עמודים > דף הבית), no slide counter, no scroll hint
+  // mobile = object-position in the mobile frame, desktop = object-position of the full-size photo (blur + sharp window share it so they stay aligned)
+  const POS = /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/, pos = (v) => (POS.test(v) ? v : '50% 50%');
+  const HERO = data('home.json').hero.filter((h) => h.src).map((h) => [esc(h.src), pos(h.mobile), pos(h.desktop)]);
+  if (!HERO.length) throw new Error('data/home.json: no hero photos');
   const slides = (layer) => HERO.map(([f, posFrame, posFull], i) => `<img class="ct-slide${i ? '' : ' is-active'}" src="${f}" alt="${layer === 'sharp' && i === 0 ? 'עיצוב פנים של חיה טאלר' : ''}" style="object-position:${layer === 'frame' ? posFrame : posFull}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('\n      ');
   for (const layer of ['blur', 'sharp', 'frame'])
     b = b.replace(new RegExp(`(<div class="ct-slides ct-slides--${layer}" aria-hidden="true">)[\\s\\S]*?(</div>)`), `$1\n      ${slides(layer)}\n    $2`);

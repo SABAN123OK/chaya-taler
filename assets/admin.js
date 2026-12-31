@@ -76,9 +76,10 @@ function preview(src) {
   var o = OPT[src]; if (o) return 'images/opt/' + o.id + '-' + (o.w.indexOf(960) >= 0 ? 960 : o.w[o.w.length - 1]) + '.webp';
   return src;
 }
-async function makeImage(file) {
+async function makeImage(file, max) {
+  max = max || 1920;
   var bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), W = bmp.width, H = bmp.height;
-  var ws = [480, 960, 1440, 1920].filter(function (w) { return w <= W; }); if (!ws.length || (W < 1920 && ws[ws.length - 1] < W * .9)) ws.push(Math.min(W, 1920));
+  var ws = [480, 960, 1440, 1920, 2560].filter(function (w) { return w <= W && w <= max; }); if (!ws.length || (W < max && ws[ws.length - 1] < W * .9)) ws.push(Math.min(W, max));
   var id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), files = [], url = '';
   for (var i = 0; i < ws.length; i++) {
     var w = ws[i], h = Math.round(H * w / W), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
@@ -93,9 +94,9 @@ async function makeImage(file) {
   return key;
 }
 /* בחירת תמונה: מהמחשב, או מהמדיה שכבר באתר */
-function pickFile(cb) {
+function pickFile(cb, max) {
   var i = el('input', { type: 'file', accept: 'image/*', style: 'position:fixed;left:-99px' });
-  i.onchange = async function () { if (!i.files[0]) return i.remove(); var done = busy('מכינה את התמונה…'); try { cb(await makeImage(i.files[0])); } catch (e) { toast('לא הצלחתי לקרוא את התמונה', 'err'); } finally { done(); i.remove(); } };
+  i.onchange = async function () { if (!i.files[0]) return i.remove(); var done = busy('מכינה את התמונה…'); try { cb(await makeImage(i.files[0], max)); } catch (e) { toast('לא הצלחתי לקרוא את התמונה', 'err'); } finally { done(); i.remove(); } };
   document.body.appendChild(i); i.click();
 }
 function pickMedia(cb) {
@@ -111,7 +112,7 @@ function pickMedia(cb) {
 }
 
 /* ---------- שמירה ---------- */
-var FILES = { projects: 'data/projects.json', posts: 'data/posts.json', testimonials: 'data/testimonials.json', questionnaire: 'data/questionnaire.json' };
+var FILES = { projects: 'data/projects.json', posts: 'data/posts.json', testimonials: 'data/testimonials.json', questionnaire: 'data/questionnaire.json', home: 'data/home.json' };
 function saveError(e) {
   if (e.status === 401) return 'פג תוקף הכניסה. פתחו את הפאנל בלשונית נוספת, היכנסו, ואז חזרו לכאן ולחצו שוב על שמירה.';
   if (e.status === 409) return 'התוכן הזה עודכן בינתיים ממקום אחר. העתיקו את מה שכתבתם, רעננו את העמוד ונסו שוב.';
@@ -169,15 +170,18 @@ function fSeg(label, o, k, opts, on) {
       return el('label', null, i, el('span', { text: op[1] }));
     })));
 }
-function fImage(label, o, k, hint) {
+/* x: on = אחרי החלפה, max = הרוחב הגדול ביותר שנשמר, keep = בלי כפתור הסרה */
+function fImage(label, o, k, hint, x) {
+  x = x || {};
+  var set = function (key) { o[k] = key; dirty = true; draw(); if (x.on) x.on(); };
   var wrap = el('div', { class: 'pnl-field' });
   function draw() {
     var src = o[k], pv = src ? el('img', { class: 'pnl-img__pv', src: preview(src), alt: '' }) : el('div', { class: 'pnl-img__pv pnl-img__pv--none', text: 'אין תמונה' });
     rc(wrap, el('span', { class: 'pnl-label', text: label }), hint ? el('p', { class: 'pnl-hint', text: hint }) : null,
       el('div', { class: 'pnl-img' }, pv, el('div', { class: 'pnl-img__acts' },
-        el('button', { class: 'pnl-btn pnl-btn--sm', type: 'button', text: src ? 'החלפת תמונה' : 'העלאת תמונה', onclick: function () { pickFile(function (key) { o[k] = key; dirty = true; draw(); }); } }),
-        el('button', { class: 'pnl-btn pnl-btn--sm', type: 'button', text: 'בחירה מהמדיה', onclick: function () { pickMedia(function (key) { o[k] = key; dirty = true; draw(); }); } }),
-        src ? el('button', { class: 'pnl-btn pnl-btn--sm pnl-btn--danger', type: 'button', text: 'הסרה', onclick: function () { o[k] = ''; dirty = true; draw(); } }) : null)));
+        el('button', { class: 'pnl-btn pnl-btn--sm', type: 'button', text: src ? 'החלפת תמונה' : 'העלאת תמונה', onclick: function () { pickFile(set, x.max); } }),
+        el('button', { class: 'pnl-btn pnl-btn--sm', type: 'button', text: 'בחירה מהמדיה', onclick: function () { pickMedia(set); } }),
+        src && !x.keep ? el('button', { class: 'pnl-btn pnl-btn--sm pnl-btn--danger', type: 'button', text: 'הסרה', onclick: function () { set(''); } }) : null)));
   }
   draw(); return wrap;
 }
@@ -233,10 +237,10 @@ function repeater(arr, item, make, x) {
       var head = el('div', { class: 'pnl-rep__head' }, x.inline ? null : el('span', { class: 'pnl-rep__n', text: (x.name || 'פריט') + ' ' + (i + 1) }),
         el('button', { class: 'pnl-icon', type: 'button', title: 'למעלה', 'aria-label': 'הזזה למעלה', text: '↑', disabled: i === 0, onclick: function () { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); dirty = true; draw(); } }),
         el('button', { class: 'pnl-icon', type: 'button', title: 'למטה', 'aria-label': 'הזזה למטה', text: '↓', disabled: i === arr.length - 1, onclick: function () { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); dirty = true; draw(); } }),
-        el('button', { class: 'pnl-icon pnl-icon--danger', type: 'button', title: 'מחיקה', 'aria-label': 'מחיקה', text: '✕', onclick: async function () { if (x.inline || await ask('למחוק את ' + (x.name || 'הפריט') + ' ' + (i + 1) + '?', 'הוא יימחק רק אחרי "שמירה ופרסום".', 'מחיקה', true)) { arr.splice(i, 1); dirty = true; draw(); } } }));
+        el('button', { class: 'pnl-icon pnl-icon--danger', type: 'button', title: 'מחיקה', 'aria-label': 'מחיקה', text: '✕', onclick: async function () { if (x.inline || await ask('למחוק את ' + (x.name || 'הפריט') + ' ' + (i + 1) + '?', x.gone || 'הוא יימחק רק אחרי "שמירה ופרסום".', 'מחיקה', true)) { arr.splice(i, 1); dirty = true; draw(); } } }));
       box.appendChild(x.inline ? el('div', { class: 'pnl-rep__item' }, item(it, i), head) : el('div', { class: 'pnl-rep__item' }, head, item(it, i)));
     });
-    box.appendChild(el('button', { class: 'pnl-btn pnl-btn--sm pnl-rep__add', type: 'button', text: '+ ' + (x.add || 'הוספה'), onclick: function () { arr.push(make()); dirty = true; draw(); var l = box.querySelectorAll('.pnl-rep__item'); l[l.length - 1].querySelector('input,textarea,[contenteditable]') && l[l.length - 1].querySelector('input,textarea,[contenteditable]').focus(); } }));
+    box.appendChild(el('button', { class: 'pnl-btn pnl-btn--sm pnl-rep__add', type: 'button', text: '+ ' + (x.add || 'הוספה'), hidden: !!x.max && arr.length >= x.max, onclick: function () { arr.push(make()); dirty = true; draw(); var l = box.querySelectorAll('.pnl-rep__item'); l[l.length - 1].querySelector('input,textarea,[contenteditable]') && l[l.length - 1].querySelector('input,textarea,[contenteditable]').focus(); } }));
   }
   draw(); return box;
 }
@@ -335,6 +339,11 @@ function chartCard(all) {
 
 /* ---------- פניות ---------- */
 var SERIES = 'סדרת הסרטונים במתנה';
+/* תשובה במייל: במחשב נפתחת הודעה חדשה ב-Gmail (כתובת העסק היא Gmail), ובטלפון אפליקציית המייל */
+function mailLink(q) {
+  var to = encodeURIComponent(q.email).replace(/%40/g, '@'), su = encodeURIComponent('תשובה לפנייתך לחיה טאלר - אדריכלות ועיצוב פנים'), body = encodeURIComponent('שלום' + (q.name ? ' ' + q.name : '') + ',\n\n');
+  return matchMedia('(pointer:coarse)').matches ? 'mailto:' + to + '?subject=' + su + '&body=' + body : 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + body;
+}
 function waNumber(p) { var d = String(p || '').replace(/\D/g, ''); return d.indexOf('972') === 0 ? d : d.charAt(0) === '0' ? '972' + d.slice(1) : ''; }
 function inquiryRow(q, changed) {
   var x = q.data || {}, name = q.name || q.email || q.phone || 'בלי שם', wa = waNumber(q.phone), series = q.form === SERIES;
@@ -346,6 +355,7 @@ function inquiryRow(q, changed) {
       el('p', { class: 'pnl-inq__c' }, q.phone ? el('a', { href: 'tel:' + q.phone.replace(/[^\d+]/g, ''), dir: 'ltr', text: q.phone }) : null, q.email ? el('a', { href: 'mailto:' + encodeURIComponent(q.email).replace(/%40/g, '@'), dir: 'ltr', text: q.email }) : null),
       more.length ? el('details', null, el('summary', { text: (x.answers || []).length ? 'כל התשובות' : 'פרטים נוספים' }), el('dl', null, more.map(function (r) { return [el('dt', { text: r[0] }), el('dd', { text: r[1] })]; }))) : null),
     el('div', { class: 'pnl-inq__acts' }, wa ? el('a', { class: 'pnl-btn pnl-btn--sm pnl-btn--wa', href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener', text: 'וואטסאפ' }) : null,
+      q.email ? el('a', { class: 'pnl-btn pnl-btn--sm', href: mailLink(q), target: '_blank', rel: 'noopener noreferrer', text: 'מייל', 'aria-label': 'תשובה במייל אל ' + name }) : null,
       series ? null : q.status === 'new' ? el('button', { class: 'pnl-btn pnl-btn--sm', type: 'button', text: 'טיפלתי', onclick: function () { set('done'); } }) : el('button', { class: 'pnl-btn pnl-btn--sm pnl-btn--ghost', type: 'button', text: 'להחזיר לממתינות', onclick: function () { set('new'); } }),
       tab === 'inquiries' ? el('button', { class: 'pnl-icon pnl-icon--danger', type: 'button', title: 'מחיקה', 'aria-label': 'מחיקת הפנייה של ' + name, text: '✕', onclick: async function () {
         if (!await ask('למחוק את הפנייה של ' + name + '?', 'היא תימחק מהפאנל ואי אפשר יהיה לשחזר אותה. המייל שנשלח נשאר.', 'מחיקה', true)) return;
@@ -375,6 +385,7 @@ function tools(opts, onFilter, ph, onSearch) {
 
 /* ---------- עמודים ---------- */
 function editSlug(slug) {
+  if (!slug) return async function () { if (tab === 'pages' || await go('pages')) editHome(); };
   var it = itemOf(slug), t = /^project/.test(slug) ? 'projects' : 'posts';
   if (it) return async function () { if (await go(t)) (t === 'projects' ? editProject : editPost)(it); };
   var m = { projects: 'projects', blog: 'posts', testimonials: 'testimonials', questionnaire: 'questionnaire' }[slug]; return m ? function () { go(m); } : null;
@@ -400,6 +411,48 @@ function viewPages() {
   draw();
   var s = el('input', { class: 'pnl-in pnl-search', type: 'search', placeholder: 'חיפוש עמוד', 'aria-label': 'חיפוש עמוד', oninput: function () { q = s.value.trim(); draw(); } });
   shell([head('עמודים', s), el('p', { class: 'pnl-help', text: 'כל העמודים שבאתר. "טקסט קבוע" הוא עמוד שהטקסטים שלו לא נערכים מהפאנל.' }), box]);
+}
+
+/* ---------- דף הבית: התמונות של מסך הפתיחה ---------- */
+/* תצוגה של איך התמונה נחתכת באתר. גוררים את התמונה (או חצים במקלדת) כדי לבחור מה רואים */
+function cropView(kind, label, s) {
+  var pic = function (c) { return el('img', { class: c, src: preview(s.src), alt: '', draggable: false }); }, im = pic(kind === 'desktop' ? 'pnl-crop__win' : null), back = kind === 'desktop' ? pic('pnl-crop__blur') : null, pos = function () { return s[kind].split(' ').map(parseFloat); };
+  var box = el('div', { class: 'pnl-crop pnl-crop--' + kind, tabIndex: 0, role: 'group', 'aria-label': 'מיקום התמונה ' + label + '. מזיזים בגרירה או בחצים' }, back, im);
+  var paint = function () { im.style.objectPosition = s[kind]; if (back) back.style.objectPosition = s[kind]; };
+  var put = function (x, y) { var c = function (v) { return Math.round(Math.min(100, Math.max(0, v)) * 10) / 10; }; s[kind] = c(x) + '% ' + c(y) + '%'; paint(); dirty = true; };
+  /* כמה פיקסלים מהתמונה מוסתרים בכל כיוון: רק בכיוון הזה אפשר להזיז */
+  var spare = function () { var w = box.clientWidth, h = box.clientHeight, k = Math.max(w / im.naturalWidth, h / im.naturalHeight); return [im.naturalWidth * k - w, im.naturalHeight * k - h]; };
+  var move = function (from, dx, dy) { var sp = spare(); put(sp[0] > 1 ? from[0] - dx / sp[0] * 100 : from[0], sp[1] > 1 ? from[1] - dy / sp[1] * 100 : from[1]); };
+  paint();
+  box.addEventListener('pointerdown', function (e) {
+    if (!im.naturalWidth || e.button) return; var from = pos(), x = e.clientX, y = e.clientY; box.setPointerCapture(e.pointerId);
+    var mv = function (ev) { move(from, ev.clientX - x, ev.clientY - y); }, up = function () { box.removeEventListener('pointermove', mv); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up); };
+    box.addEventListener('pointermove', mv); box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  });
+  box.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (d && im.naturalWidth) { e.preventDefault(); move(pos(), d[0], d[1]); } });
+  return el('div', null, el('span', { class: 'pnl-label', text: label }), box);
+}
+function heroSlide(s) {
+  var view = el('div');
+  function draw() {
+    var o = OPT[s.src] || (pending.get(s.src) || {}).opt, w = o ? Math.max.apply(null, o.w) : 0;
+    rc(view, s.src ? [w && w < 1700 ? el('p', { class: 'pnl-warn', text: 'התמונה הזו קטנה (רוחב ' + nf.format(w) + ' פיקסלים) ועלולה להיראות מטושטשת על מסך מחשב. מומלץ רוחב של 1,900 ומעלה.' }) : null,
+      el('div', { class: 'pnl-crops' }, cropView('desktop', 'במחשב', s), cropView('mobile', 'בטלפון', s))] : null);
+  }
+  draw(); return el('div', null, fImage('', s, 'src', '', { max: 2560, keep: true, on: function () { s.mobile = s.desktop = '50% 50%'; draw(); } }), view);
+}
+function editHome() {
+  var hero = clone(D.home.hero); dirty = false;
+  var form = el('div', { class: 'pnl-form' }, card('התמונות של מסך הפתיחה',
+    el('p', { class: 'pnl-hint', text: 'התמונות מתחלפות כל 6 שניות, לפי הסדר כאן. עדיף תמונות רוחביות, ברוחב 1,900 פיקסלים ומעלה.' }),
+    el('p', { class: 'pnl-hint', text: 'מתחת לכל תמונה רואים איך היא נחתכת באתר. במחשב רק החלון שמימין חד, והשאר מאחורי זכוכית. גררו את התמונה כדי לבחור מה רואים.' }),
+    repeater(hero, heroSlide, function () { return { src: '', mobile: '50% 50%', desktop: '50% 50%' }; }, { name: 'תמונה', add: 'הוספת תמונה', max: 8, gone: 'היא תרד ממסך הפתיחה רק אחרי "שמירה ופרסום".' })));
+  editorShell('דף הבית', form, async function () {
+    if (!hero.length) return toast('צריך להשאיר לפחות תמונה אחת במסך הפתיחה', 'err');
+    if (hero.some(function (s) { return !s.src; })) return toast('יש פריט בלי תמונה. בחרו תמונה או מחקו אותו.', 'err');
+    var old = D.home; D.home = Object.assign({}, old, { hero: hero });
+    if (await save('home', 'עריכת התמונות במסך הפתיחה')) viewPages(); else D.home = old;
+  }, viewPages);
 }
 
 /* ---------- מדיה ---------- */
@@ -643,8 +696,8 @@ async function loadAll() {
   var done = busy('טוענת את התוכן…');
   try {
     ME = await api('me');
-    var r = await Promise.all([readJSON(FILES.projects), readJSON(FILES.posts), readJSON(FILES.testimonials), readJSON(FILES.questionnaire), readJSON('build/opt-images.json'), fetch('assets/admin-index.json', { cache: 'no-store' }).then(function (x) { return x.ok ? x.json() : IDX; }), api('home').catch(function () { return null; }), api('last').catch(function () { return null; })]);
-    D = { projects: r[0], posts: r[1], testimonials: r[2], questionnaire: r[3] }; OPT = r[4]; IDX = r[5]; HOME = r[6]; if (HOME) { HOME.last = r[7]; waiting = HOME.waiting; }
+    var r = await Promise.all([readJSON(FILES.projects), readJSON(FILES.posts), readJSON(FILES.testimonials), readJSON(FILES.questionnaire), readJSON(FILES.home), readJSON('build/opt-images.json'), fetch('assets/admin-index.json', { cache: 'no-store' }).then(function (x) { return x.ok ? x.json() : IDX; }), api('home').catch(function () { return null; }), api('last').catch(function () { return null; })]);
+    D = { projects: r[0], posts: r[1], testimonials: r[2], questionnaire: r[3], home: r[4] }; OPT = r[5]; IDX = r[6]; HOME = r[7]; if (HOME) { HOME.last = r[8]; waiting = HOME.waiting; }
     done(); var t = location.hash.slice(1); tab = NAV.some(function (n) { return n[0] === t; }) ? t : 'home'; show();
   } catch (e) {
     done(); ME = { name: '' }; console.error(e);

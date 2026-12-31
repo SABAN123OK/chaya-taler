@@ -27,7 +27,7 @@
   - **הגדרות ב-Cloudflare** (פרויקט chaya-taler, Settings): binding של D1 בשם `DB`, וסודות `ADMIN_PASSWORD` (14 תווים לפחות) ו-`GITHUB_TOKEN` (רק למאגר הזה, Contents: Read and write). הטבלאות נוצרות לבד.
   - **בדיקה במחשב, בלי לגעת באתר החי:** `node build/build-site.js --prod && node build/admin-dev.js`, ואז http://localhost:5180/admin
   - רשימת העמודים והמדיה (`assets/admin-index.json`) נוצרת בבנייה עם `--prod`.
-- `data/` — **כל התוכן** ("מסד הנתונים"): `projects.json`, `posts.json`, `testimonials.json`, `questionnaire.json`, `site.json` (פרטי קשר). נערך מעמוד הניהול. תמונות שמעלים שם נשמרות ב-`images/opt/u…-<רוחב>.webp`.
+- `data/` — **כל התוכן** ("מסד הנתונים"): `projects.json`, `posts.json`, `testimonials.json`, `questionnaire.json`, `home.json` (התמונות של מסך הפתיחה), `site.json` (פרטי קשר). נערך מעמוד הניהול. תמונות שמעלים שם נשמרות ב-`images/opt/u…-<רוחב>.webp`.
 - `assets/site.css`, `assets/site.js` — העיצוב וההתנהגות מקובץ העיצוב המקורי.
 - `assets/pages.css` — עמודים פנימיים, כותרת עליונה ותפריט נייד. `assets/nav.js` — התפריט.
 - `build/build-site.js` — בונה את כל העמודים מחדש: `node build/build-site.js` (מתוך התיקייה הזו).

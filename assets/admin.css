@@ -150,6 +150,17 @@ textarea.pnl-in{min-height:110px;resize:vertical;line-height:1.6}
 .pnl-img__pv--none{display:grid;place-items:center;color:var(--gray);font-size:14px}
 .pnl-img__acts{display:flex;gap:8px;flex-wrap:wrap}
 
+/* תמונות מסך הפתיחה: התצוגה חותכת כמו באתר (המידות נמדדו במסך 1920x950 ובטלפון 390x760) */
+.pnl-crops{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:18px;align-items:start;margin:16px 0 0;max-width:980px}
+.pnl-crops .pnl-label{display:block;font-weight:500;font-size:15px;margin:0 0 6px}
+.pnl-crop{position:relative;overflow:hidden;border-radius:10px;background:var(--green-l);cursor:grab;touch-action:none;user-select:none}
+.pnl-crop:active{cursor:grabbing}
+.pnl-crop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pnl-crop--desktop{aspect-ratio:1824/834}.pnl-crop--mobile{aspect-ratio:324/249}
+.pnl-crop .pnl-crop__blur{filter:blur(6px) opacity(.6)}.pnl-crop .pnl-crop__win{clip-path:inset(8.6% 16.6% 13.4% 52.6%)}
+.pnl-hint+.pnl-rep{margin-top:14px}
+.pnl-warn{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#faf3e4;color:#6d5218;font-size:15px}
+
 /* עורך טקסט */
 .pnl-ed{border:1px solid #cfd6d4;border-radius:8px;background:#fff;overflow:clip}
 .pnl-ed:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(121,147,141,.2)}
@@ -214,6 +225,7 @@ textarea.pnl-in{min-height:110px;resize:vertical;line-height:1.6}
   .pnl-media{grid-template-columns:1fr 1fr}.pnl-search,.pnl-tools>.pnl-in{max-width:none;width:100%;flex:auto}
   .pnl-grid2{grid-template-columns:1fr}
   .pnl-row{flex-wrap:wrap}.pnl-row__t{white-space:normal}.pnl-rep--inline .pnl-rep__item{flex-wrap:wrap}.pnl-row__img{width:70px;height:52px}.pnl-row>.pnl-row__acts{width:100%;justify-content:flex-end}
+  .pnl-crops{grid-template-columns:minmax(0,1fr)}.pnl-crop--mobile{max-width:260px}
   .pnl-img__pv{width:100%;height:180px}.pnl-head h1{font-size:27px}
 }
 [hidden]{display:none!important}

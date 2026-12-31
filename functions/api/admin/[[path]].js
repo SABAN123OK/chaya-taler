@@ -9,7 +9,7 @@ import { db, json, sha256, randomHex, day, secretSalt, cookieOf, COOKIE } from '
 const REPO = 'https://api.github.com/repos/SABAN123OK/chaya-taler', BRANCH = 'main';
 const DAYS = 7, MIN_PASS = 14, TRIES = 8, TRY_WINDOW = 15 * 60e3;
 // רק הקבצים האלה נקראים ונכתבים מהפאנל. שום דבר בקוד של האתר
-const READ = /^(?:data\/(?:projects|posts|testimonials|questionnaire)|build\/(?:opt-images|img-sizes))\.json$/;
+const READ = /^(?:data\/(?:projects|posts|testimonials|questionnaire|home)|build\/(?:opt-images|img-sizes))\.json$/;
 const WRITE = (p) => READ.test(p) || /^images\/opt\/u[a-z0-9]{6,20}-\d{2,4}\.webp$/.test(p);
 const SHA = /^[a-f0-9]{40}$/;
 const MAX_BLOB = 12e6;
