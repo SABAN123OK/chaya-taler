@@ -1,23 +1,28 @@
 {
  "hero": [
   {
-   "src": "images/hero/hero-7.webp",
-   "mobile": "62% 50%",
+   "src": "images/opt/umyc6oh352th-2560.webp",
+   "mobile": "50% 50%",
    "desktop": "50% 50%"
   },
   {
-   "src": "https://taler-arc.com/wp-content/uploads/2023/05/צילום-מסך-2024-09-25-210817.png",
-   "mobile": "28% 50%",
+   "src": "images/opt/umyc6mvqxcxw-2560.webp",
+   "mobile": "50% 50%",
    "desktop": "50% 50%"
   },
   {
-   "src": "images/opt/umy7w6hhp26c-1868.webp",
-   "mobile": "76% 50%",
+   "src": "images/opt/umyc6na6lil5-2560.webp",
+   "mobile": "50% 50%",
    "desktop": "50% 50%"
   },
   {
    "src": "https://taler-arc.com/wp-content/uploads/2025/09/סלון-שולחן-scaled.jpg",
    "mobile": "0% 50%",
+   "desktop": "50% 50%"
+  },
+  {
+   "src": "images/opt/umyc6ozy44xd-1686.webp",
+   "mobile": "50% 50%",
    "desktop": "50% 50%"
   }
  ]

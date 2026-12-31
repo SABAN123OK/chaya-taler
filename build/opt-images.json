@@ -4260,5 +4260,60 @@
    9504,
    6336
   ]
+ },
+ "images/opt/umyc6mvqxcxw-2560.webp": {
+  "id": "umyc6mvqxcxw",
+  "w": [
+   480,
+   960,
+   1440,
+   1920,
+   2560
+  ],
+  "size": [
+   3333,
+   5000
+  ]
+ },
+ "images/opt/umyc6na6lil5-2560.webp": {
+  "id": "umyc6na6lil5",
+  "w": [
+   480,
+   960,
+   1440,
+   1920,
+   2560
+  ],
+  "size": [
+   3333,
+   5000
+  ]
+ },
+ "images/opt/umyc6oh352th-2560.webp": {
+  "id": "umyc6oh352th",
+  "w": [
+   480,
+   960,
+   1440,
+   1920,
+   2560
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umyc6ozy44xd-1686.webp": {
+  "id": "umyc6ozy44xd",
+  "w": [
+   480,
+   960,
+   1440,
+   1686
+  ],
+  "size": [
+   1686,
+   933
+  ]
  }
 }
