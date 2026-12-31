@@ -4055,5 +4055,29 @@
    6336,
    9504
   ]
+ },
+ "images/opt/umybcy39ebxs-1920.webp": {
+  "id": "umybcy39ebxs",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umybd75lzjo8-960.webp": {
+  "id": "umybd75lzjo8",
+  "w": [
+   480,
+   960
+  ],
+  "size": [
+   1024,
+   1536
+  ]
  }
 }
