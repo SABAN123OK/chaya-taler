@@ -4092,5 +4092,44 @@
    9504,
    6336
   ]
+ },
+ "images/opt/umybgiprowm1-1920.webp": {
+  "id": "umybgiprowm1",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umybgivpb590-1920.webp": {
+  "id": "umybgivpb590",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umybgk13p86o-1920.webp": {
+  "id": "umybgk13p86o",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
  }
 }
