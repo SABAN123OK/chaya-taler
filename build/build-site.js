@@ -288,17 +288,17 @@ function buildHome() {
   b = b.replace('https://wa.me/972500000000', S.whatsapp);
   // hero lead: line break after "נפגשים"
   b = b.replace('מהפנט נפגשים בתכנון', 'מהפנט נפגשים<br>בתכנון');
-  // hero: six photos (images/hero), no slide counter, no scroll hint
-  // [file, object-position in the mobile frame, object-position of the full-size photo (desktop: blur + sharp window share it so they stay aligned)]
-  // מתחילים בתמונה רחבה - בחלון (צד ימין של התמונה) רואים את הנושא שלה. בתמונות לאורך החלון מראה רק רצועה.
-  // ראשונה: מטבח עם אי, קשת ותנורים (התמונה שהלקוחה ביקשה בכניסה לאתר, דצמבר 2026)
-  // מתוך התיקייה "תמונות למסך הפתיחה": ספה_1 (כמו בפיגמה), קיר כוח סלון 3, 3, קליניקה סופי, כתביה, מיטה copy
+  // hero: four photos, no slide counter, no scroll hint
+  // [src, object-position in the mobile frame, object-position of the full-size photo (desktop: blur + sharp window share it so they stay aligned)]
+  // ראשונה: מטבח עם אי, קשת וכיסאות כחולים (הלקוחה ביקשה להשאיר). השאר נבחרו ממאגר האתר (31.12.2026) כי הקודמות היו קטנות (1200-1400) ונראו מטושטשות.
+  // תמונה חדשה כאן: רוחב 1750 ומעלה, ונושא מעניין בצד ימין - שם נמצא החלון.
   const HERO = [
-    ['hero-7.webp', '62% 50%', '50% 50%'],
-    ['hero-1.webp', '72% 55%', '50% 55%'], ['hero-2.jpg', '74% 50%', '50% 50%'], ['hero-3.webp', '55% 55%', '50% 50%'],
-    ['hero-5.webp', '62% 50%', '50% 50%'], ['hero-6.jpg', '55% 50%', '50% 50%'],
+    ['images/hero/hero-7.webp', '62% 50%', '50% 50%'],
+    ['https://taler-arc.com/wp-content/uploads/2023/05/צילום-מסך-2024-09-25-210817.png', '28% 50%', '50% 50%'],
+    ['images/opt/umy7w6hhp26c-1868.webp', '76% 50%', '50% 50%'],
+    ['https://taler-arc.com/wp-content/uploads/2025/09/סלון-שולחן-scaled.jpg', '0% 50%', '50% 50%'],
   ];
-  const slides = (layer) => HERO.map(([f, posFrame, posFull], i) => `<img class="ct-slide${i ? '' : ' is-active'}" src="images/hero/${f}" alt="${layer === 'sharp' && i === 0 ? 'עיצוב פנים של חיה טאלר' : ''}" style="object-position:${layer === 'frame' ? posFrame : posFull}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('\n      ');
+  const slides = (layer) => HERO.map(([f, posFrame, posFull], i) => `<img class="ct-slide${i ? '' : ' is-active'}" src="${f}" alt="${layer === 'sharp' && i === 0 ? 'עיצוב פנים של חיה טאלר' : ''}" style="object-position:${layer === 'frame' ? posFrame : posFull}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('\n      ');
   for (const layer of ['blur', 'sharp', 'frame'])
     b = b.replace(new RegExp(`(<div class="ct-slides ct-slides--${layer}" aria-hidden="true">)[\\s\\S]*?(</div>)`), `$1\n      ${slides(layer)}\n    $2`);
   b = b.replace(/\s*<div class="ct-counter"[\s\S]*?<\/span><span>03<\/span><\/div>/, '');
@@ -771,7 +771,7 @@ const SIZES = [
   [/ct-foot__pic/, [30, 6]], [/ct-post__thumb|ct-cta__float|ct-pg-ben__pic/, [32, 15]], [/ct-tcard__img/, [70, 28]], [/ct-tm-card__img/, [50, 85]], [/pd-opt/, [40, 26]],
   [/ct-pg-ipad/, [105, 52]], [/ct-pg-deal__img/, [64, 22]], [/ct-pg-top__img/, [65, 60]], [/ct-pg-price__img|ct-pg-show__s/, [85, 85]], [/ct-pg-img/, [40, 28]],
   [/ct-row__img/, [65, 73]], [/ct-sum__cover/, [65, 48]], [/ct-article/, [65, 43]], [/ct-xp__bg/, [70, 55]],
-  [/ct-slide|ct-cta2__bg|ct-pg-close__bg/, [130, 100]], [/./, [75, 95]]
+  [/ct-slide/, [170, 130]], [/ct-cta2__bg|ct-pg-close__bg/, [130, 100]], [/./, [75, 95]]
 ];
 const optimize = (html) => html.replace(/(<(?!img)[a-z][^<>]*>\s*)?(<img\b[^>]*>)/g, (all, parent = '', tag) => {
   const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
