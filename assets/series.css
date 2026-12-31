@@ -93,7 +93,7 @@ html body .ct-page .vs-gift__card .ct-pg__h2{color:#fff;max-width:13em}
 .vs-form__f input{width:100%;box-sizing:border-box;height:52px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.75);border-radius:0;background:transparent;font:inherit;font-size:var(--fs-4);color:#fff;text-align:right;outline:none}
 .vs-form__f input:focus{border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
 .vs-form__f input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
-.vs-form.is-error input{border-bottom-color:#ffcf8a;box-shadow:0 1px 0 #ffcf8a}
+.vs-form__f input[aria-invalid="true"]{border-bottom-color:#ffcf8a;box-shadow:0 1px 0 #ffcf8a}
 html body .ct-page.ct-pg .vs-form .ct-btn{flex:none;min-height:60px;cursor:pointer;font-size:var(--fs-4)}
 .ct-page .vs-form__err{margin:12px 0 0;font-size:var(--fs-5);color:#ffdca8}
 .ct-page .vs-form__note{margin:16px 0 0;font-size:var(--fs-5);line-height:1.4;color:rgba(255,255,255,.88)}
@@ -191,7 +191,7 @@ html body .ct-page.ct-pg .vs-behind .vs-behind__hello{font-weight:700;color:var(
 
 /* ---------- סגירה ---------- */
 html body .ct-page .vs-close .ct-pg-close__punch{font-family:var(--ax);font-synthesis:none;font-weight:400;max-width:13em;text-wrap:balance}
-.vs-close .vs-form,.vs-close .vs-done{max-width:860px;margin-top:clamp(40px,4vw,76px)}
+.vs-close .vs-form,.vs-close .vs-done{max-width:1080px;margin-top:clamp(40px,4vw,76px)}
 .vs-close .ct-pg-close__shade{background:rgba(38,41,36,.76)}
 
 /* ---------- טאבלט ונייד ---------- */

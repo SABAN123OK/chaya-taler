@@ -15,15 +15,17 @@ module.exports = function buildSeries({ head, S, ARROW, ASSET_V, HONEYPOT, YEAR 
   const phone = (inner, cls = '') => `<div class="vs-phone ${cls}"><div class="vs-phone__screen">${inner}</div></div>`;
   const form = (id, cls, btn, light) => `<form class="vs-form ${cls}" novalidate data-form="${id}">
         <div class="vs-form__row">
+          <div class="vs-form__f"><label for="vs-name-${id}">שם</label><input id="vs-name-${id}" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="vs-nerr-${id}"></div>
           <div class="vs-form__f"><label for="vs-mail-${id}">מייל</label><input id="vs-mail-${id}" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="vs-err-${id}"></div>
           <button class="ct-btn ${light ? 'ct-btn--light' : 'ct-btn--solid'}" type="submit"><span class="ct-btn__label">${btn}</span>${ARROW}</button>
         </div>
-        <p class="vs-form__err" id="vs-err-${id}" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
+        <p class="vs-form__err vs-form__nerr" id="vs-nerr-${id}" role="alert" hidden>נא להזין שם</p>
+        <p class="vs-form__err vs-form__merr" id="vs-err-${id}" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
         <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1" required aria-describedby="vs-cerr-${id}"><span>אני רוצה לקבל במייל את סדרת הסרטונים, וגם טיפים, עדכונים והצעות מחיה טאלר. אפשר להסיר בכל עת. (שדה חובה)</span></label>
         <p class="vs-form__err vs-form__cerr" id="vs-cerr-${id}" role="alert" hidden>כדי להירשם צריך לסמן את האישור</p>
         ${HONEYPOT}
         <p class="ct-form__err-msg" role="alert" hidden></p>
-        <p class="vs-form__note">המייל ישמש רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
+        <p class="vs-form__note">הפרטים ישמשו רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="vs-done" role="status" aria-live="polite" tabindex="-1" hidden><strong>תודה!</strong><span>הפרק הראשון בדרך אליכם.</span></div>`;
 

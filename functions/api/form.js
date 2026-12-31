@@ -92,12 +92,12 @@ async function send(env, d, subject, html) {
 }
 
 // הרשמה לרשימה ברב מסר, דרך טופס ההרשמה של הרשימה. רב מסר מחזיר 200 גם בשגיאה, לכן בודקים את הדף עצמו.
-async function addToResponder(env, d) {
+async function addToResponder(env, d, name) {
   const res = await fetch('https://subscribe.responder.co.il', {
     method: 'POST',
     redirect: 'manual',
     signal: AbortSignal.timeout(25000),
-    body: new URLSearchParams({ 'fields[subscribers_email]': d.email, form_id: env.RESPONDER_FORM_ID || RESPONDER_FORM_ID, encoding: 'utf-8' }),
+    body: new URLSearchParams({ ...(name ? { 'fields[subscribers_name]': name } : {}), 'fields[subscribers_email]': d.email, form_id: env.RESPONDER_FORM_ID || RESPONDER_FORM_ID, encoding: 'utf-8' }),
   });
   if (res.status >= 300 && res.status < 400) return;
   const text = await res.text();
@@ -107,10 +107,11 @@ async function addToResponder(env, d) {
 // רץ ברקע, אחרי שהגולש כבר קיבל תשובה. נכשל? חיה מקבלת מייל להוסיף ידנית, כדי שאף נרשמת לא תלך לאיבוד.
 async function subscribe(env, d) {
   try {
-    await addToResponder(env, d);
+    // השם נשלח יחד עם המייל. אם רב מסר דוחה את השם, נרשמים במייל בלבד כדי לא לאבד את ההרשמה
+    try { await addToResponder(env, d, d.name); } catch (e) { if (!d.name || e.name === 'TimeoutError') throw e; await addToResponder(env, d); }
   } catch (e) {
     console.log('responder failed:', e.message);
-    await send(env, d, `להוסיף ידנית לרב מסר: ${d.email}`, `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p>הנרשמת <b>${esc(d.email)}</b> לא נוספה אוטומטית לרשימה "סדרת סרטונים" ברב מסר.</p><p>כדי שתקבל את הסדרה, צריך להוסיף אותה שם ידנית: נרשמים &gt; הוספת נרשם.</p><p style="color:#777">${esc(e.message)}</p></div>`);
+    await send(env, d, `להוסיף ידנית לרב מסר: ${d.email}`, `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p>הנרשמת ${d.name ? esc(d.name) + ' ' : ''}<b>${esc(d.email)}</b> לא נוספה אוטומטית לרשימה "סדרת סרטונים" ברב מסר.</p><p>כדי שתקבל את הסדרה, צריך להוסיף אותה שם ידנית: נרשמים &gt; הוספת נרשם.</p><p style="color:#777">${esc(e.message)}</p></div>`);
   }
 }
 

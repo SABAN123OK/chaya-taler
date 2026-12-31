@@ -29,12 +29,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400&display=swap"><!-- Kanit Regular: כל הכותרות הענקיות באנגלית -->
 <link rel="preload" href="fonts/Plinko_Fs-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=4b275460">
-<link rel="stylesheet" href="assets/pages.css?v=4b275460">
-<link rel="stylesheet" href="assets/a11y.css?v=4b275460">
-<link rel="stylesheet" href="assets/program.css?v=4b275460">
-<link rel="stylesheet" href="assets/program-anim.css?v=4b275460">
-<link rel="stylesheet" href="assets/series.css?v=4b275460">
+<link rel="stylesheet" href="assets/site.css?v=35b9c981">
+<link rel="stylesheet" href="assets/pages.css?v=35b9c981">
+<link rel="stylesheet" href="assets/a11y.css?v=35b9c981">
+<link rel="stylesheet" href="assets/program.css?v=35b9c981">
+<link rel="stylesheet" href="assets/program-anim.css?v=35b9c981">
+<link rel="stylesheet" href="assets/series.css?v=35b9c981">
 </head>
 <body style="margin:0">
 <a class="ct-skip" href="#ct-page">דלג לתוכן הראשי</a>
@@ -92,15 +92,17 @@
         <h2 class="ct-pg__h2">הזינו מייל וקבלו את הסדרה המלאה ישירות אליכם:</h2>
         <form class="vs-form vs-form--dark" novalidate data-form="gift">
         <div class="vs-form__row">
+          <div class="vs-form__f"><label for="vs-name-gift">שם</label><input id="vs-name-gift" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="vs-nerr-gift"></div>
           <div class="vs-form__f"><label for="vs-mail-gift">מייל</label><input id="vs-mail-gift" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="vs-err-gift"></div>
           <button class="ct-btn ct-btn--light" type="submit"><span class="ct-btn__label">שלחו לנו את הסרטונים במתנה</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         </div>
-        <p class="vs-form__err" id="vs-err-gift" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
+        <p class="vs-form__err vs-form__nerr" id="vs-nerr-gift" role="alert" hidden>נא להזין שם</p>
+        <p class="vs-form__err vs-form__merr" id="vs-err-gift" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
         <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1" required aria-describedby="vs-cerr-gift"><span>אני רוצה לקבל במייל את סדרת הסרטונים, וגם טיפים, עדכונים והצעות מחיה טאלר. אפשר להסיר בכל עת. (שדה חובה)</span></label>
         <p class="vs-form__err vs-form__cerr" id="vs-cerr-gift" role="alert" hidden>כדי להירשם צריך לסמן את האישור</p>
         <div class="ct-hp" aria-hidden="true"><label>נא להשאיר ריק<input type="text" name="ct_extra" tabindex="-1" autocomplete="off"></label></div>
         <p class="ct-form__err-msg" role="alert" hidden></p>
-        <p class="vs-form__note">המייל ישמש רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
+        <p class="vs-form__note">הפרטים ישמשו רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="vs-done" role="status" aria-live="polite" tabindex="-1" hidden><strong>תודה!</strong><span>הפרק הראשון בדרך אליכם.</span></div>
       </div>
@@ -158,15 +160,17 @@
       <h2 class="ct-pg-close__punch">תכניסו כאן מייל וקבלו את סדרת הסרטונים מתנה!</h2>
       <form class="vs-form vs-form--dark" novalidate data-form="close">
         <div class="vs-form__row">
+          <div class="vs-form__f"><label for="vs-name-close">שם</label><input id="vs-name-close" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="vs-nerr-close"></div>
           <div class="vs-form__f"><label for="vs-mail-close">מייל</label><input id="vs-mail-close" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="vs-err-close"></div>
           <button class="ct-btn ct-btn--light" type="submit"><span class="ct-btn__label">שלחו לנו את הסרטונים במתנה</span><svg class="ct-btn__arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M40 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         </div>
-        <p class="vs-form__err" id="vs-err-close" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
+        <p class="vs-form__err vs-form__nerr" id="vs-nerr-close" role="alert" hidden>נא להזין שם</p>
+        <p class="vs-form__err vs-form__merr" id="vs-err-close" role="alert" hidden>נא להזין כתובת מייל תקינה</p>
         <label class="vs-form__opt"><input type="checkbox" name="marketing" value="1" required aria-describedby="vs-cerr-close"><span>אני רוצה לקבל במייל את סדרת הסרטונים, וגם טיפים, עדכונים והצעות מחיה טאלר. אפשר להסיר בכל עת. (שדה חובה)</span></label>
         <p class="vs-form__err vs-form__cerr" id="vs-cerr-close" role="alert" hidden>כדי להירשם צריך לסמן את האישור</p>
         <div class="ct-hp" aria-hidden="true"><label>נא להשאיר ריק<input type="text" name="ct_extra" tabindex="-1" autocomplete="off"></label></div>
         <p class="ct-form__err-msg" role="alert" hidden></p>
-        <p class="vs-form__note">המייל ישמש רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
+        <p class="vs-form__note">הפרטים ישמשו רק למה שאישרתם כאן. <a href="privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="vs-done" role="status" aria-live="polite" tabindex="-1" hidden><strong>תודה!</strong><span>הפרק הראשון בדרך אליכם.</span></div>
     </div>
@@ -177,10 +181,10 @@
   <div class="ct-pg-bar"><span>סדרת הסרטונים <strong>במתנה</strong></span><a href="#get">לקבלת הסדרה</a></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=4b275460"></script>
-<script src="assets/program.js?v=4b275460"></script>
-<script src="assets/program-anim.js?v=4b275460"></script>
-<script src="assets/series.js?v=4b275460"></script>
-<script src="assets/a11y.js?v=4b275460"></script>
+<script src="assets/site.js?v=35b9c981"></script>
+<script src="assets/program.js?v=35b9c981"></script>
+<script src="assets/program-anim.js?v=35b9c981"></script>
+<script src="assets/series.js?v=35b9c981"></script>
+<script src="assets/a11y.js?v=35b9c981"></script>
 </body>
 </html>
