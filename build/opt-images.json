@@ -4131,5 +4131,83 @@
    9504,
    6336
   ]
+ },
+ "images/opt/umybgor2s740-1920.webp": {
+  "id": "umybgor2s740",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
+  ]
+ },
+ "images/opt/umybgp672865-1920.webp": {
+  "id": "umybgp672865",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
+  ]
+ },
+ "images/opt/umybgpx7rw6o-1920.webp": {
+  "id": "umybgpx7rw6o",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   6336,
+   9504
+  ]
+ },
+ "images/opt/umybgqeuy9s8-1920.webp": {
+  "id": "umybgqeuy9s8",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umybgqnqcnpo-1920.webp": {
+  "id": "umybgqnqcnpo",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
+ },
+ "images/opt/umybgqvix7yg-1920.webp": {
+  "id": "umybgqvix7yg",
+  "w": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "size": [
+   9504,
+   6336
+  ]
  }
 }
